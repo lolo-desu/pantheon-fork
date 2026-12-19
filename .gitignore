@@ -1,0 +1,10 @@
+build/
+build-*/
+builddir/
+destdir/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.swp
+*~
