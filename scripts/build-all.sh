@@ -122,11 +122,15 @@ meson_build_stage core pantheon-agent-polkit "${REPO_ROOT}/core/pantheon-agent-p
 meson_build_stage core panel-datetime        "${REPO_ROOT}/core/panel-datetime"        --auto-features=enabled
 meson_build_stage core panel-sound           "${REPO_ROOT}/core/panel-sound"           --auto-features=enabled
 
-# Make staged pkg-config files point inside DESTDIR for in-tree plugin builds
+# Make staged pkg-config files resolve headers/libs inside DESTDIR during in-tree plugin builds
+# while keeping install-time directory variables (like indicatorsdir) free of DESTDIR so
+# `meson install --destdir` never double-prefixes them.
 for pc in "${STAGE_PREFIX}/${LIBDIR}/pkgconfig/"*.pc; do
     [[ -f "$pc" ]] || continue
-    if ! grep -q "^prefix=${DESTDIR_PATH}" "$pc"; then
+    if grep -q "^prefix=${PREFIX}\$" "$pc"; then
         sed -i "s|^prefix=${PREFIX}\$|prefix=${DESTDIR_PATH}${PREFIX}|" "$pc"
+        sed -i "s|^indicatorsdir=\${libdir}/|indicatorsdir=${PREFIX}/${LIBDIR}/|" "$pc"
+        sed -i "s|^indicatorsdir=${DESTDIR_PATH}${PREFIX}/|indicatorsdir=${PREFIX}/|" "$pc"
     fi
 done
 
