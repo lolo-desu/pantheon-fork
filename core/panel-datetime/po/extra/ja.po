@@ -1,0 +1,120 @@
+# Japanese translations for extra package.
+# Copyright (C) 2019 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2019.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:21+0000\n"
+"PO-Revision-Date: 2026-12-11 20:05+0000\n"
+"Last-Translator: Automatic translation add-on <noreply-addon-"
+"autotranslate@weblate.org>\n"
+"Language-Team: Japanese <https://l10n.elementaryos.org/projects/wingpanel/"
+"indicator-datetime-extra/ja/>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.5\n"
+
+#: data/datetime.metainfo.xml.in:11
+msgid "Date & Time Indicator"
+msgstr "日付と時刻インジケーター"
+
+#: data/datetime.metainfo.xml.in:12
+msgid "The date and time indicator"
+msgstr "日付と時刻インジケーター"
+
+#: data/datetime.metainfo.xml.in:27
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/datetime.metainfo.xml.in:35
+msgid "Minor updates:"
+msgstr "マイナーアップデート:"
+
+#: data/datetime.metainfo.xml.in:37 data/datetime.metainfo.xml.in:46
+#: data/datetime.metainfo.xml.in:55 data/datetime.metainfo.xml.in:75
+#: data/datetime.metainfo.xml.in:90 data/datetime.metainfo.xml.in:99
+msgid "Updated translations"
+msgstr "翻訳の更新"
+
+#: data/datetime.metainfo.xml.in:44 data/datetime.metainfo.xml.in:53
+#: data/datetime.metainfo.xml.in:72 data/datetime.metainfo.xml.in:88
+msgid "Improvements:"
+msgstr "改善点:"
+
+#: data/datetime.metainfo.xml.in:62
+msgid "New features:"
+msgstr "新機能:"
+
+#: data/datetime.metainfo.xml.in:64
+msgid "Open Calendar on middle-click"
+msgstr "中クリックで“カレンダー”を開く機能を追加"
+
+#: data/datetime.metainfo.xml.in:65
+msgid "Show due Tasks for the selected day"
+msgstr "選択した日に期日を迎えるタスクを表示する機能を追加"
+
+#: data/datetime.metainfo.xml.in:67 data/datetime.metainfo.xml.in:82
+msgid "Fixes:"
+msgstr "修正点:"
+
+#: data/datetime.metainfo.xml.in:69 data/datetime.metainfo.xml.in:84
+msgid "Update current day when opening"
+msgstr "ポップオーバーを開いた際に“今日”の日付を更新するようにするように修正"
+
+#: data/datetime.metainfo.xml.in:70 data/datetime.metainfo.xml.in:86
+msgid "Fix potential memory leak"
+msgstr "メモリーリークの可能性がある不具合を修正"
+
+#: data/datetime.metainfo.xml.in:74
+msgid "Performance improvements"
+msgstr "パフォーマンスの改善"
+
+#: data/datetime.metainfo.xml.in:85
+msgid "Fix disappearing dates when changing between dark and light styles"
+msgstr "スタイルをダークやライトに切り替えると日付が消える不具合を修正"
+
+#: data/datetime.metainfo.xml.in:97
+msgid "Add multitouch gestures"
+msgstr "マルチタッチジェスチャーを追加"
+
+#: data/datetime.metainfo.xml.in:98
+msgid "Improve time zone handling"
+msgstr "タイムゾーンの処理を改善"
+
+#~ msgid "Fix issues with time zones not being recognized"
+#~ msgstr "タイムゾーンを認識しない不具合を修正"
+
+#~ msgid "Improved performance when switching months"
+#~ msgstr "表示する月の切り替え時のパフォーマンスを改善"
+
+#~ msgid "Fix missing event dots in the calendar view"
+#~ msgstr "カレンダー表示で予定を示す点が表示されなくなった不具合を修正"
+
+#~ msgid "Fix event appearance with dark style"
+#~ msgstr "ダークモードで予定が見にくくなる不具合を修正"
+
+#~ msgid "Fix potential crash when loading events with no start or end time"
+#~ msgstr ""
+#~ "開始時刻または終了時刻が指定されていない予定を読み込んだ際に、アプリがク"
+#~ "ラッシュすることがある不具合を修正"
+
+#~ msgid "Redesigned the way upcoming events are displayed"
+#~ msgstr "直近の予定の表示方法のデザインを変更"
+
+#~ msgid "Fixed issues with large text size"
+#~ msgstr "大きいテキストサイズで生じる不具合を修正"
+
+#~ msgid "Show dots on days with events"
+#~ msgstr "予定のある日に点を表示"
+
+#~ msgid "Better handling of recurring events"
+#~ msgstr "定期的に行われる予定の管理の改善"
+
+#~ msgid "Display an error dialog if Calendar fails to open"
+#~ msgstr "カレンダーアプリの起動に失敗した際にエラーダイアログを表示"

@@ -1,0 +1,57 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the io.elementary.dock package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: io.elementary.dock\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"PO-Revision-Date: 2026-01-27 06:55+0000\n"
+"Last-Translator: Nathan <bonnemainsnathan@gmail.com>\n"
+"Language-Team: French <https://l10n.elementaryos.org/projects/desktop/dock/"
+"fr/>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.11.4\n"
+
+#: src/AppSystem/App.vala:93
+#, c-format
+msgid "Open with %s Graphics"
+msgstr "Ouvrir avec %s"
+
+#: src/AppSystem/Launcher.vala:80
+msgid "Keep in Dock"
+msgstr "Garder dans le Dock"
+
+#: src/AppSystem/Launcher.vala:83
+msgid "Uninstall"
+msgstr "Désinstaller"
+
+#: src/AppSystem/Launcher.vala:84
+msgid "View in AppCenter"
+msgstr "Voir dans le Centre d'Applications"
+
+#: src/AppSystem/Background/BackgroundAppRow.vala:36
+msgid "Quit"
+msgstr "Quitter"
+
+#: src/AppSystem/Background/BackgroundItem.vala:31
+msgid "Background Apps"
+msgstr "Applications en arrière-plan"
+
+#: src/AppSystem/Background/BackgroundItem.vala:33
+msgid "Apps running without a visible window."
+msgstr "Applications en cours d'exécution sans fenêtre visible."
+
+#: src/DBus/SwitcherooControl.vala:70 src/DBus/SwitcherooControl.vala:98
+msgid "Default"
+msgstr "Par défaut"
+
+#: src/WorkspaceSystem/DynamicWorkspaceItem.vala:27
+msgid "New Workspace"
+msgstr "Nouvel espace de travail"

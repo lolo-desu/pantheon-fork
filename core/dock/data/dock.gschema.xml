@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="HideMode">
+    <value nick='never' value='0'/>
+    <value nick='maximized-focus-window' value='1'/>
+    <value nick='overlapping-focus-window' value='2'/>
+    <value nick='overlapping-window' value='3'/>
+    <value nick='always' value='4'/>
+  </enum>
+
+  <schema path="/io/elementary/dock/" id="io.elementary.dock">
+    <key enum="HideMode" name="autohide-mode">
+      <default>'overlapping-focus-window'</default>
+      <summary> Autohide mode</summary>
+      <description>How autohide should be handled</description>
+    </key>
+
+    <key type="i" name="icon-size">
+      <default>48</default>
+      <summary>Logical pixel size of app launcher icons</summary>
+      <description>Logical pixel size of app launcher icons</description>
+    </key>
+
+    <key type="as" name="launchers">
+      <default>['io.elementary.files.desktop', 'org.gnome.Epiphany.desktop', 'io.elementary.mail.desktop', 'io.elementary.tasks.desktop', 'io.elementary.calendar.desktop', 'io.elementary.music.desktop', 'io.elementary.videos.desktop', 'io.elementary.photos.desktop', 'io.elementary.appcenter.desktop', 'io.elementary.installer.desktop']</default>
+      <summary>An ordered array of app id's to show as launchers</summary>
+      <description>An ordered array of app id's to show as launchers</description>
+    </key>
+  </schema>
+  <schema path="/io/elementary/dock/keybindings/" id="io.elementary.dock.keybindings">
+    <key type="as" name="launch-dock-1">
+      <default><![CDATA[['<Super>1']]]></default>
+      <summary>Launch the first dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-2">
+      <default><![CDATA[['<Super>2']]]></default>
+      <summary>Launch the second dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-3">
+      <default><![CDATA[['<Super>3']]]></default>
+      <summary>Launch the third dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-4">
+      <default><![CDATA[['<Super>4']]]></default>
+      <summary>Launch the fourth dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-5">
+      <default><![CDATA[['<Super>5']]]></default>
+      <summary>Launch the fith dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-6">
+      <default><![CDATA[['<Super>6']]]></default>
+      <summary>Launch the sixth dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-7">
+      <default><![CDATA[['<Super>7']]]></default>
+      <summary>Launch the seventh dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-8">
+      <default><![CDATA[['<Super>8']]]></default>
+      <summary>Launch the eigth dock item</summary>
+      <description></description>
+    </key>
+    <key type="as" name="launch-dock-9">
+      <default><![CDATA[['<Super>9']]]></default>
+      <summary>Launch the nineth dock item</summary>
+      <description></description>
+    </key>
+  </schema>
+</schemalist>

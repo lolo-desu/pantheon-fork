@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/elementary/xdg-desktop-portal-pantheon">
+    <file compressed="true">Application.css</file>
+  </gresource>
+  <gresource prefix="/io/elementary/xdg-desktop-portal-pantheon/icons">
+    <file alias="48x48/emblems/emblem-portal-account.svg" compressed="true" preprocess="xml-stripblanks">icons/account.svg</file>
+    <file alias="48x48@2/emblems/emblem-portal-account.svg" compressed="true" preprocess="xml-stripblanks">icons/account.svg</file>
+
+    <file alias="48x48/emblems/emblem-portal-screencast.svg" compressed="true" preprocess="xml-stripblanks">icons/screencast.svg</file>
+    <file alias="48x48@2/emblems/emblem-portal-screencast.svg" compressed="true" preprocess="xml-stripblanks">icons/screencast.svg</file>
+
+    <file alias="scalable/actions/grab-area-symbolic.svg" compressed="true" preprocess="xml-stripblanks">icons/grab-area-symbolic.svg</file>
+    <file alias="scalable/actions/grab-screen-symbolic.svg" compressed="true" preprocess="xml-stripblanks">icons/grab-screen-symbolic.svg</file>
+    <file alias="scalable/actions/grab-window-symbolic.svg" compressed="true" preprocess="xml-stripblanks">icons/grab-window-symbolic.svg</file>
+  </gresource>
+</gresources>

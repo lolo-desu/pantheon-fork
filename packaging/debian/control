@@ -1,0 +1,51 @@
+Source: pantheon-fork
+Section: x11
+Priority: optional
+Maintainer: lolo-desu <https://github.com/lolo-desu/pantheon-fork>
+Build-Depends:
+ debhelper-compat (= 13),
+ gcc,
+ g++,
+ meson (>= 0.64),
+ ninja-build,
+ pkg-config,
+ python3,
+ valac,
+ wayland-protocols,
+ libgcr-4-dev,
+ libgee-0.8-dev,
+ libglib2.0-dev,
+ libgranite-7-dev,
+ libgtk-4-dev,
+ libjson-glib-dev,
+ libmutter-14-dev | libmutter-15-dev | libmutter-16-dev | libmutter-17-dev,
+ libnm-dev,
+ libnotify-dev,
+ libpolkit-agent-1-dev,
+ libpulse-dev,
+ libwayland-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/lolo-desu/pantheon-fork
+
+Package: pantheon-fork
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, python3
+Provides:
+ gala,
+ wingpanel,
+ elementary-dock,
+ pantheon-notifications,
+ xdg-desktop-portal-pantheon,
+ pantheon-polkit-agent
+Conflicts:
+ gala,
+ wingpanel,
+ elementary-dock,
+ pantheon-notifications,
+ xdg-desktop-portal-pantheon,
+ pantheon-polkit-agent
+Description: Unified Pantheon 8.x desktop environment fork
+ Complete monorepo fork of elementary OS Pantheon desktop components
+ (Gala, Wingpanel, Dock, Notifications, Portals, Polkit Agent, DateTime,
+ Sound), built together with native plugins, companion apps, and themes
+ without runtime patch stacks.

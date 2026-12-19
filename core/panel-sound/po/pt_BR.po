@@ -1,0 +1,69 @@
+# Brazilian Portuguese translation for wingpanel-indicator-sound
+# Copyright (c) 2015 Rosetta Contributors and Canonical Ltd 2015
+# This file is distributed under the same license as the wingpanel-indicator-sound package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2015.
+# Rodrigo Oliveira <rod.oliveira@gmail.com>, 2018, 2020.
+# Leonardo <leonardo@elementary.io>, 2021.
+# Guilherme Faura <guilhermefaura@gmail.com>, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: wingpanel-indicator-sound\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-20 22:03+0000\n"
+"PO-Revision-Date: 2025-07-27 22:55+0000\n"
+"Last-Translator: Guilherme Faura <guilhermefaura@gmail.com>\n"
+"Language-Team: Portuguese (Brazil) <https://l10n.elementaryos.org/projects/"
+"wingpanel/wingpanel-indicator-sound/pt_BR/>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.11.4\n"
+"X-Launchpad-Export-Date: 2017-04-05 07:45+0000\n"
+
+#: src/Indicator.vala:393
+msgid "Sound Settings…"
+msgstr "Configurações de som…"
+
+#: src/Indicator.vala:679
+#, c-format
+msgid "Volume: %.0f%%"
+msgstr "Volume: %.0f%%"
+
+#: src/Indicator.vala:682
+msgid "Middle-click to unmute"
+msgstr "Clicar com o botão do meio para desativar o mudo"
+
+#: src/Indicator.vala:682
+msgid "Middle-click to mute"
+msgstr "Clicar com o botão do meio para ativar o mudo"
+
+#: src/Widgets/PlayerRow.vala:16
+msgid "Not playing"
+msgstr "Nenhuma reprodução no momento"
+
+#: src/Widgets/PlayerRow.vala:30
+msgid "Music player"
+msgstr "Reprodutor de música"
+
+#: src/Widgets/PlayerRow.vala:538
+msgid "Unknown Artist"
+msgstr "Artista desconhecido"
+
+#: src/Widgets/Scale.vala:74
+msgid "Mute"
+msgstr "Mudo"
+
+#: src/Widgets/Scale.vala:76
+msgid "Unmute"
+msgstr "Reativar som"
+
+#~ msgid "Indicator Sound"
+#~ msgstr "Indicador de som"
+
+#~ msgid "The sound indicator"
+#~ msgstr "O indicador de som"
+
+#~ msgid "by "
+#~ msgstr "por "

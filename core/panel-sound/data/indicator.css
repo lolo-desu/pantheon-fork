@@ -1,0 +1,73 @@
+/*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * SPDX-FileCopyrightText: 2019-2023 elementary, Inc. (https://elementary.io)
+ */
+
+indicator revealer revealer > symbol:dir(ltr) {
+    margin-right: 1rem;
+}
+
+indicator revealer revealer > symbol:dir(rtl) {
+    margin-left: 1rem;
+}
+
+device-scale .image-button,
+player-row .image-button {
+    background: alpha(@text_color, 0.1);
+    border: none;
+    box-shadow: none;
+    min-height: 2.1666rem; /* 26px */
+    min-width: 2.1666rem; /* 26px */
+}
+
+device-scale .image-button.toggle,
+player-row .image-button.toggle {
+    border-radius: 1em;
+}
+
+device-scale .image-button:checked,
+player-row .image-button:checked {
+    background: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+device-scale .image-button:disabled,
+player-row .image-button:disabled {
+    background: @insensitive_bg_color;
+}
+
+app-volume-mixer .app-mixer-header {
+    font-weight: 600;
+    margin-top: 6px;
+    margin-bottom: 2px;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+app-volume-row .app-mute-btn {
+    background: alpha(@text_color, 0.1);
+    border: none;
+    box-shadow: none;
+    min-height: 2.1666rem;
+    min-width: 2.1666rem;
+    padding: 0;
+    border-radius: 1em;
+}
+
+app-volume-row .app-mute-btn:hover {
+    background: alpha(@text_color, 0.16);
+}
+
+app-volume-row .app-mute-btn.muted {
+    background: alpha(@text_color, 0.06);
+    opacity: 0.65;
+}
+
+app-volume-row .app-volume-percent {
+    font-variant-numeric: tabular-nums;
+}
+
+app-volume-row scale.app-volume-scale {
+    padding-top: 2px;
+    padding-bottom: 2px;
+}

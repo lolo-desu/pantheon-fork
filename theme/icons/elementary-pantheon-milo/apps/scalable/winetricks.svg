@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- ICON-SPECIFIC GRADIENTS & FILTERS -->
+    <linearGradient id="burgundy_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#e64c5a"/>
+      <stop offset="0.52" stop-color="#bd2634"/>
+      <stop offset="1" stop-color="#85121e"/>
+    </linearGradient>
+    <radialGradient id="burgundy_glow" gradientUnits="userSpaceOnUse" cx="64" cy="24" r="78">
+      <stop offset="0" stop-color="#ff7a85" stop-opacity="0.42"/>
+      <stop offset="0.65" stop-color="#e64c5a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="star_aura" gradientUnits="userSpaceOnUse" cx="81" cy="50" r="30">
+      <stop offset="0" stop-color="#ffe16b" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#ffa154" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffa154" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Satin-Silver Wrench Gradients -->
+    <linearGradient id="wrench_silver" gradientUnits="userSpaceOnUse" x1="0" y1="-12" x2="0" y2="12">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#ebeff4"/>
+      <stop offset="0.72" stop-color="#cfd6e0"/>
+      <stop offset="1" stop-color="#a2adbc"/>
+    </linearGradient>
+    <linearGradient id="wrench_groove" gradientUnits="userSpaceOnUse" x1="0" y1="-2.2" x2="0" y2="2.2">
+      <stop offset="0" stop-color="#7f8b9c"/>
+      <stop offset="0.55" stop-color="#aeb8c6"/>
+      <stop offset="1" stop-color="#e4e9f0"/>
+    </linearGradient>
+
+    <!-- Golden-Cream Magic Wand Gradients -->
+    <linearGradient id="wand_cream" gradientUnits="userSpaceOnUse" x1="0" y1="-5" x2="0" y2="5">
+      <stop offset="0" stop-color="#fffdf5"/>
+      <stop offset="0.30" stop-color="#fff2cc"/>
+      <stop offset="0.72" stop-color="#f4cb69"/>
+      <stop offset="1" stop-color="#c9851e"/>
+    </linearGradient>
+    <linearGradient id="wand_tip_ivory" gradientUnits="userSpaceOnUse" x1="0" y1="-5" x2="0" y2="5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#fff8e3"/>
+      <stop offset="1" stop-color="#e5d0a1"/>
+    </linearGradient>
+    <linearGradient id="gold_ferrule" gradientUnits="userSpaceOnUse" x1="0" y1="-5.5" x2="0" y2="5.5">
+      <stop offset="0" stop-color="#fff5b8"/>
+      <stop offset="0.42" stop-color="#f9c440"/>
+      <stop offset="0.80" stop-color="#d48814"/>
+      <stop offset="1" stop-color="#9e5e08"/>
+    </linearGradient>
+
+    <!-- Star-Sparkle Gradients -->
+    <linearGradient id="star_gold_light" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="92" y2="68">
+      <stop offset="0" stop-color="#fffef2"/>
+      <stop offset="0.45" stop-color="#ffe67a"/>
+      <stop offset="1" stop-color="#f9c440"/>
+    </linearGradient>
+    <linearGradient id="star_gold_mid" gradientUnits="userSpaceOnUse" x1="72" y1="36" x2="94" y2="66">
+      <stop offset="0" stop-color="#ffe16b"/>
+      <stop offset="0.55" stop-color="#f3b229"/>
+      <stop offset="1" stop-color="#cf7e10"/>
+    </linearGradient>
+
+    <!-- Drop Shadow Filters -->
+    <filter id="wrench_shadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.0"/>
+      <feOffset dx="0" dy="2.4" result="offsetblur"/>
+      <feFlood flood-color="#42060d" flood-opacity="0.48"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="wand_shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/>
+      <feOffset dx="0" dy="2.6" result="offsetblur"/>
+      <feFlood flood-color="#38040a" flood-opacity="0.52"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="sparkle_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4"/>
+      <feOffset dx="0" dy="1.2" result="offsetblur"/>
+      <feFlood flood-color="#42060d" flood-opacity="0.35"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE: STRAWBERRY-BURGUNDY TOOLBOX -->
+  <g clip-path="url(#p8_tile_clip)">
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#burgundy_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#burgundy_glow)"/>
+
+    <!-- Subtle Toolbox Embossed Corner Rivets & Top Seam Accent -->
+    <g opacity="0.24">
+      <circle cx="21.5" cy="24.5" r="2.0" fill="#4f060e"/>
+      <circle cx="21.5" cy="24.0" r="1.4" fill="#ff9ca4"/>
+      <circle cx="106.5" cy="24.5" r="2.0" fill="#4f060e"/>
+      <circle cx="106.5" cy="24.0" r="1.4" fill="#ff9ca4"/>
+      <circle cx="21.5" cy="109.5" r="2.0" fill="#4f060e"/>
+      <circle cx="21.5" cy="109.0" r="1.4" fill="#ff9ca4"/>
+      <circle cx="106.5" cy="109.5" r="2.0" fill="#4f060e"/>
+      <circle cx="106.5" cy="109.0" r="1.4" fill="#ff9ca4"/>
+    </g>
+
+    <!-- Warm Golden Aura behind Star-Sparkle Head -->
+    <circle cx="81" cy="50" r="30" fill="url(#star_aura)"/>
+
+    <!-- LAYER A: MACHINED SATIN-SILVER DIAGONAL WRENCH (BEHIND WAND) -->
+    <g filter="url(#wrench_shadow)">
+      <g transform="translate(64,67) rotate(45)">
+        <!-- Wrench Body with Open C-Jaw (top-left) and Box-Ring End (bottom-right) -->
+        <path fill-rule="evenodd"
+              d="M -38.8,-7.2
+                 C -36.4,-10.7 -32.2,-12.8 -27.5,-12.8
+                 C -21.8,-12.8 -17.0,-9.5 -14.8,-5.4
+                 L 21.8,-5.4
+                 C 23.6,-7.7 26.5,-9.2 29.8,-9.2
+                 C 35.3,-9.2 39.6,-5.1 39.6,0
+                 C 39.6,5.1 35.3,9.2 29.8,9.2
+                 C 26.5,9.2 23.6,7.7 21.8,5.4
+                 L -14.8,5.4
+                 C -17.0,9.5 -21.8,12.8 -27.5,12.8
+                 C -32.2,12.8 -36.4,10.7 -38.8,7.2
+                 C -39.4,6.3 -39.1,5.1 -38.1,4.7
+                 L -28.6,4.7
+                 C -26.8,4.7 -25.8,2.6 -25.8,0
+                 C -25.8,-2.6 -26.8,-4.7 -28.6,-4.7
+                 L -38.1,-4.7
+                 C -39.1,-5.1 -39.4,-6.3 -38.8,-7.2 Z
+                 M 33.8,0
+                 A 4.0,4.0 0 1 0 25.8,0
+                 A 4.0,4.0 0 1 0 33.8,0 Z"
+              fill="url(#wrench_silver)" stroke="#520810" stroke-opacity="0.48" stroke-width="1" stroke-linejoin="round"/>
+        <!-- Machined Recessed Shaft Groove -->
+        <rect x="-12.5" y="-2.2" width="32" height="4.4" rx="2.2" ry="2.2" fill="url(#wrench_groove)"/>
+        <!-- Crisp Specular Highlight along Upper Wrench Edge -->
+        <path d="M -34.2,-9.2 C -30.5,-11.4 -24.5,-11.4 -19.5,-8.6 M -13.5,-4.2 L 20.8,-4.2"
+              fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.88"/>
+        <!-- Subtle Box-End Inner Rim Glint -->
+        <path d="M 26.3,-2.5 A 4.4,4.4 0 0 1 33.4,-2.2"
+              fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" opacity="0.72"/>
+      </g>
+    </g>
+
+    <!-- LAYER B: GLOSSY GOLDEN-CREAM MAGIC WAND & FACETED STAR-SPARKLE EMBLEM -->
+    <g filter="url(#wand_shadow)">
+      <!-- Wand Shaft (Bottom-Left to Upper-Right) -->
+      <g transform="translate(64,67) rotate(-45)">
+        <!-- Main Glossy Golden-Cream Tapered Shaft -->
+        <path d="M -38.5,-3.3 L 22,-4.7 C 24.2,-4.7 25.6,-2.7 25.6,0 C 25.6,2.7 24.2,4.7 22,4.7 L -38.5,3.3 C -40.5,3.3 -41.8,1.8 -41.8,0 C -41.8,-1.8 -40.5,-3.3 -38.5,-3.3 Z"
+              fill="url(#wand_cream)" stroke="#6e3c06" stroke-opacity="0.58" stroke-width="0.95"/>
+        <!-- Glossy Ivory-White Magic Tip Band -->
+        <path d="M 5.5,-4.3 L 18.2,-4.6 L 18.2,4.6 L 5.5,4.3 Z"
+              fill="url(#wand_tip_ivory)"/>
+        <!-- Two Machined Gold Ferrule Collars -->
+        <rect x="3.5" y="-4.7" width="3.0" height="9.4" rx="1.1" fill="url(#gold_ferrule)" stroke="#754107" stroke-opacity="0.45" stroke-width="0.6"/>
+        <rect x="16.8" y="-5.0" width="3.0" height="10.0" rx="1.1" fill="url(#gold_ferrule)" stroke="#754107" stroke-opacity="0.45" stroke-width="0.6"/>
+        <!-- End-Cap Gold Pommel Ring -->
+        <rect x="-38.5" y="-3.8" width="3.2" height="7.6" rx="1.2" fill="url(#gold_ferrule)" stroke="#754107" stroke-opacity="0.42" stroke-width="0.55"/>
+        <!-- Crisp Specular Gloss Highlight Along Wand -->
+        <line x1="-34" y1="-1.6" x2="15" y2="-2.2" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.88"/>
+      </g>
+
+      <!-- Sculptural Faceted 4-Point Banana-Gold Star-Sparkle Emblem at Wand Tip -->
+      <g>
+        <!-- Star Base Silhouette -->
+        <path d="M 81,28.5
+                 C 82.8,41.2 85.8,45.2 102.5,50
+                 C 85.8,54.8 82.8,58.8 81,71.5
+                 C 79.2,58.8 76.2,54.8 59.5,50
+                 C 76.2,45.2 79.2,41.2 81,28.5 Z"
+              fill="url(#star_gold_light)" stroke="#8c5008" stroke-opacity="0.55" stroke-width="0.95" stroke-linejoin="round"/>
+        <!-- Sculpted 3D Beveled Gold Facets (Right & Bottom Shadow Facets) -->
+        <path d="M 81,28.5 L 81,50 L 85.8,45.2 C 83.4,42.5 82.0,37.0 81,28.5 Z" fill="#f9c440" opacity="0.55"/>
+        <path d="M 102.5,50 L 81,50 L 85.8,54.8 C 88.5,52.6 94.0,51.2 102.5,50 Z" fill="#d98714" opacity="0.62"/>
+        <path d="M 81,71.5 L 81,50 L 85.8,54.8 C 83.4,57.5 82.0,63.0 81,71.5 Z" fill="#e69e1c" opacity="0.55"/>
+        <path d="M 59.5,50 L 81,50 L 76.2,54.8 C 73.5,52.6 68.0,51.2 59.5,50 Z" fill="#f9c440" opacity="0.42"/>
+        <!-- Bright White-Gold Center Core Specular Star -->
+        <path d="M 81,38 C 82.0,45.5 84.0,48.0 93.0,50 C 84.0,52.0 82.0,54.5 81,62 C 80.0,54.5 78.0,52.0 69.0,50 C 78.0,48.0 80.0,45.5 81,38 Z"
+              fill="#ffffff" opacity="0.72"/>
+      </g>
+    </g>
+
+    <!-- CRISP BANANA-GOLD 4-POINT SPARKLES -->
+    <g filter="url(#sparkle_glow)">
+      <!-- Upper-Left Medium Sparkle -->
+      <path d="M 55.5,27.5 C 56.4,32.6 57.6,33.8 62.7,34.7 C 57.6,35.6 56.4,36.8 55.5,41.9 C 54.6,36.8 53.4,35.6 48.3,34.7 C 53.4,33.8 54.6,32.6 55.5,27.5 Z"
+            fill="#ffe885" stroke="#995b0a" stroke-opacity="0.32" stroke-width="0.6"/>
+      <circle cx="55.5" cy="34.7" r="1.4" fill="#ffffff" opacity="0.9"/>
+
+      <!-- Lower-Right Crisp Sparkle -->
+      <path d="M 97.5,67.0 C 98.2,71.0 99.2,72.0 103.2,72.7 C 99.2,73.4 98.2,74.4 97.5,78.4 C 96.8,74.4 95.8,73.4 91.8,72.7 C 95.8,72.0 96.8,71.0 97.5,67.0 Z"
+            fill="#ffe16b" stroke="#995b0a" stroke-opacity="0.32" stroke-width="0.6"/>
+      <circle cx="97.5" cy="72.7" r="1.15" fill="#ffffff" opacity="0.88"/>
+
+      <!-- Mid-Left Small Sparkle -->
+      <path d="M 33.5,62.5 C 34.0,65.3 34.7,66.0 37.5,66.5 C 34.7,67.0 34.0,67.7 33.5,70.5 C 33.0,67.7 32.3,67.0 29.5,66.5 C 32.3,66.0 33.0,65.3 33.5,62.5 Z"
+            fill="#fff0a6"/>
+
+      <!-- Tiny Star Dust Dots -->
+      <circle cx="99.5" cy="33.5" r="1.7" fill="#fff2b2" opacity="0.92"/>
+      <circle cx="65.5" cy="26.5" r="1.35" fill="#ffe16b" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.48"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#520810" stroke-opacity="0.55" stroke-width="1"/>
+</svg>

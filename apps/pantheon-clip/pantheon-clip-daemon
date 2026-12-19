@@ -1,0 +1,470 @@
+#!/usr/bin/env python3
+"""Pantheon 8 Clipboard History Daemon.
+
+Captures clipboard changes (both text and images) on Pantheon 8 Wayland (Gala / Mutter)
+and X11 sessions using event-driven XFixesSetSelectionOwnerNotify via XWayland's native
+Mutter clipboard bridge (0% idle CPU, zero focus stealing, instant capture).
+
+Stores history atomically in ~/.local/share/pantheon-clip/history.json
+and captured images in ~/.local/share/pantheon-clip/images/<hash>.png.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import fcntl
+import hashlib
+import io
+import json
+import logging
+import os
+import select
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+from Xlib import display as xdisplay
+from Xlib.error import ConnectionClosedError, DisplayConnectionError
+from Xlib.ext import xfixes
+
+_XDG_DATA_HOME = Path(
+    os.path.expanduser(
+        os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    )
+)
+_ENV_DATA_DIR = os.environ.get("PANTHEON_CLIP_DATA_DIR")
+DATA_DIR = (
+    Path(os.path.expanduser(_ENV_DATA_DIR))
+    if _ENV_DATA_DIR
+    else (_XDG_DATA_HOME / "pantheon-clip")
+)
+IMAGES_DIR = DATA_DIR / "images"
+HISTORY_FILE = DATA_DIR / "history.json"
+LOCK_FILE = DATA_DIR / ".lock"
+
+MAX_ITEMS = 100
+MAX_TEXT_BYTES = 1 * 1024 * 1024       # 1 MiB
+MAX_IMAGE_BYTES = 25 * 1024 * 1024     # 25 MiB
+XCLIP_TIMEOUT = 2.0
+DEBOUNCE_SEC = 0.045
+
+IMAGE_TARGETS = (
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/bmp",
+    "image/tiff",
+)
+TEXT_TARGETS = (
+    "UTF8_STRING",
+    "text/plain;charset=utf-8",
+    "text/plain",
+    "STRING",
+)
+SENSITIVE_TARGETS = {
+    "x-kde-passwordManagerHint",
+    "application/x-keepass",
+    "x-gnome-password",
+}
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [pantheon-clip-daemon] %(levelname)s: %(message)s",
+    stream=sys.stderr,
+)
+log = logging.getLogger("pantheon-clip-daemon")
+
+_STOP = False
+
+
+def _handle_signal(signum: int, _frame: Any) -> None:
+    global _STOP
+    log.info("Received signal %s, shutting down cleanly.", signum)
+    _STOP = True
+
+
+def ensure_dirs() -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+
+
+@contextlib.contextmanager
+def store_lock():
+    ensure_dirs()
+    with open(LOCK_FILE, "a+", encoding="utf-8") as lock_fh:
+        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+
+
+def load_history_unlocked() -> list[dict[str, Any]]:
+    if not HISTORY_FILE.exists():
+        return []
+    try:
+        raw = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        if isinstance(raw, dict) and isinstance(raw.get("items"), list):
+            return raw["items"]
+        if isinstance(raw, list):
+            return raw
+    except Exception as exc:
+        log.warning("Failed to parse %s: %s", HISTORY_FILE, exc)
+    return []
+
+
+def prune_orphan_images_unlocked(items: list[dict[str, Any]]) -> None:
+    referenced = {
+        Path(it["image_path"]).name
+        for it in items
+        if it.get("type") == "image" and it.get("image_path")
+    }
+    try:
+        for entry in IMAGES_DIR.iterdir():
+            if entry.is_file() and entry.name not in referenced:
+                entry.unlink(missing_ok=True)
+    except Exception as exc:
+        log.debug("Orphan image cleanup warning: %s", exc)
+
+
+def save_history_unlocked(items: list[dict[str, Any]]) -> None:
+    ensure_dirs()
+    payload = {"version": 1, "items": items}
+    fd, tmp_name = tempfile.mkstemp(prefix=".history.", suffix=".tmp", dir=str(DATA_DIR))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, HISTORY_FILE)
+    except Exception:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp_name)
+        raise
+    prune_orphan_images_unlocked(items)
+
+
+def trim_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    if len(items) <= MAX_ITEMS:
+        return items
+    # Keep all pinned items; keep newest unpinned items up to MAX_ITEMS total.
+    kept: list[dict[str, Any]] = []
+    unpinned_budget = max(0, MAX_ITEMS - sum(1 for it in items if it.get("pinned")))
+    unpinned_seen = 0
+    for it in items:
+        if it.get("pinned"):
+            kept.append(it)
+        elif unpinned_seen < unpinned_budget:
+            kept.append(it)
+            unpinned_seen += 1
+    return kept
+
+
+def record_item(new_item: dict[str, Any]) -> bool:
+    """Insert or bump item in history.json. Returns True if history changed."""
+    with store_lock():
+        items = load_history_unlocked()
+        item_type = new_item["type"]
+        item_hash = new_item["hash"]
+
+        existing_idx = None
+        for idx, it in enumerate(items):
+            if it.get("type") == item_type and it.get("hash") == item_hash:
+                existing_idx = idx
+                break
+
+        if existing_idx == 0:
+            # Already at the very top; just refresh timestamp quietly if older than 2s
+            prev_ts = float(items[0].get("timestamp", 0.0))
+            if new_item["timestamp"] - prev_ts < 2.0:
+                return False
+            items[0]["timestamp"] = new_item["timestamp"]
+            save_history_unlocked(items)
+            return True
+
+        pinned = False
+        if existing_idx is not None:
+            pinned = bool(items[existing_idx].get("pinned", False))
+            items.pop(existing_idx)
+
+        new_item["pinned"] = pinned
+        items.insert(0, new_item)
+        items = trim_items(items)
+        save_history_unlocked(items)
+        return True
+
+
+def run_xclip(args: list[str], display_name: str) -> bytes | None:
+    env = os.environ.copy()
+    env["DISPLAY"] = display_name
+    try:
+        proc = subprocess.run(
+            ["xclip", "-selection", "clipboard", "-o", *args],
+            env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=XCLIP_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        log.debug("xclip timed out for args=%s", args)
+        return None
+    except OSError as exc:
+        log.error("Failed to invoke xclip: %s", exc)
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def get_targets(display_name: str) -> list[str]:
+    out = run_xclip(["-t", "TARGETS"], display_name)
+    if not out:
+        return []
+    return [line.strip() for line in out.decode("utf-8", "ignore").splitlines() if line.strip()]
+
+
+def read_text_clipboard(targets: list[str], display_name: str) -> str | None:
+    target_set = set(targets)
+    candidates = [t for t in TEXT_TARGETS if t in target_set]
+    if not candidates:
+        return None
+    for target in candidates:
+        raw = run_xclip(["-t", target], display_name)
+        if raw is None:
+            continue
+        if len(raw) > MAX_TEXT_BYTES:
+            log.info("Skipping oversized text clipboard item (%d bytes).", len(raw))
+            return None
+        text = raw.decode("utf-8", "replace")
+        # Normalize CRLF to LF for consistent deduplication
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        if text.strip():
+            return text
+    return None
+
+
+def read_image_clipboard(targets: list[str], display_name: str) -> dict[str, Any] | None:
+    target_set = set(targets)
+    chosen = next((t for t in IMAGE_TARGETS if t in target_set), None)
+    if not chosen:
+        return None
+    raw = run_xclip(["-t", chosen], display_name)
+    if not raw or len(raw) > MAX_IMAGE_BYTES:
+        return None
+    try:
+        with Image.open(io.BytesIO(raw)) as img:
+            img.load()
+            width, height = img.size
+            if width <= 0 or height <= 0:
+                return None
+            # Normalize to PNG bytes (if already PNG and valid, keep raw bytes when compact)
+            if chosen == "image/png" and raw.startswith(b"\x89PNG\r\n\x1a\n"):
+                png_bytes = raw
+            else:
+                out_buf = io.BytesIO()
+                converted = img.convert("RGBA") if img.mode in ("RGBA", "LA", "P") else img.convert("RGB")
+                converted.save(out_buf, format="PNG", optimize=True)
+                png_bytes = out_buf.getvalue()
+    except Exception as exc:
+        log.debug("Failed to decode clipboard image (%s): %s", chosen, exc)
+        return None
+
+    digest = hashlib.sha256(png_bytes).hexdigest()
+    ensure_dirs()
+    img_path = IMAGES_DIR / f"{digest[:24]}.png"
+    if not img_path.exists():
+        fd, tmp_name = tempfile.mkstemp(prefix=".img.", suffix=".png", dir=str(IMAGES_DIR))
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(png_bytes)
+                fh.flush()
+            os.replace(tmp_name, img_path)
+        except Exception:
+            with contextlib.suppress(OSError):
+                os.unlink(tmp_name)
+            raise
+
+    return {
+        "id": digest[:16],
+        "type": "image",
+        "image_path": str(img_path),
+        "width": width,
+        "height": height,
+        "size_bytes": len(png_bytes),
+        "hash": digest,
+        "timestamp": time.time(),
+        "pinned": False,
+    }
+
+
+def _is_office_rich_text(target_set: set[str]) -> bool:
+    for t in target_set:
+        low = t.lower()
+        if low in ("text/rtf", "text/richtext") or "openoffice" in low or "libreoffice" in low:
+            return True
+    return False
+
+
+def _is_image_companion_text(text: str) -> bool:
+    """Return True if plain text alongside image/* looks like an image URL, file path,
+    filename, or short single-line browser alt/placeholder rather than copied prose."""
+    s = text.strip()
+    if not s:
+        return True
+    if "\n" in s:
+        return False
+    low = s.lower()
+    if low.startswith(("http://", "https://", "file://", "data:image/")):
+        return True
+    if s.startswith("/") and len(s) < 512:
+        return True
+    if Path(s).suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".svg", ".tiff"):
+        return True
+    # Short single-line alt text / placeholder (e.g. browser Copy Image or WeChat "[图片]")
+    if len(s) <= 200:
+        return True
+    return False
+
+
+def capture_current_clipboard(display_name: str) -> None:
+    targets = get_targets(display_name)
+    if not targets:
+        return
+    target_set = set(targets)
+    if target_set & SENSITIVE_TARGETS:
+        log.info("Skipping password-manager sensitive clipboard item.")
+        return
+
+    has_image = any(t in target_set for t in IMAGE_TARGETS)
+    has_text = any(t in target_set for t in TEXT_TARGETS)
+
+    # Pure image copy (screenshots, image viewers, "Copy Image" without plain text)
+    if has_image and not has_text:
+        item = read_image_clipboard(targets, display_name)
+        if item and record_item(item):
+            log.info("Captured image %dx%d (%d bytes)", item["width"], item["height"], item["size_bytes"])
+        return
+
+    # Both image/* and text/plain advertised:
+    # Browser "Copy Image" (Firefox/Chromium/Electron/WeChat) advertises image/png alongside
+    # text/html + text/plain (empty, image URL, file path, or alt text), whereas office suites
+    # (LibreOffice) advertise text/rtf / openoffice targets + a fallback bitmap for copied text.
+    text: str | None = None
+    if has_text:
+        text = read_text_clipboard(targets, display_name)
+
+    if has_image:
+        prefer_image = (
+            text is None
+            or (not _is_office_rich_text(target_set) and _is_image_companion_text(text))
+        )
+        if prefer_image:
+            item = read_image_clipboard(targets, display_name)
+            if item and record_item(item):
+                log.info("Captured image %dx%d (%d bytes)", item["width"], item["height"], item["size_bytes"])
+                return
+            if item is not None:
+                # Valid image already at top (deduplicated); do not overwrite with companion URL/text
+                return
+
+    if text is not None:
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        item = {
+            "id": digest[:16],
+            "type": "text",
+            "text": text,
+            "hash": digest,
+            "timestamp": time.time(),
+            "pinned": False,
+        }
+        if record_item(item):
+            preview = text.strip().replace("\n", " ")[:48]
+            log.info("Captured text (%d chars): %r", len(text), preview)
+        return
+
+    if has_image:
+        item = read_image_clipboard(targets, display_name)
+        if item and record_item(item):
+            log.info("Captured image %dx%d (%d bytes)", item["width"], item["height"], item["size_bytes"])
+
+
+def watch_loop(display_name: str) -> None:
+    log.info("Connecting to X11/XWayland display %s (XFixes clipboard bridge)...", display_name)
+    disp = xdisplay.Display(display_name)
+    try:
+        if not disp.has_extension("XFIXES"):
+            raise RuntimeError("XFIXES extension unavailable on display " + display_name)
+        ver = disp.xfixes_query_version()
+        log.info("Connected to %s with XFIXES %s.%s", display_name, ver.major_version, ver.minor_version)
+
+        root = disp.screen().root
+        clip_atom = disp.intern_atom("CLIPBOARD")
+        disp.xfixes_select_selection_input(
+            root,
+            clip_atom,
+            xfixes.XFixesSetSelectionOwnerNotifyMask,
+        )
+        disp.flush()
+
+        # Seed history with current clipboard content if non-empty
+        capture_current_clipboard(display_name)
+
+        fd = disp.fileno()
+        while not _STOP:
+            readable, _, _ = select.select([fd], [], [], 1.5)
+            if not readable:
+                continue
+
+            triggered = False
+            while disp.pending_events():
+                ev = disp.next_event()
+                if ev.__class__.__name__ == "SetSelectionOwnerNotify":
+                    triggered = True
+
+            if not triggered:
+                continue
+
+            # Brief debounce so multi-step selection ownership handoffs settle
+            time.sleep(DEBOUNCE_SEC)
+            while disp.pending_events():
+                disp.next_event()
+
+            capture_current_clipboard(display_name)
+    finally:
+        with contextlib.suppress(Exception):
+            disp.close()
+
+
+def main() -> int:
+    signal.signal(signal.SIGTERM, _handle_signal)
+    signal.signal(signal.SIGINT, _handle_signal)
+    ensure_dirs()
+
+    display_name = os.environ.get("DISPLAY") or ":0"
+    backoff = 1.0
+    while not _STOP:
+        try:
+            watch_loop(display_name)
+            backoff = 1.0
+        except (ConnectionClosedError, DisplayConnectionError, OSError) as exc:
+            if _STOP:
+                break
+            log.warning("Display connection lost (%s); retrying in %.1fs...", exc, backoff)
+            time.sleep(backoff)
+            backoff = min(backoff * 1.5, 10.0)
+        except Exception as exc:
+            if _STOP:
+                break
+            log.exception("Unexpected error in clipboard watch loop: %s", exc)
+            time.sleep(2.0)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

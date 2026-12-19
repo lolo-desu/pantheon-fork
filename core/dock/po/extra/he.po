@@ -1,0 +1,70 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"PO-Revision-Date: 2025-10-30 09:55+0000\n"
+"Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
+"Language-Team: Hebrew <https://l10n.elementaryos.org/projects/desktop/dock-"
+"extra/he/>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
+"n % 10 == 0) ? 2 : 3));\n"
+"X-Generator: Weblate 5.11.4\n"
+
+#: data/dock.metainfo.xml.in:11
+msgid "Dock"
+msgstr "מעגן"
+
+#: data/dock.metainfo.xml.in:12
+msgid "Launch apps and switch between them"
+msgstr "הפעלת יישומים ומעבר ביניהם"
+
+#: data/dock.metainfo.xml.in:21
+msgid "elementary, Inc."
+msgstr "elementary בע״מ."
+
+#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
+#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
+#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
+#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
+#: data/dock.metainfo.xml.in:119
+msgid "Updated translations"
+msgstr "התרגומים עודכנו"
+
+#: data/dock.metainfo.xml.in:93
+msgid "Open context menus with long-press"
+msgstr "אפשר לפתוח תפריטי הקשר בלחיצה ארוכה"
+
+#: data/dock.metainfo.xml.in:94
+msgid "Cycle through windows when hovering over an app with drag-and-drop"
+msgstr "מעבר במחזוריות בין החלונות בעת ריחוף מעל יישום עם גרירה"
+
+#: data/dock.metainfo.xml.in:95
+msgid "Improve memory usage"
+msgstr "שיפור ניצולת הזיכרון"
+
+#: data/dock.metainfo.xml.in:96
+msgid "Fix dock bounds when hide mode is 'Never'"
+msgstr "תוקנו גבולות המעגן כשמצב ההסתרה הוא‚אף פעם’"
+
+#: data/dock.metainfo.xml.in:120
+msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+msgstr "תוקנה תקלה בגרירת קובץ שאינו משגר למעגן"
+
+#: data/dock.metainfo.xml.in:121
+msgid ""
+"Hide badges, progressbars, and running indicators while dragging a launcher"
+msgstr "הסתרת עיטורים, סרגל התקדמות ומחווני הפעלה בעת גרירת משגר"
+
+#: data/dock.metainfo.xml.in:135
+msgid "Complete rewrite 🎉️"
+msgstr "שכתוב מלא מחדש 🎉️"

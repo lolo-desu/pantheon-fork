@@ -1,0 +1,735 @@
+# Indonesian translation for beat-box
+# Copyright (c) 2012 Rosetta Contributors and Canonical Ltd 2012
+# This file is distributed under the same license as the beat-box package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2012.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: beat-box\n"
+"Report-Msgid-Bugs-To: https://github.com/elementary/gala/issues\n"
+"POT-Creation-Date: 2026-09-04 15:01+0000\n"
+"PO-Revision-Date: 2026-09-07 10:02+0000\n"
+"Last-Translator: Chairul Akmal <chairulakmal@protonmail.com>\n"
+"Language-Team: Indonesian <https://l10n.elementaryos.org/projects/desktop/"
+"gala/id/>\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.5\n"
+"X-Launchpad-Export-Date: 2017-02-21 05:47+0000\n"
+
+#: daemon/OSK/Window/Keyboard/KeyButton.vala:16
+msgid "Unknown Key"
+msgstr "Tombol Tidak Dikenal"
+
+#: daemon/DBus.vala:31 daemon-gtk3/BackgroundMenu.vala:11
+msgid "Change Wallpaper…"
+msgstr "Ubah Gambar Latar…"
+
+#: daemon/DBus.vala:35 daemon-gtk3/BackgroundMenu.vala:16
+msgid "Display Settings…"
+msgstr "Pengaturan Tampilan…"
+
+#: daemon/DBus.vala:41 daemon-gtk3/BackgroundMenu.vala:22
+msgid "System Settings…"
+msgstr "Pengaturan Sistem…"
+
+#: daemon/DBus.vala:152 daemon-gtk3/BackgroundMenu.vala:47
+msgid "Failed to open System Settings"
+msgstr "Gagal membuka Pengaturan Sistem"
+
+#: daemon/DBus.vala:153 daemon-gtk3/BackgroundMenu.vala:48
+msgid "A handler for the “settings://” URI scheme must be installed."
+msgstr "Penangan untuk skema URI “settings://” harus dipasang."
+
+#: data/gala-multitaskingview.desktop.in:3
+#: data/gala-multitaskingview.desktop.in:5
+msgid "Multitasking View"
+msgstr "Tampilan Multitugas"
+
+#: data/gala-multitaskingview.desktop.in:4
+msgid "View all open windows and workspaces"
+msgstr "Lihat semua jendela dan ruang kerja yang terbuka"
+
+#: data/gala-other.desktop.in:3
+msgid "Other"
+msgstr "Lainnya"
+
+#: data/gala-other.desktop.in:4
+msgid "Fallback desktop file for notifications from outdated applications."
+msgstr "Berkas desktop cadangan untuk notifikasi dari aplikasi usang."
+
+#: data/gala.metainfo.xml.in:11
+msgid "Multitasking & Window Management"
+msgstr "Multitugas & Manajemen Jendela"
+
+#: data/gala.metainfo.xml.in:12
+msgid "A window & compositing manager for Pantheon"
+msgstr "Manajer jendela & pengomposisian untuk Pantheon"
+
+#: data/gala.metainfo.xml.in:14
+msgid ""
+"A window & compositing manager based on libmutter and designed by elementary "
+"for use with Pantheon."
+msgstr ""
+"Manajer jendela & pengomposisian berbasis libmutter dan dirancang oleh "
+"elementary untuk digunakan dengan Pantheon."
+
+#: data/gala.metainfo.xml.in:24
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/gala.metainfo.xml.in:32 data/gala.metainfo.xml.in:45
+#: data/gala.metainfo.xml.in:63 data/gala.metainfo.xml.in:76
+#: data/gala.metainfo.xml.in:94 data/gala.metainfo.xml.in:108
+#: data/gala.metainfo.xml.in:128 data/gala.metainfo.xml.in:152
+#: data/gala.metainfo.xml.in:187 data/gala.metainfo.xml.in:199
+#: data/gala.metainfo.xml.in:214 data/gala.metainfo.xml.in:240
+#: data/gala.metainfo.xml.in:252 data/gala.metainfo.xml.in:266
+#: data/gala.metainfo.xml.in:299 data/gala.metainfo.xml.in:330
+#: data/gala.metainfo.xml.in:343 data/gala.metainfo.xml.in:358
+#: data/gala.metainfo.xml.in:375 data/gala.metainfo.xml.in:391
+#: data/gala.metainfo.xml.in:432 data/gala.metainfo.xml.in:457
+#: data/gala.metainfo.xml.in:473
+msgid "Improvements:"
+msgstr "Peningkatan:"
+
+#: data/gala.metainfo.xml.in:34
+msgid "Fixed a frequent crash when using the classic session"
+msgstr "Perbaiki mogok yang sering terjadi saat menggunakan sesi klasik"
+
+#: data/gala.metainfo.xml.in:35 data/gala.metainfo.xml.in:52
+#: data/gala.metainfo.xml.in:66 data/gala.metainfo.xml.in:78
+#: data/gala.metainfo.xml.in:96 data/gala.metainfo.xml.in:110
+#: data/gala.metainfo.xml.in:130 data/gala.metainfo.xml.in:154
+#: data/gala.metainfo.xml.in:189 data/gala.metainfo.xml.in:201
+#: data/gala.metainfo.xml.in:216 data/gala.metainfo.xml.in:242
+#: data/gala.metainfo.xml.in:254 data/gala.metainfo.xml.in:268
+#: data/gala.metainfo.xml.in:301 data/gala.metainfo.xml.in:332
+#: data/gala.metainfo.xml.in:345 data/gala.metainfo.xml.in:360
+#: data/gala.metainfo.xml.in:379 data/gala.metainfo.xml.in:395
+#: data/gala.metainfo.xml.in:438 data/gala.metainfo.xml.in:460
+#: data/gala.metainfo.xml.in:475
+msgid "Updated translations"
+msgstr "Terjemahan diperbarui"
+
+#: data/gala.metainfo.xml.in:47
+msgid "Show transient windows over their parents in the multitasking view"
+msgstr "Tampilkan jendela sementara di atas induknya pada tampilan multitugas"
+
+#: data/gala.metainfo.xml.in:48
+msgid "Added a brand new on screen keyboard for the secure session"
+msgstr "Tambah papan ketik di layar yang serba baru untuk sesi aman"
+
+#: data/gala.metainfo.xml.in:49
+msgid "Screenshotting a window now includes open menus"
+msgstr "Menangkap layar jendela kini menyertakan menu yang terbuka"
+
+#: data/gala.metainfo.xml.in:50
+msgid ""
+"On touchscreens swiping up from the bottom will now open the multitasking "
+"view"
+msgstr ""
+"Pada layar sentuh, mengusap ke atas dari bawah kini membuka tampilan "
+"multitugas"
+
+#: data/gala.metainfo.xml.in:51
+msgid ""
+"Fixed various edge cases that could lead to glitches with minimize and "
+"maximize animations"
+msgstr ""
+"Perbaiki berbagai kasus khusus yang dapat menyebabkan gangguan pada animasi "
+"minimalkan dan maksimalkan"
+
+#: data/gala.metainfo.xml.in:65
+msgid "Fixed a frequent crash with multi monitor setups"
+msgstr "Perbaiki mogok yang sering terjadi pada penyiapan multi monitor"
+
+#: data/gala.metainfo.xml.in:111 data/gala.metainfo.xml.in:131
+#: data/gala.metainfo.xml.in:155
+msgid "Improved HiDPI support"
+msgstr "Tingkatkan dukungan HiDPI"
+
+#: data/gala.metainfo.xml.in:132
+msgid "Improve Reduced Motion behavior"
+msgstr "Tingkatkan perilaku Kurangi Gerakan"
+
+#: data/gala.metainfo.xml.in:156
+msgid "Improved render performance"
+msgstr "Tingkatkan kinerja render"
+
+#: data/gala.metainfo.xml.in:157
+msgid "Reveal dock and panel in sync when starting"
+msgstr "Tampilkan dock dan panel secara serempak saat memulai"
+
+#: data/gala.metainfo.xml.in:158
+msgid "Improved workspace switch dock animation"
+msgstr "Tingkatkan animasi dock saat berpindah ruang kerja"
+
+#: data/gala.metainfo.xml.in:159
+msgid "Picture-in-Picture windows now have rounded corners"
+msgstr "Jendela Gambar-dalam-Gambar kini memiliki sudut membulat"
+
+#: data/gala.metainfo.xml.in:269
+msgid "Window state is now saved on sleep and shutdown"
+msgstr "Keadaan jendela kini disimpan saat tidur dan matikan"
+
+#: data/gala.metainfo.xml.in:270
+msgid "Remove scaling effect from menus"
+msgstr "Hapus efek penskalaan dari menu"
+
+#: data/gala.metainfo.xml.in:271
+msgid "Swipe up to close windows in Multitasking View"
+msgstr "Usap ke atas untuk menutup jendela di Tampilan Multitugas"
+
+#: data/gala.metainfo.xml.in:302
+msgid "Fixed rare crash when a dock window was killed"
+msgstr "Perbaiki mogok langka saat jendela dock dimatikan"
+
+#: data/gala.metainfo.xml.in:303
+msgid "Added interactive screenshot shortcut"
+msgstr "Tambah pintasan tangkapan layar interaktif"
+
+#: data/gala.metainfo.xml.in:304
+msgid "Fixed crash when using tiling shortcuts"
+msgstr "Perbaiki mogok saat menggunakan pintasan perekatan"
+
+#: data/gala.metainfo.xml.in:333
+msgid "Improved shadows performance"
+msgstr "Tingkatkan kinerja bayangan"
+
+#: data/gala.metainfo.xml.in:377
+msgid "Fix a potential crash when moving windows between workspaces"
+msgstr "Perbaiki potensi mogok saat memindahkan jendela antar ruang kerja"
+
+#: data/gala.metainfo.xml.in:378
+msgid "Fix notification animation when entering multitasking view"
+msgstr "Perbaiki animasi notifikasi saat memasuki tampilan multitugas"
+
+#: data/gala.metainfo.xml.in:393
+msgid "Improve keyboard navigation in Multitasking View"
+msgstr "Tingkatkan navigasi papan ketik di Tampilan Multitugas"
+
+#: data/gala.metainfo.xml.in:394
+msgid "Change panel color at the same time as wallpaper transition"
+msgstr "Ubah warna panel bersamaan dengan transisi gambar latar"
+
+#: data/gala.metainfo.xml.in:434
+msgid ""
+"Changing the wallpaper or going to sleep respects the \"Reduce Motion\" "
+"option"
+msgstr ""
+"Mengubah gambar latar atau masuk ke mode tidur menghormati opsi \"Kurangi "
+"Gerakan\""
+
+#: data/gala.metainfo.xml.in:435
+msgid "Use appropriate drag-and-drop pointers when moving windows"
+msgstr "Gunakan penunjuk seret-dan-lepas yang sesuai saat memindahkan jendela"
+
+#: data/gala.metainfo.xml.in:436
+msgid "Fix the issue when gestures in the multitasking view might stop working"
+msgstr ""
+"Perbaiki masalah saat gestur di tampilan multitugas dapat berhenti berfungsi"
+
+#: data/gala.metainfo.xml.in:437
+msgid "Improve dynamic workspaces behaviour with multiple monitors"
+msgstr "Tingkatkan perilaku ruang kerja dinamis dengan banyak monitor"
+
+#: data/gala.metainfo.xml.in:459
+msgid "Improve handling of move-to-workspace shortcut"
+msgstr "Tingkatkan penanganan pintasan move-to-workspace"
+
+#: lib/AppSystem/App.vala:51
+msgctxt "program"
+msgid "Unknown"
+msgstr "Tidak Dikenal"
+
+#: src/Dialogs/CloseDialog.vala:23
+#, c-format
+msgid "“%s” is not responding"
+msgstr "“%s” tidak merespons"
+
+#: src/Dialogs/CloseDialog.vala:25
+msgid "Application is not responding"
+msgstr "Aplikasi tidak merespons"
+
+#: src/Dialogs/CloseDialog.vala:28
+msgid ""
+"You may choose to wait a short while for the application to continue, or "
+"force it to quit entirely."
+msgstr ""
+"Anda dapat memilih untuk menunggu beberapa saat agar aplikasi dilanjutkan, "
+"atau memaksanya untuk berhenti sepenuhnya."
+
+#: src/Dialogs/CloseDialog.vala:29
+msgid "Force Quit"
+msgstr "Hentikan Paksa"
+
+#: src/Dialogs/CloseDialog.vala:30
+msgid "Wait"
+msgstr "Tunggu"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:23
+#, c-format
+msgid "“%s” wants to inhibit system shortcuts"
+msgstr "“%s” ingin mengambil alih pintasan sistem"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:25
+msgid "An application wants to inhibit system shortcuts"
+msgstr "Sebuah aplikasi ingin mengambil alih pintasan sistem"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:28
+msgid "All system shortcuts will be redirected to the application."
+msgstr "Semua pintasan sistem akan dialihkan ke aplikasi."
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:29
+msgid "Allow"
+msgstr "Izinkan"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:30
+msgid "Deny"
+msgstr "Tolak"
+
+#: src/Misc/DesktopIntegration.vala:213
+msgid "Window has already focus"
+msgstr "Jendela sudah memiliki fokus"
+
+#. / TRANSLATORS: %s represents a timestamp here
+#: src/Misc/ScreenshotManager.vala:103
+#, c-format
+msgid "Screenshot from %s"
+msgstr "Tangkapan layar dari %s"
+
+#. / TRANSLATORS: %s represents a name of file manager
+#: src/Misc/ScreenshotManager.vala:168
+#, c-format
+msgid "Show in %s"
+msgstr "Tampilkan di %s"
+
+#: src/Misc/ScreenshotManager.vala:175 src/Misc/ScreenshotManager.vala:616
+msgid "Screenshot taken"
+msgstr "Tangkapan layar diambil"
+
+#: src/Misc/ScreenshotManager.vala:176
+msgid "Screenshot is saved to clipboard"
+msgstr "Tangkapan layar disimpan ke papan klip"
+
+#: src/Misc/ScreenshotManager.vala:176
+msgid "Screenshot saved to screenshots folder"
+msgstr "Tangkapan layar disimpan ke folder tangkapan layar"
+
+#: src/Misc/ScreenshotManager.vala:531
+msgid "Screenshots"
+msgstr "Tangkapan Layar"
+
+#: src/Misc/WindowMenuManager.vala:91
+msgid "Take Screenshot"
+msgstr "Ambil Tangkapan Layar"
+
+#: src/Misc/WindowMenuManager.vala:97
+msgid "Always on Top"
+msgstr "Selalu di Atas"
+
+#: src/Misc/WindowMenuManager.vala:99
+msgid "Show on all Workspaces"
+msgstr "Tampilkan di Semua Ruang Kerja"
+
+#: src/Misc/WindowMenuManager.vala:101
+msgid "Move to Workspace Left"
+msgstr "Pindahkan ke Ruang Kerja Sebelah Kiri"
+
+#: src/Misc/WindowMenuManager.vala:103
+msgid "Move to Workspace Right"
+msgstr "Pindahkan ke Ruang Kerja Sebelah Kanan"
+
+#: src/Misc/WindowMenuManager.vala:115
+msgid "Move"
+msgstr "Pindahkan"
+
+#: src/Misc/WindowMenuManager.vala:121
+msgid "Resize"
+msgstr "Ubah Ukuran"
+
+#: src/Misc/WindowMenuManager.vala:127
+msgid "Maximize"
+msgstr "Maksimalkan"
+
+#: src/Misc/WindowMenuManager.vala:131
+msgid "Untile"
+msgstr "Lepas Rekatan"
+
+#: src/Misc/WindowMenuManager.vala:131
+msgid "Unmaximize"
+msgstr "Kembalikan"
+
+#: src/Misc/WindowMenuManager.vala:142
+msgid "Minimize"
+msgstr "Minimalkan"
+
+#: src/Misc/WindowMenuManager.vala:148
+msgid "Close"
+msgstr "Tutup"
+
+#: src/Widgets/WindowSwitcher/WindowSwitcher.vala:57
+msgid "Window switcher"
+msgstr "Pengalih jendela"
+
+#: src/WindowManager.vala:1302
+#, c-format
+msgid "Changes will automatically revert after %i second."
+msgid_plural "Changes will automatically revert after %i seconds."
+msgstr[0] "Perubahan akan kembali secara otomatis setelah %i detik."
+
+#: src/WindowManager.vala:1309
+msgid "Keep new display settings?"
+msgstr "Pertahankan pengaturan tampilan baru?"
+
+#: src/WindowManager.vala:1313
+msgid "Keep Settings"
+msgstr "Pertahankan Pengaturan"
+
+#: src/WindowManager.vala:1314
+msgid "Use Previous Settings"
+msgstr "Gunakan Pengaturan Sebelumnya"
+
+#~ msgid "Hide"
+#~ msgstr "Sembunyikan"
+
+#~ msgid ""
+#~ "Set the keyboard layout correctly at startup so that the indicator "
+#~ "matches the selected layout"
+#~ msgstr ""
+#~ "Atur tata letak papan ketik dengan benar saat startup sehingga indikator "
+#~ "cocok dengan tata letak yang dipilih"
+
+#~ msgid ""
+#~ "Correctly set the active workspace highlight when entering Multitasking "
+#~ "View and animate 1:1 with multitouch gestures"
+#~ msgstr ""
+#~ "Atur sorotan ruang kerja aktif dengan benar saat memasuki Tampilan Multi "
+#~ "Tugas dan animasikan 1:1 dengan gerakan multi sentuh"
+
+#~ msgid "Scale rounded corners per-display"
+#~ msgstr "Menskalakan sudut membulat per tampilan"
+
+#~ msgid "Support fractional scaling"
+#~ msgstr "Mendukung penskalaan fraksional"
+
+#~ msgid "Performance improvements"
+#~ msgstr "Peningkatan performa"
+
+#~ msgid "Remove texture from Multitasking View"
+#~ msgstr "Hapus tekstur dari Tampilan Multi Tugas"
+
+#~ msgid "Avoid accidentally selecting windows in the window switcher"
+#~ msgstr "Hindari memilih jendela secara tidak sengaja di pengalih jendela"
+
+#~ msgid "Reload animated wallpapers when timezone changes"
+#~ msgstr "Muat ulang wallpaper animasi saat zona waktu berubah"
+
+#~ msgid "Fix awkward two-finger scroll in multitasking view"
+#~ msgstr "Memperbaiki gulir dua jari yang aneh dalam tampilan multi tugas"
+
+#~ msgid "Fixes:"
+#~ msgstr "Perbaikan:"
+
+#~ msgid "Fix regressions for OS 7"
+#~ msgstr "Memperbaiki regresi untuk OS 7"
+
+#~ msgid "Use access portal for force quit"
+#~ msgstr "Menggunakan portal akses untuk memaksa berhenti"
+
+#, fuzzy
+#~ msgid "Prevent window titles from being wider than the window switcher"
+#~ msgstr ""
+#~ "Kejernihan jendela yang terletak di belakang layar pada alt-tab-switcher."
+
+#, fuzzy
+#~ msgid "Correctly set the scale of app icons in the window switcher"
+#~ msgstr ""
+#~ "Kejernihan jendela yang terletak di belakang layar pada alt-tab-switcher."
+
+#, fuzzy
+#~ msgid "Dim the parents of modal dialogs"
+#~ msgstr ""
+#~ "Menjadikan jendela induk yang menampilkan sebuah dialog yang disematkan "
+#~ "ke modal menjadi redup"
+
+#~ msgid "applications-other"
+#~ msgstr "applications-other"
+
+#~ msgid "multitasking-view"
+#~ msgstr "multitasking-view"
+
+#~ msgid "Does the display look OK?"
+#~ msgstr "Apakah tampilannya terlihat baik?"
+
+#~ msgid "Keep This Configuration"
+#~ msgstr "Simpan Pengaturan Ini"
+
+#~ msgid "Restore Previous Configuration"
+#~ msgstr "Kembalikan Pengaturan Sebelumnya"
+
+#~ msgid "Action for the top left corner"
+#~ msgstr "Tindakan untuk pojok kiri atas"
+
+#~ msgid "Algorithm for window overview layout"
+#~ msgstr "Algoritma untuk tata letak ikhtisar jendela"
+
+#, fuzzy
+#~ msgid "Choose the algorithm used for exposing the windows."
+#~ msgstr "Pilih algoritma yang digunakan untuk menampilkan jendela"
+
+#~ msgid "Action for the top right corner"
+#~ msgstr "Tindakan untuk pojok kanan atas"
+
+#~ msgid "Action for the bottom left corner"
+#~ msgstr "Tindakan untuk pojok kiri bawah"
+
+#~ msgid "Action for the bottom right corner"
+#~ msgstr "Tindakan untuk pojok kanan bawah"
+
+#, fuzzy
+#~ msgid ""
+#~ "The command that will be executed for the hot corner action 'custom-"
+#~ "command' or multiple"
+#~ msgstr ""
+#~ "Perintah yang akan dilaksanakan untuk tindakan hotcorner 'perintah-"
+#~ "gubahan' atau beberapa"
+
+#, fuzzy
+#~ msgid ""
+#~ "If you just put a single command, it will be used for every hot corner "
+#~ "assigned to 'custom-command'. If you instead use the pattern 'hotcorner-"
+#~ "topleft:command;;hotcorner-bottomright:command' the specific commands "
+#~ "will be used per hotcorner. Possible identifiers are 'hotcorner-[topleft; "
+#~ "topright; bottomleft; bottomright]' followed by a ':' and then the "
+#~ "command. ';;' is used as delimiter between command defintions."
+#~ msgstr ""
+#~ "Jika Anda hanya memberikan satu perintah, itu akan digunakan untuk setiap "
+#~ "hotcorner yang telah dipilih ke 'perintah-gubahan'. Jika Anda menggunakan "
+#~ "pola 'hotcorner-topleft:perintah;;hotcorner-bottomright:perintah' maka "
+#~ "perintah yang terpilh akan digunakan pada tiap hotcorner. Pengenal yang "
+#~ "mungkin adalah 'hotcorner-[topleft; topright; bottomleft; bottomright]' "
+#~ "diikuti dengan sebuah ':' dan kemudian perintah ';;' digunakan sebagai "
+#~ "pembatas antara keterangan perintah."
+
+#~ msgid "Enable edge tiling when dropping windows on screen edges"
+#~ msgstr ""
+#~ "Menyalakan edge tiling ketika menjatuhkan jendela pada ujung-ujung layar"
+
+#~ msgid ""
+#~ "If enabled, dropping windows on vertical screen edges maximizes them "
+#~ "vertically and resizes them horizontally to cover half of the available "
+#~ "area. Dropping windows on the top screen edge maximizes them completely."
+#~ msgstr ""
+#~ "Jika dinyalakan, menjatuhkan jendela pada ujung vertikal layar akan "
+#~ "membesarkan jendela secara vertikal dan mengukur ulang secara horizontal "
+#~ "untuk menutup sebagian wilayah yang tersedia. Menjatuhkan jendela pada "
+#~ "ujung atas layar akan membesarkan semua jendela secara keseluruhan."
+
+#~ msgid "Panel main menu action"
+#~ msgstr "Tindakan menu utama panel"
+
+#, fuzzy
+#~ msgid ""
+#~ "Sets the command to run when the panel-main-menu keybinding is pressed."
+#~ msgstr ""
+#~ "Menetapkan perintah untuk dijalankan ketika perintah papan ketik panel-"
+#~ "main-menu ditekan"
+
+#~ msgid "Enable dynamic workspace instead of static ones"
+#~ msgstr "Menyalakan ruang kerja dinamis daripada yang statis"
+
+#, fuzzy
+#~ msgid ""
+#~ "Use a dynamically increasing or decreasing number, as needed, of "
+#~ "workspaces instead of a static, fixed number."
+#~ msgstr ""
+#~ "Menggunakan angka yang menaikkan atau menurunkan secara dinamis, seperti "
+#~ "yang dibutuhkan, pada ruang kerja daripada angka yang tetap"
+
+#~ msgid "Names that are recognized as dock windows for the window switcher"
+#~ msgstr ""
+#~ "Nama-nama yang dikenali sebagai galangan jendela untuk penukar jendela"
+
+#, fuzzy
+#~ msgid ""
+#~ "When launching the window-switcher, Gala iterates over this list and "
+#~ "attempts to find a window matching the names. If it does, it will hide "
+#~ "this window and fade it back in, once the the switcher is closed."
+#~ msgstr ""
+#~ "Ketika meluncurkan window-switcher, gala mengulangi daftar ini dan "
+#~ "berusaha untuk menemukan jendela yang sesuai dengan nama-nama. Jika "
+#~ "menemukannya, akan menyembunyikan jendela ini dan memudarkan kembali, "
+#~ "segera setelah penukar ditutup."
+
+#, fuzzy
+#~ msgid "Automatically move maximized windows to a new workspace"
+#~ msgstr "Lihat semua jendela dan ruang kerja yang terbuka"
+
+#~ msgid "Shortcut to move to first workspace"
+#~ msgstr "Pintasan untuk berpindah ke ruang kerja pertama"
+
+#~ msgid "Shortcut to move to last workspace"
+#~ msgstr "Pintasan untuk berpindah ke ruang kerja terakhir"
+
+#~ msgid "Shortcut to move the current window to first workspace"
+#~ msgstr "Pintasan untuk memindahkan jendela sekarang ke ruang kerja pertama"
+
+#~ msgid "Shortcut to move the current window to last workspace"
+#~ msgstr "Pintasan untuk memindahkan jendela sekarang ke ruang kerja terakhir"
+
+#~ msgid "Zoom in"
+#~ msgstr "Perbesar"
+
+#~ msgid "Zoom out"
+#~ msgstr "Perkecil"
+
+#~ msgid "Shortcut to open the window overview"
+#~ msgstr "Pintasan untuk membuka ikhtisar jendela"
+
+#~ msgid "Shortcut to open the window overview for all windows"
+#~ msgstr "Pintasan untuk membuka ikhtisar jendela untuk semua jendela"
+
+#~ msgid "Cycle to the next workspace to the right or to back to the first"
+#~ msgstr ""
+#~ "Putar ke ruang kerja selanjutnya ke sebelah kanan atau ke belakang ke "
+#~ "yang pertama"
+
+#~ msgid "Cycle to next keyboard layout"
+#~ msgstr "Putar ke tata letak papan ketik selanjutnya"
+
+#~ msgid "DEPRECATED: This key is deprecated and ignored."
+#~ msgstr "TIDAK BERLAKU: Kunci ini tidak berlaku dan diabaikan."
+
+#~ msgid "Cycle to previous keyboard layout"
+#~ msgstr "Putar ke tata letak papan ketik sebelumnya"
+
+#~ msgid "Attach modal dialogs"
+#~ msgstr "Menyematkan modal dialog"
+
+#~ msgid ""
+#~ "When true, instead of having independent titlebars, modal dialogs appear "
+#~ "attached to the titlebar of the parent window and are moved together with "
+#~ "the parent window."
+#~ msgstr ""
+#~ "Ketika benar, daripada memiliki bilah judul mandiri, modal dialog muncul "
+#~ "tersemat ke bilah judul dari jendela induk dan pindah bersamaan dengan "
+#~ "jendela induknya."
+
+#~ msgid "Arrangement of buttons on the titlebar"
+#~ msgstr "Susunan tombol pada bilah judul"
+
+#~ msgid ""
+#~ "Arrangement of buttons on the titlebar. The value should be a string, "
+#~ "such as \"menu:minimize,maximize,spacer,close\"; the colon separates the "
+#~ "left corner of the window from the right corner, and the button names are "
+#~ "comma-separated. Duplicate buttons are not allowed. Unknown button names "
+#~ "are silently ignored so that buttons can be added in future metacity "
+#~ "versions without breaking older versions. A special spacer tag can be "
+#~ "used to insert some space between two adjacent buttons."
+#~ msgstr ""
+#~ "Susunan tombol pada bilah judul. Nilainya harus berupa kalimat, seperti "
+#~ "\"menu:minimize,maximize,spacer,close\"; tanda titik dua memisahkan pojok "
+#~ "kiri dari jendela dari pojok kanan, dan nama-nama tombol dipisahkan oleh "
+#~ "koma. Tombol ganda tidak diperbolehkan. Nama tombol yang tidak diketahui "
+#~ "akan diabaikan diam-diam sehingga tombol dapat ditambahkan di versi "
+#~ "metacity mendatang tanpa merusak versi yang lama. Sebuah tanda pemisah "
+#~ "khusus dapat digunakan untuk menyelipkan beberapa spasi di antara dua "
+#~ "tombol yang bersebelahan."
+
+#~ msgid "Background-image used in the workspace-switcher"
+#~ msgstr "Gambar latar belakang yang digunakan pada workspace-switcher"
+
+#~ msgid "Enable Animations"
+#~ msgstr "Menyalakan animasi"
+
+#~ msgid ""
+#~ "Whether animations should be displayed. Note: This is a global key, it "
+#~ "changes the behaviour of the window manager, the panel etc."
+#~ msgstr ""
+#~ "Apakah animasi akan ditampilkan. Catatan: Ini adalah kunci global, ini "
+#~ "merubah kebiasaan dari pengelola jendela, panel, dll."
+
+#, fuzzy
+#~ msgid "Duration of the open animation"
+#~ msgstr "Lama waktu animasi menutup"
+
+#~ msgid "Duration of the snap animation as used by maximize/unmaximize"
+#~ msgstr ""
+#~ "Lama waktu dari animasi menempel seperti yang digunakan oleh perbesar/"
+#~ "batalkan perbesar"
+
+#~ msgid "Duration of the close animation"
+#~ msgstr "Lama waktu animasi menutup"
+
+#~ msgid "Duration of the minimize animation"
+#~ msgstr "Lama waktu animasi sembunyikan"
+
+#~ msgid "Duration of the menu mapping animation"
+#~ msgstr "Lama waktu animasi pemetaan menu"
+
+#~ msgid "Defines the shadow of normal focused windows"
+#~ msgstr "Tetapkan bayangan dari jendela normal yang terpusat"
+
+#, fuzzy
+#~ msgid ""
+#~ "The first value is the radius of the blur of the shadow, the second one "
+#~ "the top fade (which is usually just -1), the third and fourth the x- and "
+#~ "y-offset and the last the opacity. So [blur-radius, top-fade, x-offset, y-"
+#~ "offset, opacity]."
+#~ msgstr ""
+#~ "Nilai pertama adalah radius kekaburan dari bayangan, nilai kedua adalah "
+#~ "kepudaran atas (biasanya hanya -1), yang ketiga dan keempat adalah offset "
+#~ "dari x dan y dan yang terakhir adalah kejernihan. Jadi [blur-radius, top-"
+#~ "fade, x-offset, y-offset, opacity]"
+
+#~ msgid "Defines the shadow of a normal unfocused window"
+#~ msgstr "Tetapkan bayangan dari jendela normal yang tidak terpusat"
+
+#, fuzzy
+#~ msgid "See normal-focused."
+#~ msgstr "Lihat normal-focused"
+
+#~ msgid "Defines the shadow of a menu"
+#~ msgstr "Tetapkan bayangan dari sebuah menu"
+
+#~ msgid "Defines the shadow of a focused dialog"
+#~ msgstr "Tetapkan bayangan dari dialog yang terpusat"
+
+#~ msgid "Defines the shadow of an unfocused dialog"
+#~ msgstr "Tetapkan bayangan dari dialog yang tidak terpusat"
+
+#~ msgid "Disable all notifications"
+#~ msgstr "Matikan semua pemberitahuan"
+
+#~ msgid "Enable bubbles"
+#~ msgstr "Nyalakan gelembung"
+
+#~ msgid "Enable sounds"
+#~ msgstr "Nyalakan suara"
+
+#~ msgid "Show missed notifications in notification center"
+#~ msgstr "Tampilkan pemberitahuan yang terlewat pada pusat pemberitahuan"
+
+#~ msgid "Corner radius"
+#~ msgstr "Radius pojok"
+
+#~ msgid "Disable corner mask on fullscreen"
+#~ msgstr "Matikan penutup pojok pada layar penuh"
+
+#~ msgid ""
+#~ "If enabled, when an application is fullscreen (fills the monitor), the "
+#~ "corner masks will be disabled on that monitor."
+#~ msgstr ""
+#~ "Jika dinyalakan, ketika sebuah aplikasi sedang dalam layar penuh (mengisi "
+#~ "layar), penutup pojok akan dimatikan pada layar tersebut."
+
+#~ msgid "Only show corner masks on primary monitor"
+#~ msgstr "Hanya tampilkan penutup pojok pada layar utama"
+
+#~ msgid "Cancel"
+#~ msgstr "Batal"

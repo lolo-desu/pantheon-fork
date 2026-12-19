@@ -1,0 +1,5 @@
+option('mutter_api',
+    type: 'string',
+    value: '',
+    description: 'Override Mutter API version (e.g. 51, 17, 16, 15, 14). Leave empty to auto-detect.'
+)

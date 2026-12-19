@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- WARM BANANA-TO-ORANGE SUNLIT TILE -->
+    <linearGradient id="mj_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#ffea75"/>
+      <stop offset="0.5" stop-color="#ffa847"/>
+      <stop offset="1" stop-color="#ed6d24"/>
+    </linearGradient>
+    <radialGradient id="mj_sun" gradientUnits="userSpaceOnUse" cx="58" cy="48" r="52">
+      <stop offset="0" stop-color="#fff9cf" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#ffda66" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ed6d24" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- RECESSED DARK-SLATE MINI HUD BAR -->
+    <linearGradient id="mj_hud_bg" gradientUnits="userSpaceOnUse" x1="64" y1="103" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#1b222c"/>
+      <stop offset="0.3" stop-color="#26303d"/>
+      <stop offset="1" stop-color="#171d26"/>
+    </linearGradient>
+
+    <!-- SCULPTURAL RIPE MANGO SHADING -->
+    <radialGradient id="mj_mango_base" gradientUnits="userSpaceOnUse" cx="56" cy="56" fx="50" fy="48" r="44">
+      <stop offset="0" stop-color="#fff07a"/>
+      <stop offset="0.36" stop-color="#ffbb38"/>
+      <stop offset="0.72" stop-color="#f56e25"/>
+      <stop offset="1" stop-color="#c6262e"/>
+    </radialGradient>
+    <radialGradient id="mj_mango_blush" gradientUnits="userSpaceOnUse" cx="44" cy="48" r="30">
+      <stop offset="0" stop-color="#ed5353" stop-opacity="0.78"/>
+      <stop offset="0.55" stop-color="#e33d38" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#f37329" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mj_mango_rim" gradientUnits="userSpaceOnUse" x1="46" y1="88" x2="86" y2="74">
+      <stop offset="0" stop-color="#ffe57f" stop-opacity="0.52"/>
+      <stop offset="0.6" stop-color="#ffbd4a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffe57f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mj_gloss" gradientUnits="userSpaceOnUse" x1="43" y1="39" x2="54" y2="66">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- COCOA STEM & LIME-MINT LEAF -->
+    <linearGradient id="mj_stem" gradientUnits="userSpaceOnUse" x1="60" y1="22" x2="70" y2="33">
+      <stop offset="0" stop-color="#8a6550"/>
+      <stop offset="1" stop-color="#4e3528"/>
+    </linearGradient>
+    <linearGradient id="mj_leaf_top" gradientUnits="userSpaceOnUse" x1="66" y1="28" x2="96" y2="12">
+      <stop offset="0" stop-color="#76c930"/>
+      <stop offset="0.55" stop-color="#a8e858"/>
+      <stop offset="1" stop-color="#43d6b5"/>
+    </linearGradient>
+    <linearGradient id="mj_leaf_bot" gradientUnits="userSpaceOnUse" x1="66" y1="28" x2="96" y2="20">
+      <stop offset="0" stop-color="#3a9104"/>
+      <stop offset="0.6" stop-color="#4ca81e"/>
+      <stop offset="1" stop-color="#28bca3"/>
+    </linearGradient>
+
+    <!-- SOFT DROP SHADOWS -->
+    <filter id="mj_sh_mango" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3.4" stdDeviation="2.8" flood-color="#7a2200" flood-opacity="0.52"/>
+    </filter>
+    <filter id="mj_sh_leaf" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#5e2400" flood-opacity="0.34"/>
+    </filter>
+
+    <clipPath id="mj_mango_clip">
+      <path d="M 62,31 C 46,29 35,41 35,57 C 35,74 47,89 67,93 C 79,95 88,90 90,82 C 91,76 85,70 83,61 C 81,49 77,33 62,31 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE, BOTTOM RECESSED HUD BAR & SCULPTURAL MANGO -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Sunlit Banana-to-Orange tile -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#mj_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#mj_sun)"/>
+
+    <!-- Recessed Dark-Slate Mini HUD Bar across bottom (y=103..118.5) -->
+    <g>
+      <rect x="12.5" y="103" width="103" height="15.5" fill="url(#mj_hud_bg)"/>
+      <!-- Crisp recessed top bevel groove -->
+      <line x1="12.5" y1="103" x2="115.5" y2="103" stroke="#0b0f14" stroke-width="1.2" opacity="0.85"/>
+      <line x1="12.5" y1="104.2" x2="115.5" y2="104.2" stroke="#ffffff" stroke-width="0.7" opacity="0.14"/>
+
+      <!-- 3 Colored FPS Telemetry Indicator Segments (Lime / Blueberry / Banana) in dark troughs -->
+      <!-- Segment 1: Lime (FPS) -->
+      <rect x="24" y="108.5" width="24" height="4.8" rx="2.4" fill="#0d1218"/>
+      <rect x="24.5" y="109" width="20.5" height="3.8" rx="1.9" fill="#9bdb4d"/>
+      <rect x="25.5" y="109.5" width="18.5" height="1.1" rx="0.55" fill="#d9ff9e" opacity="0.75"/>
+
+      <!-- Segment 2: Blueberry (GPU) -->
+      <rect x="52" y="108.5" width="24" height="4.8" rx="2.4" fill="#0d1218"/>
+      <rect x="52.5" y="109" width="18" height="3.8" rx="1.9" fill="#64baff"/>
+      <rect x="53.5" y="109.5" width="16" height="1.1" rx="0.55" fill="#c7e6ff" opacity="0.75"/>
+
+      <!-- Segment 3: Banana (CPU) -->
+      <rect x="80" y="108.5" width="24" height="4.8" rx="2.4" fill="#0d1218"/>
+      <rect x="80.5" y="109" width="15" height="3.8" rx="1.9" fill="#ffe16b"/>
+      <rect x="81.5" y="109.5" width="13" height="1.1" rx="0.55" fill="#fff6c2" opacity="0.80"/>
+    </g>
+
+    <!-- Plump, glossy sculptural ripe mango -->
+    <g filter="url(#mj_sh_mango)">
+      <!-- Main mango body -->
+      <path d="M 62,31 C 46,29 35,41 35,57 C 35,74 47,89 67,93 C 79,95 88,90 90,82 C 91,76 85,70 83,61 C 81,49 77,33 62,31 Z"
+            fill="url(#mj_mango_base)"/>
+      <!-- Ripe strawberry blush on plump cheek -->
+      <path d="M 62,31 C 46,29 35,41 35,57 C 35,74 47,89 67,93 C 79,95 88,90 90,82 C 91,76 85,70 83,61 C 81,49 77,33 62,31 Z"
+            fill="url(#mj_mango_blush)"/>
+
+      <!-- Warm bounce rim light along lower underside -->
+      <path d="M 44,77 C 54,88 73,92 85,84 C 81,91 68,94 55,89 C 47,86 43,81 44,77 Z"
+            fill="url(#mj_mango_rim)" clip-path="url(#mj_mango_clip)"/>
+
+      <!-- Crisp curved glossy specular crescent highlight -->
+      <path d="M 48,37 C 41,42 38,53 41,65 C 43,68 46.5,67 46,62 C 44.5,53 46.5,44 52,39.5 C 54.5,37.5 51,35 48,37 Z"
+            fill="url(#mj_gloss)"/>
+      <!-- Tiny crisp secondary catchlight dot -->
+      <ellipse cx="56" cy="36.5" rx="2.4" ry="1.4" transform="rotate(-14 56 36.5)" fill="#ffffff" opacity="0.62"/>
+
+      <!-- Subtle tactile stem dimple -->
+      <ellipse cx="62.5" cy="32.5" rx="4.5" ry="1.8" fill="#8f2912" opacity="0.35"/>
+
+      <!-- Crisp subtle mango rim outline -->
+      <path d="M 62,31 C 46,29 35,41 35,57 C 35,74 47,89 67,93 C 79,95 88,90 90,82 C 91,76 85,70 83,61 C 81,49 77,33 62,31 Z"
+            fill="none" stroke="#851908" stroke-opacity="0.40" stroke-width="1"/>
+    </g>
+
+    <!-- Tactile curved cocoa stem seamlessly joining leaf petiole -->
+    <path d="M 61.5,32.6 C 62.2,28.5 64.2,26.2 67.8,25.2 C 69.0,24.9 69.5,26.6 68.2,27.2 C 66.2,28.1 65.1,29.8 64.8,32.6 Z"
+          fill="url(#mj_stem)" stroke="#3d271c" stroke-opacity="0.45" stroke-width="0.7"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.50"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#a62100" stroke-opacity="0.48" stroke-width="1"/>
+
+  <!-- 4. FRESH CRISP ELEMENTARY LIME-MINT LEAF PEEKING SUBTLY UP-RIGHT (echoing io.elementary.tasks) -->
+  <g filter="url(#mj_sh_leaf)">
+    <!-- Upper lit half of folded leaf -->
+    <path d="M 66.5,26.8 C 70.5,18.2 82.5,11.8 95.8,11.6 C 89.2,17.8 78.8,22.8 66.5,26.8 Z"
+          fill="url(#mj_leaf_top)"/>
+    <!-- Lower shaded half of folded leaf -->
+    <path d="M 66.5,26.8 C 78.8,22.8 89.2,17.8 95.8,11.6 C 93.4,23.6 82.4,30.2 66.5,26.8 Z"
+          fill="url(#mj_leaf_bot)"/>
+    <!-- Crisp leaf midrib highlight -->
+    <path d="M 67.5,26.3 C 77.2,22.6 86.2,18.2 93.8,13.0" fill="none" stroke="#e4ffb5" stroke-width="1.0" stroke-linecap="round" opacity="0.72"/>
+    <!-- Subtle glossy top edge highlight -->
+    <path d="M 68.5,24.4 C 73.2,17.6 83.2,13.0 93.5,12.4" fill="none" stroke="#ffffff" stroke-width="0.85" stroke-linecap="round" opacity="0.55"/>
+    <!-- Crisp dark green leaf contour -->
+    <path d="M 66.5,26.8 C 70.5,18.2 82.5,11.8 95.8,11.6 C 93.4,23.6 82.4,30.2 66.5,26.8 Z"
+          fill="none" stroke="#1e5c04" stroke-opacity="0.52" stroke-width="0.95" stroke-linejoin="round"/>
+  </g>
+</svg>

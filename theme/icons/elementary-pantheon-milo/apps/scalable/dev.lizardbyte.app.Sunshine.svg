@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- VIBRANT SUNSET BANANA -> ORANGE -> STRAWBERRY TILE -->
+    <linearGradient id="ss_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#ffe16b"/>
+      <stop offset="0.40" stop-color="#ffa154"/>
+      <stop offset="0.78" stop-color="#f37329"/>
+      <stop offset="1" stop-color="#de4730"/>
+    </linearGradient>
+    <!-- WARM CENTRAL SOLAR RADIANCE -->
+    <radialGradient id="ss_halo" gradientUnits="userSpaceOnUse" cx="64" cy="67" r="46">
+      <stop offset="0" stop-color="#fffce6" stop-opacity="0.44"/>
+      <stop offset="0.52" stop-color="#ffe16b" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#f37329" stop-opacity="0"/>
+    </radialGradient>
+    <!-- SUBTLE TOP ENAMEL SHEEN -->
+    <linearGradient id="ss_top_sheen" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="52">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- PEARL-GOLD SCULPTED RAYS -->
+    <linearGradient id="ss_ray_fill" gradientUnits="userSpaceOnUse" x1="64" y1="26.4" x2="64" y2="107.6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#fff8de"/>
+      <stop offset="0.74" stop-color="#ffe494"/>
+      <stop offset="1" stop-color="#ffca66"/>
+    </linearGradient>
+    <linearGradient id="ss_ray_stroke" gradientUnits="userSpaceOnUse" x1="64" y1="26.4" x2="64" y2="107.6">
+      <stop offset="0" stop-color="#d46e15" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#c95b12" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#9e2f0a" stop-opacity="0.46"/>
+    </linearGradient>
+
+    <!-- GLEAMING DOMED WARM-IVORY SUN ORB -->
+    <linearGradient id="ss_orb_rim" gradientUnits="userSpaceOnUse" x1="64" y1="45.5" x2="64" y2="88.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#ffefc2"/>
+      <stop offset="1" stop-color="#ed9932"/>
+    </linearGradient>
+    <radialGradient id="ss_orb_dome" gradientUnits="userSpaceOnUse" cx="61" cy="59" fx="58" fy="55" r="24.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.46" stop-color="#fffdf2"/>
+      <stop offset="0.80" stop-color="#ffeebf"/>
+      <stop offset="1" stop-color="#ffd273"/>
+    </radialGradient>
+    <linearGradient id="ss_orb_gloss" gradientUnits="userSpaceOnUse" x1="64" y1="47.5" x2="64" y2="66">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.90"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ss_orb_bounce" gradientUnits="userSpaceOnUse" cx="64" cy="87" r="14">
+      <stop offset="0" stop-color="#f37329" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ffa154" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ss_orb_inner_ring" gradientUnits="userSpaceOnUse" x1="64" y1="47" x2="64" y2="87">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#d97518" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- CRISP BLUEBERRY-SLATE PLAY/STREAM CHEVRON -->
+    <linearGradient id="ss_play_grad" gradientUnits="userSpaceOnUse" x1="64" y1="57.0" x2="64" y2="77.0">
+      <stop offset="0" stop-color="#459bf2"/>
+      <stop offset="0.48" stop-color="#2263bf"/>
+      <stop offset="1" stop-color="#20324a"/>
+    </linearGradient>
+    <linearGradient id="ss_play_sheen" gradientUnits="userSpaceOnUse" x1="64" y1="57.2" x2="64" y2="67.5">
+      <stop offset="0" stop-color="#9ad8ff" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#3689e6" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- TACTILE DROP SHADOWS -->
+    <filter id="ss_sh_rays" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2.1" stdDeviation="1.9" flood-color="#8c2600" flood-opacity="0.44"/>
+    </filter>
+    <filter id="ss_sh_orb" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2.6" stdDeviation="2.3" flood-color="#852000" flood-opacity="0.46"/>
+    </filter>
+
+    <clipPath id="ss_rays_clip">
+      <path d="M 59.40,42.43 Q 58.29,42.66 58.16,40.43 Q 59.38,34.84 62.13,28.85 Q 64.00,25.60 65.87,28.85 Q 68.62,34.84 69.84,40.43 Q 69.71,42.66 68.60,42.43 A 25.00,25.00 0 0,0 59.40,42.43 Z M 78.12,46.37 Q 77.17,45.75 78.65,44.09 Q 83.47,40.99 89.66,38.70 Q 93.27,37.73 92.30,41.34 Q 90.01,47.53 86.91,52.35 Q 85.25,53.83 84.63,52.88 A 25.00,25.00 0 0,0 78.12,46.37 Z M 88.57,62.40 Q 88.34,61.29 90.57,61.16 Q 96.16,62.38 102.15,65.13 Q 105.40,67.00 102.15,68.87 Q 96.16,71.62 90.57,72.84 Q 88.34,72.71 88.57,71.60 A 25.00,25.00 0 0,0 88.57,62.40 Z M 84.63,81.12 Q 85.25,80.17 86.91,81.65 Q 90.01,86.47 92.30,92.66 Q 93.27,96.27 89.66,95.30 Q 83.47,93.01 78.65,89.91 Q 77.17,88.25 78.12,87.63 A 25.00,25.00 0 0,0 84.63,81.12 Z M 68.60,91.57 Q 69.71,91.34 69.84,93.57 Q 68.62,99.16 65.87,105.15 Q 64.00,108.40 62.13,105.15 Q 59.38,99.16 58.16,93.57 Q 58.29,91.34 59.40,91.57 A 25.00,25.00 0 0,0 68.60,91.57 Z M 49.88,87.63 Q 50.83,88.25 49.35,89.91 Q 44.53,93.01 38.34,95.30 Q 34.73,96.27 35.70,92.66 Q 37.99,86.47 41.09,81.65 Q 42.75,80.17 43.37,81.12 A 25.00,25.00 0 0,0 49.88,87.63 Z M 39.43,71.60 Q 39.66,72.71 37.43,72.84 Q 31.84,71.62 25.85,68.87 Q 22.60,67.00 25.85,65.13 Q 31.84,62.38 37.43,61.16 Q 39.66,61.29 39.43,62.40 A 25.00,25.00 0 0,0 39.43,71.60 Z M 43.37,52.88 Q 42.75,53.83 41.09,52.35 Q 37.99,47.53 35.70,41.34 Q 34.73,37.73 38.34,38.70 Q 44.53,40.99 49.35,44.09 Q 50.83,45.75 49.88,46.37 A 25.00,25.00 0 0,0 43.37,52.88 Z"/>
+    </clipPath>
+    <clipPath id="ss_orb_clip">
+      <circle cx="64" cy="67" r="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW (baseline y=118.0, alpha [91,49,21,13,4]) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & SEMI-SKEUOMORPHIC SUNSHINE ARTWORK -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Sunset Banana-to-Orange-to-Strawberry Tile -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#ss_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#ss_halo)"/>
+    <rect x="12.5" y="15.5" width="103" height="40" fill="url(#ss_top_sheen)"/>
+
+    <!-- Subtle Concentric Optical Stream / Solar Radiance Rings -->
+    <circle cx="64" cy="67" r="32.5" fill="none" stroke="#fff8d6" stroke-opacity="0.20" stroke-width="1"/>
+    <circle cx="64" cy="67" r="45.5" fill="none" stroke="#fff4c4" stroke-opacity="0.16" stroke-width="1"/>
+    <circle cx="64" cy="67" r="58.5" fill="none" stroke="#ffebb0" stroke-opacity="0.10" stroke-width="1"/>
+
+    <!-- Sculpted 8-Point Pearl-Gold Sunburst Rays -->
+    <g filter="url(#ss_sh_rays)">
+      <path d="M 59.40,42.43 Q 58.29,42.66 58.16,40.43 Q 59.38,34.84 62.13,28.85 Q 64.00,25.60 65.87,28.85 Q 68.62,34.84 69.84,40.43 Q 69.71,42.66 68.60,42.43 A 25.00,25.00 0 0,0 59.40,42.43 Z M 78.12,46.37 Q 77.17,45.75 78.65,44.09 Q 83.47,40.99 89.66,38.70 Q 93.27,37.73 92.30,41.34 Q 90.01,47.53 86.91,52.35 Q 85.25,53.83 84.63,52.88 A 25.00,25.00 0 0,0 78.12,46.37 Z M 88.57,62.40 Q 88.34,61.29 90.57,61.16 Q 96.16,62.38 102.15,65.13 Q 105.40,67.00 102.15,68.87 Q 96.16,71.62 90.57,72.84 Q 88.34,72.71 88.57,71.60 A 25.00,25.00 0 0,0 88.57,62.40 Z M 84.63,81.12 Q 85.25,80.17 86.91,81.65 Q 90.01,86.47 92.30,92.66 Q 93.27,96.27 89.66,95.30 Q 83.47,93.01 78.65,89.91 Q 77.17,88.25 78.12,87.63 A 25.00,25.00 0 0,0 84.63,81.12 Z M 68.60,91.57 Q 69.71,91.34 69.84,93.57 Q 68.62,99.16 65.87,105.15 Q 64.00,108.40 62.13,105.15 Q 59.38,99.16 58.16,93.57 Q 58.29,91.34 59.40,91.57 A 25.00,25.00 0 0,0 68.60,91.57 Z M 49.88,87.63 Q 50.83,88.25 49.35,89.91 Q 44.53,93.01 38.34,95.30 Q 34.73,96.27 35.70,92.66 Q 37.99,86.47 41.09,81.65 Q 42.75,80.17 43.37,81.12 A 25.00,25.00 0 0,0 49.88,87.63 Z M 39.43,71.60 Q 39.66,72.71 37.43,72.84 Q 31.84,71.62 25.85,68.87 Q 22.60,67.00 25.85,65.13 Q 31.84,62.38 37.43,61.16 Q 39.66,61.29 39.43,62.40 A 25.00,25.00 0 0,0 39.43,71.60 Z M 43.37,52.88 Q 42.75,53.83 41.09,52.35 Q 37.99,47.53 35.70,41.34 Q 34.73,37.73 38.34,38.70 Q 44.53,40.99 49.35,44.09 Q 50.83,45.75 49.88,46.37 A 25.00,25.00 0 0,0 43.37,52.88 Z" fill="url(#ss_ray_fill)"/>
+      <!-- Clipped Razor-Sharp Prism Facets for Tactile Sculpted Relief -->
+      <g clip-path="url(#ss_rays_clip)">
+        <path d="M 64.00,43.50 L 56.74,44.65 L 50.87,26.58 L 64.00,24.50 Z M 80.62,50.38 L 74.67,46.06 L 83.29,29.13 L 94.05,36.95 Z M 87.50,67.00 L 86.35,59.74 L 104.42,53.87 L 106.50,67.00 Z M 80.62,83.62 L 84.94,77.67 L 101.87,86.29 L 94.05,97.05 Z M 64.00,90.50 L 56.74,89.35 L 50.87,107.42 L 64.00,109.50 Z M 47.38,83.62 L 43.06,77.67 L 26.13,86.29 L 33.95,97.05 Z M 40.50,67.00 L 41.65,59.74 L 23.58,53.87 L 21.50,67.00 Z M 47.38,50.38 L 53.33,46.06 L 44.71,29.13 L 33.95,36.95 Z" fill="#ffffff" opacity="0.42"/>
+        <path d="M 64.00,43.50 L 71.26,44.65 L 77.13,26.58 L 64.00,24.50 Z M 80.62,50.38 L 84.94,56.33 L 101.87,47.71 L 94.05,36.95 Z M 87.50,67.00 L 86.35,74.26 L 104.42,80.13 L 106.50,67.00 Z M 80.62,83.62 L 74.67,87.94 L 83.29,104.87 L 94.05,97.05 Z M 64.00,90.50 L 71.26,89.35 L 77.13,107.42 L 64.00,109.50 Z M 47.38,83.62 L 53.33,87.94 L 44.71,104.87 L 33.95,97.05 Z M 40.50,67.00 L 41.65,74.26 L 23.58,80.13 L 21.50,67.00 Z M 47.38,50.38 L 43.06,56.33 L 26.13,47.71 L 33.95,36.95 Z" fill="#de7710" opacity="0.20"/>
+      </g>
+      <path d="M 59.40,42.43 Q 58.29,42.66 58.16,40.43 Q 59.38,34.84 62.13,28.85 Q 64.00,25.60 65.87,28.85 Q 68.62,34.84 69.84,40.43 Q 69.71,42.66 68.60,42.43 A 25.00,25.00 0 0,0 59.40,42.43 Z M 78.12,46.37 Q 77.17,45.75 78.65,44.09 Q 83.47,40.99 89.66,38.70 Q 93.27,37.73 92.30,41.34 Q 90.01,47.53 86.91,52.35 Q 85.25,53.83 84.63,52.88 A 25.00,25.00 0 0,0 78.12,46.37 Z M 88.57,62.40 Q 88.34,61.29 90.57,61.16 Q 96.16,62.38 102.15,65.13 Q 105.40,67.00 102.15,68.87 Q 96.16,71.62 90.57,72.84 Q 88.34,72.71 88.57,71.60 A 25.00,25.00 0 0,0 88.57,62.40 Z M 84.63,81.12 Q 85.25,80.17 86.91,81.65 Q 90.01,86.47 92.30,92.66 Q 93.27,96.27 89.66,95.30 Q 83.47,93.01 78.65,89.91 Q 77.17,88.25 78.12,87.63 A 25.00,25.00 0 0,0 84.63,81.12 Z M 68.60,91.57 Q 69.71,91.34 69.84,93.57 Q 68.62,99.16 65.87,105.15 Q 64.00,108.40 62.13,105.15 Q 59.38,99.16 58.16,93.57 Q 58.29,91.34 59.40,91.57 A 25.00,25.00 0 0,0 68.60,91.57 Z M 49.88,87.63 Q 50.83,88.25 49.35,89.91 Q 44.53,93.01 38.34,95.30 Q 34.73,96.27 35.70,92.66 Q 37.99,86.47 41.09,81.65 Q 42.75,80.17 43.37,81.12 A 25.00,25.00 0 0,0 49.88,87.63 Z M 39.43,71.60 Q 39.66,72.71 37.43,72.84 Q 31.84,71.62 25.85,68.87 Q 22.60,67.00 25.85,65.13 Q 31.84,62.38 37.43,61.16 Q 39.66,61.29 39.43,62.40 A 25.00,25.00 0 0,0 39.43,71.60 Z M 43.37,52.88 Q 42.75,53.83 41.09,52.35 Q 37.99,47.53 35.70,41.34 Q 34.73,37.73 38.34,38.70 Q 44.53,40.99 49.35,44.09 Q 50.83,45.75 49.88,46.37 A 25.00,25.00 0 0,0 43.37,52.88 Z" fill="none" stroke="url(#ss_ray_stroke)" stroke-width="0.75" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Gleaming Domed Warm-Ivory Sun Orb -->
+    <g filter="url(#ss_sh_orb)">
+      <!-- Subtle Gold Chamfered Bezel -->
+      <circle cx="64" cy="67" r="21.2" fill="url(#ss_orb_rim)"/>
+      <!-- Pearl-Ivory Domed Core -->
+      <circle cx="64" cy="67" r="20.0" fill="url(#ss_orb_dome)"/>
+    </g>
+
+    <!-- Orb Internal Optical Speculars & Subtle Warm Rim -->
+    <g clip-path="url(#ss_orb_clip)">
+      <ellipse cx="64" cy="54.5" rx="14.5" ry="8.5" fill="url(#ss_orb_gloss)"/>
+      <circle cx="64" cy="67" r="20.0" fill="url(#ss_orb_bounce)"/>
+    </g>
+    <!-- Delicate Etched Champagne Optical Track & Crisp 1px Orb Inner Bevel -->
+    <circle cx="64" cy="67" r="16.2" fill="none" stroke="#eb9f38" stroke-opacity="0.24" stroke-width="0.8"/>
+    <circle cx="64" cy="67" r="19.5" fill="none" stroke="url(#ss_orb_inner_ring)" stroke-width="1"/>
+    <circle cx="64" cy="67" r="21.1" fill="none" stroke="#b84a0b" stroke-opacity="0.28" stroke-width="0.65"/>
+
+    <!-- Crisp Recessed Blueberry-Slate Play/Stream Chevron -->
+    <g>
+      <!-- Lower-edge bright catch-light (gives crisp recessed inlaid feel) -->
+      <path d="M 60.18,58.43 L 73.22,65.77 Q 75.40,67.00 73.22,68.23 L 60.18,75.57 Q 58.00,76.80 58.00,74.30 L 58.00,59.70 Q 58.00,57.20 60.18,58.43 Z" transform="translate(0, 1.0)" fill="#ffffff" opacity="0.85"/>
+      <!-- Main Blueberry-Slate Play Glyph -->
+      <path d="M 60.18,58.43 L 73.22,65.77 Q 75.40,67.00 73.22,68.23 L 60.18,75.57 Q 58.00,76.80 58.00,74.30 L 58.00,59.70 Q 58.00,57.20 60.18,58.43 Z" fill="url(#ss_play_grad)"/>
+      <!-- Subtle inner top bevel sheen -->
+      <path d="M 60.18,58.43 L 73.22,65.77 Q 75.40,67.00 73.22,68.23 L 60.18,75.57 Q 58.00,76.80 58.00,74.30 L 58.00,59.70 Q 58.00,57.20 60.18,58.43 Z" fill="url(#ss_play_sheen)"/>
+      <!-- Crisp dark outer contour for razor legibility at 24–48px -->
+      <path d="M 60.18,58.43 L 73.22,65.77 Q 75.40,67.00 73.22,68.23 L 60.18,75.57 Q 58.00,76.80 58.00,74.30 L 58.00,59.70 Q 58.00,57.20 60.18,58.43 Z" fill="none" stroke="#15263d" stroke-opacity="0.50" stroke-width="0.85" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.50"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#a62100" stroke-opacity="0.48" stroke-width="1"/>
+</svg>

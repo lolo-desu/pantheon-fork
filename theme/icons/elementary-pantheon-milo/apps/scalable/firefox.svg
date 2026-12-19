@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="128"
+     height="128"
+     viewBox="0 0 128 128"
+     version="1.1">
+  <defs>
+    <!-- Elementary OS dual-layer ground contact shadows -->
+    <radialGradient id="shadow-wide" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-tight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Deep glossy Blueberry-Grape ocean sphere (elementary palette) -->
+    <radialGradient id="globe-base" cx="38%" cy="26%" r="70%" fx="34%" fy="22%">
+      <stop offset="0%" stop-color="#8cd5ff"/>
+      <stop offset="22%" stop-color="#64baff"/>
+      <stop offset="52%" stop-color="#3689e6"/>
+      <stop offset="80%" stop-color="#0d52bf"/>
+      <stop offset="100%" stop-color="#452981"/>
+    </radialGradient>
+
+    <!-- Grape-indigo lower-right depth shading on sphere -->
+    <radialGradient id="globe-depth" cx="72%" cy="78%" r="68%">
+      <stop offset="0%" stop-color="#452981" stop-opacity="0.86"/>
+      <stop offset="48%" stop-color="#362473" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#0d52bf" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Soft optical ocean caustics inside sphere -->
+    <radialGradient id="globe-caustic" cx="44%" cy="76%" r="54%">
+      <stop offset="0%" stop-color="#64baff" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#3689e6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#3689e6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Upper-left glass dome specular gloss -->
+    <radialGradient id="globe-gloss" cx="50%" cy="24%" r="62%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.64"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp 1px inner glass highlight on globe -->
+    <linearGradient id="globe-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="35%" stop-color="#8cd5ff" stop-opacity="0.24"/>
+      <stop offset="85%" stop-color="#a56de2" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.40"/>
+    </linearGradient>
+
+    <!-- Elementary Banana-Orange-Strawberry Fox gradients -->
+    <!-- Lower-body Strawberry-to-Orange sculptural depth -->
+    <radialGradient id="fox-underbelly" cx="84%" cy="6%" r="105%">
+      <stop offset="12%" stop-color="#ffe16b"/>
+      <stop offset="32%" stop-color="#ffa154"/>
+      <stop offset="56%" stop-color="#f37329"/>
+      <stop offset="80%" stop-color="#c6262e"/>
+      <stop offset="96%" stop-color="#941522"/>
+    </radialGradient>
+
+    <!-- Deep sculptural ambient occlusion along lower belly fold -->
+    <radialGradient id="fox-belly-ao" cx="48%" cy="42%" r="62%">
+      <stop offset="48%" stop-color="#6e0e18" stop-opacity="0.48"/>
+      <stop offset="68%" stop-color="#a10705" stop-opacity="0.20"/>
+      <stop offset="88%" stop-color="#c6262e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Back ear warm orange-gold -->
+    <linearGradient id="fox-back-ear" x1="65%" y1="5%" x2="25%" y2="95%">
+      <stop offset="0%" stop-color="#ffe16b"/>
+      <stop offset="50%" stop-color="#ffa154"/>
+      <stop offset="100%" stop-color="#cc3b02"/>
+    </linearGradient>
+
+    <!-- Main curling body & head (tactile Orange -> Strawberry) -->
+    <radialGradient id="fox-body" cx="76%" cy="8%" r="118%">
+      <stop offset="8%" stop-color="#fff394"/>
+      <stop offset="32%" stop-color="#ffa154"/>
+      <stop offset="60%" stop-color="#f37329"/>
+      <stop offset="86%" stop-color="#c6262e"/>
+      <stop offset="100%" stop-color="#a11926"/>
+    </radialGradient>
+
+    <!-- Back tall tail flame (bright top-lit Banana -> Orange) -->
+    <radialGradient id="fox-tail-back" cx="45%" cy="6%" r="105%">
+      <stop offset="0%" stop-color="#fff394"/>
+      <stop offset="38%" stop-color="#ffe16b"/>
+      <stop offset="78%" stop-color="#ffa154"/>
+      <stop offset="100%" stop-color="#f37329"/>
+    </radialGradient>
+
+    <!-- Mid sculpted tail plume (Banana -> Orange -> Strawberry) -->
+    <radialGradient id="fox-tail-mid" cx="30%" cy="6%" r="115%">
+      <stop offset="0%" stop-color="#fff394"/>
+      <stop offset="28%" stop-color="#ffe16b"/>
+      <stop offset="62%" stop-color="#ffa154"/>
+      <stop offset="88%" stop-color="#f37329"/>
+      <stop offset="100%" stop-color="#c6262e"/>
+    </radialGradient>
+
+    <!-- Inner curling tail tip hugging globe -->
+    <linearGradient id="fox-tail-inner" x1="60%" y1="4%" x2="22%" y2="96%">
+      <stop offset="0%" stop-color="#fff394"/>
+      <stop offset="38%" stop-color="#ffe16b"/>
+      <stop offset="72%" stop-color="#ffa154"/>
+      <stop offset="100%" stop-color="#c6262e"/>
+    </linearGradient>
+
+    <!-- Sculpted snout / cheek sunlit golden fur -->
+    <linearGradient id="fox-muzzle" x1="88%" y1="15%" x2="12%" y2="85%">
+      <stop offset="0%" stop-color="#fff394"/>
+      <stop offset="48%" stop-color="#ffe16b"/>
+      <stop offset="85%" stop-color="#ffa154"/>
+      <stop offset="100%" stop-color="#f37329"/>
+    </linearGradient>
+
+    <!-- Top-lit warm specular sheen over entire fox -->
+    <linearGradient id="fox-sheen" x1="78%" y1="8%" x2="22%" y2="82%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="32%" stop-color="#fff394" stop-opacity="0.16"/>
+      <stop offset="62%" stop-color="#fff394" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Crisp 1px inner sunlit bevel stroke -->
+    <linearGradient id="fox-inner-bevel" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="35%" stop-color="#fff394" stop-opacity="0.28"/>
+      <stop offset="78%" stop-color="#ffa154" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffcab0" stop-opacity="0.24"/>
+    </linearGradient>
+
+    <!-- Harmonious warm-to-deep outer hairline outline (amber on banana crest, crimson-brown on belly) -->
+    <linearGradient id="fox-outer-stroke" x1="60%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#b8640b" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#9e3308" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#5c0d14" stop-opacity="0.38"/>
+    </linearGradient>
+
+    <!-- Clip paths -->
+    <clipPath id="globe-clip">
+      <circle cx="64.0" cy="63.6" r="24.9"/>
+    </clipPath>
+
+    <clipPath id="fox-clip-512">
+      <path d="M478.711 166.353c-10.445-25.124-31.6-52.248-48.212-60.821 13.52 26.505 21.345 53.093 24.335 72.936 0 .039.015.136.047.4C427.706 111.135 381.627 83.823 344 24.355c-1.9-3.007-3.805-6.022-5.661-9.2a73.716 73.716 0 01-2.646-4.972A43.7 43.7 0 01332.1.677a.626.626 0 00-.546-.644.818.818 0 00-.451 0c-.034.012-.084.051-.12.065-.053.021-.12.069-.176.1.027-.036.083-.117.1-.136-60.37 35.356-80.85 100.761-82.732 133.484a120.249 120.249 0 00-66.142 25.488 71.355 71.355 0 00-6.225-4.7 111.338 111.338 0 01-.674-58.732c-24.688 11.241-43.89 29.01-57.85 44.7h-.111c-9.527-12.067-8.855-51.873-8.312-60.184-.114-.515-7.107 3.63-8.023 4.255a175.073 175.073 0 00-23.486 20.12 210.478 210.478 0 00-22.442 26.913a202.838 202.838 0 00-32.247 72.805c-.115.521-.212 1.061-.324 1.586-.452 2.116-2.08 12.7-2.365 15-.022.177-.032.347-.053.524a229.066 229.066 0 00-3.9 33.157c0 .41-.025.816-.025 1.227C16 388.418 123.6 496 256.324 496c118.865 0 217.56-86.288 236.882-199.63.407-3.076.733-6.168 1.092-9.271 4.777-41.21-.53-84.525-15.587-120.746z"/>
+    </clipPath>
+
+    <!-- Soft drop shadow filters for sculptural separation -->
+    <filter id="fox-on-globe-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0.8" dy="2.2" stdDeviation="2.5" flood-color="#0b1536" flood-opacity="0.56"/>
+    </filter>
+    <filter id="body-fold-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="2.2" flood-color="#6b1109" flood-opacity="0.26"/>
+    </filter>
+    <filter id="tail-fold-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="-0.5" dy="1.3" stdDeviation="1.6" flood-color="#7a1c08" flood-opacity="0.28"/>
+    </filter>
+    <filter id="muzzle-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0.3" dy="1.1" stdDeviation="1.2" flood-color="#7a1c08" flood-opacity="0.26"/>
+    </filter>
+  
+    <!-- Verbatim Native Pantheon 8 Ground Shadow Defs (from io.elementary.music.svg) -->
+    <linearGradient id="p8_sh_bar_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_cap_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_floor_stops">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+
+    <linearGradient id="p8_tile_bg" x1="64" y1="15.5" x2="64" y2="118.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5d44a6"/><stop offset="0.52" stop-color="#3a2778"/><stop offset="1" stop-color="#1f154a"/>
+    </linearGradient>
+    <radialGradient id="p8_tile_sheen" cx="64" cy="24" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c9b6ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c9b6ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+    <filter id="p8_art_shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="2.0" stdDeviation="2.0" flood-color="#0d0626" flood-opacity="0.34"/>
+      <feDropShadow dx="0" dy="0.8" stdDeviation="0.5" flood-color="#000000" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+    <!-- Verbatim Native Pantheon 8 Tile Ground Shadow (baseline y=118.0) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#p8_tile_bg)"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#p8_tile_sheen)"/>
+  <g clip-path="url(#p8_tile_clip)">
+    <g filter="url(#p8_art_shadow)">
+      <g transform="translate(64, 67) scale(0.79) translate(-63.5, -63)">
+<!-- 1. Elementary OS signature dual-layer ground shadow -->
+<!-- 2. Sculptural Blueberry-Grape Glass Globe -->
+  <g id="ocean-globe">
+    <circle cx="64.0" cy="63.6" r="24.9" fill="url(#globe-base)"/>
+    <circle cx="64.0" cy="63.6" r="24.9" fill="url(#globe-depth)"/>
+
+    <!-- Optical glass reflections & fox cast shadow clipped cleanly inside globe -->
+    <g clip-path="url(#globe-clip)">
+      <!-- Subtle lower internal ocean bounce glow -->
+      <circle cx="64.0" cy="63.6" r="24.9" fill="url(#globe-caustic)"/>
+      <!-- Upper-left glossy dome highlight -->
+      <ellipse cx="59.2" cy="48.4" rx="15.8" ry="9.4" transform="rotate(-14 59.2 48.4)"
+               fill="url(#globe-gloss)"/>
+
+      <!-- Soft real cast shadow from the fox head, snout, paw & inner tail onto the blue sphere -->
+      <g filter="url(#fox-on-globe-shadow)" opacity="0.86">
+        <g transform="translate(10.6, 10.5) scale(0.209)">
+          <path d="M18.223 261.41C36.766 370.988 136.1 454.651 248.855 457.844c104.361 2.954 171.037-57.62 198.576-116.716 17.8-38.2 30.154-100.7 7.479-162.175 8.524 55.661-19.79 109.584-64.051 146.044l-.133.313c-86.245 70.223-168.774 42.368-185.484 30.966a144.108 144.108 0 01-3.5-1.743c-50.282-24.029-71.054-69.838-66.6-109.124-42.457 0-56.934-35.809-56.934-35.809s38.119-27.179 88.358-3.541c46.53 21.893 90.228 3.543 90.233 3.541-.089-1.952-41.917-18.59-58.223-34.656-8.713-8.584-12.85-12.723-16.514-15.828a71.355 71.355 0 00-6.225-4.7 282.929 282.929 0 00-4.981-3.3c-17.528-11.392-52.388-10.765-53.543-10.735h-.111c-9.527-12.067-8.855-51.873-8.312-60.184-.114-.515-7.107 3.63-8.023 4.255a175.073 175.073 0 00-23.486 20.12 210.478 210.478 0 00-22.442 26.919a202.838 202.838 0 00-32.247 72.805c-.115.521-8.65 37.842-4.44 57.199z"
+                fill="#0b1536"/>
+          <path d="M367.023 198.651c-1.049-.967-2.285-1.958-3.608-2.952-.489-.368-.969-.734-1.493-1.1-12.832-9.014-35.81-17.917-57.947-14.067 86.441 43.214 63.235 192.026-56.545 186.408a106.743 106.743 0 01-31.271-6.031 134.51 134.51 0 01-7.059-2.886c-1.356-.618-2.711-1.243-4.05-1.935.048.033.114.07.163.1 16.71 11.4 99.239 39.257 185.484-30.966l.133-.313c2.129-5.054 30.675-76.057-23.807-126.258z"
+                fill="#0b1536"/>
+          <path d="M148.439 277.443s11.093-41.335 79.432-41.335c7.388 0 28.509-20.615 28.9-26.593s-43.7 18.352-90.233-3.541c-50.239-23.638-88.358 3.541-88.358 3.541s14.477 35.809 56.934 35.809c-4.453 39.286 16.319 85.1 66.6 109.124 1.124.537 2.18 1.124 3.334 1.639-29.348-15.169-53.582-43.834-56.609-78.644z"
+                fill="#0b1536"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Crisp 1px inner glass rim highlight & subtle outer rim -->
+    <circle cx="64.0" cy="63.6" r="24.1" fill="none" stroke="url(#globe-rim)" stroke-width="1"/>
+    <circle cx="64.0" cy="63.6" r="24.9" fill="none" stroke="#0d1e4a" stroke-opacity="0.38" stroke-width="0.9"/>
+  </g>
+
+  <!-- 3. Tactile Sculpted Elementary Banana-Orange-Strawberry Fox -->
+  <g id="sculpted-fox">
+    <g transform="translate(10.6, 10.5) scale(0.209)">
+      <!-- Clipped inside the exact fox silhouette so drop-shadows never bleed outside outer rim -->
+      <g clip-path="url(#fox-clip-512)">
+        <!-- Layer A: Back right ear -->
+        <path d="M170.829 151.036a244.042 244.042 0 014.981 3.3 111.338 111.338 0 01-.674-58.732c-24.688 11.241-43.89 29.01-57.85 44.7 1.155-.033 36.014-.66 53.543 10.732z"
+              fill="url(#fox-back-ear)"/>
+        <path d="M170.829 151.036a244.042 244.042 0 014.981 3.3 111.338 111.338 0 01-.674-58.732c-24.688 11.241-43.89 29.01-57.85 44.7 1.155-.033 36.014-.66 53.543 10.732z"
+              fill="#8a1d00" opacity="0.16"/>
+
+        <!-- Layer B: Back tall rising tail flame (upper-right) -->
+        <path d="M361.922 194.6c.524.368 1 .734 1.493 1.1a130.706 130.706 0 00-22.31-29.112C266.4 91.892 321.516 4.626 330.811.194c.027-.036.083-.117.1-.136-60.37 35.356-80.85 100.761-82.732 133.484 2.8-.194 5.592-.429 8.442-.429 45.051 0 84.289 24.77 105.301 61.487z"
+              fill="url(#fox-tail-back)"/>
+
+        <!-- Layer C: Outer curling lower-body & trailing right flame silhouette -->
+        <path d="M478.711 166.353c-10.445-25.124-31.6-52.248-48.212-60.821 13.52 26.505 21.345 53.093 24.335 72.936 0-.058.011.048.036.226.012.085.027.174.04.259 22.675 61.47 10.322 123.978-7.479 162.175-27.539 59.1-94.215 119.67-198.576 116.716C136.1 454.651 36.766 370.988 18.223 261.41c-3.379-17.28 0-26.054 1.7-40.084-2.071 10.816-2.86 13.94-3.9 33.157 0 .41-.025.816-.025 1.227C16 388.418 123.6 496 256.324 496c118.865 0 217.56-86.288 236.882-199.63.407-3.076.733-6.168 1.092-9.271 4.777-41.21-.53-84.525-15.587-120.746z"
+              fill="url(#fox-underbelly)"/>
+        <path d="M478.711 166.353c-10.445-25.124-31.6-52.248-48.212-60.821 13.52 26.505 21.345 53.093 24.335 72.936 0-.058.011.048.036.226.012.085.027.174.04.259 22.675 61.47 10.322 123.978-7.479 162.175-27.539 59.1-94.215 119.67-198.576 116.716C136.1 454.651 36.766 370.988 18.223 261.41c-3.379-17.28 0-26.054 1.7-40.084-2.071 10.816-2.86 13.94-3.9 33.157 0 .41-.025.816-.025 1.227C16 388.418 123.6 496 256.324 496c118.865 0 217.56-86.288 236.882-199.63.407-3.076.733-6.168 1.092-9.271 4.777-41.21-.53-84.525-15.587-120.746z"
+              fill="url(#fox-belly-ao)"/>
+
+        <!-- Layer D: Main sculpted sweeping fox body + head + front ear -->
+        <path d="M18.223 261.41C36.766 370.988 136.1 454.651 248.855 457.844c104.361 2.954 171.037-57.62 198.576-116.716 17.8-38.2 30.154-100.7 7.479-162.175l-.008-.026-.032-.233c-.025-.178-.04-.284-.036-.226 0 .039.015.136.047.4 8.524 55.661-19.79 109.584-64.051 146.044l-.133.313c-86.245 70.223-168.774 42.368-185.484 30.966a144.108 144.108 0 01-3.5-1.743c-50.282-24.029-71.054-69.838-66.6-109.124-42.457 0-56.934-35.809-56.934-35.809s38.119-27.179 88.358-3.541c46.53 21.893 90.228 3.543 90.233 3.541-.089-1.952-41.917-18.59-58.223-34.656-8.713-8.584-12.85-12.723-16.514-15.828a71.355 71.355 0 00-6.225-4.7 282.929 282.929 0 00-4.981-3.3c-17.528-11.392-52.388-10.765-53.543-10.735h-.111c-9.527-12.067-8.855-51.873-8.312-60.184-.114-.515-7.107 3.63-8.023 4.255a175.073 175.073 0 00-23.486 20.12 210.478 210.478 0 00-22.442 26.919a202.838 202.838 0 00-32.247 72.805c-.115.521-8.65 37.842-4.44 57.199z"
+              fill="url(#fox-body)" filter="url(#body-fold-shadow)"/>
+
+        <!-- Layer E: Mid sculpted tail flame sweeping over the back plume -->
+        <path d="M341.105 166.587a130.706 130.706 0 0122.31 29.112c1.323.994 2.559 1.985 3.608 2.952 54.482 50.2 25.936 121.2 23.807 126.26 44.261-36.46 72.575-90.383 64.051-146.044C427.706 111.135 381.627 83.823 344 24.355c-1.9-3.007-3.805-6.022-5.661-9.2a73.716 73.716 0 01-2.646-4.972A43.7 43.7 0 01332.1.677a.626.626 0 00-.546-.644.818.818 0 00-.451 0c-.034.012-.084.051-.12.065-.053.021-.12.069-.176.1-9.291 4.428-64.407 91.694 10.298 166.389z"
+              fill="url(#fox-tail-mid)" filter="url(#tail-fold-shadow)"/>
+
+        <!-- Layer F: Inner curling tail plume hugging the globe -->
+        <path d="M367.023 198.651c-1.049-.967-2.285-1.958-3.608-2.952-.489-.368-.969-.734-1.493-1.1-12.832-9.014-35.81-17.917-57.947-14.067 86.441 43.214 63.235 192.026-56.545 186.408a106.743 106.743 0 01-31.271-6.031 134.51 134.51 0 01-7.059-2.886c-1.356-.618-2.711-1.243-4.05-1.935.048.033.114.07.163.1 16.71 11.4 99.239 39.257 185.484-30.966l.133-.313c2.129-5.054 30.675-76.057-23.807-126.258z"
+              fill="url(#fox-tail-inner)" filter="url(#tail-fold-shadow)"/>
+
+        <!-- Layer G: Sunlit cheek/muzzle & tucked paw -->
+        <path d="M148.439 277.443s11.093-41.335 79.432-41.335c7.388 0 28.509-20.615 28.9-26.593s-43.7 18.352-90.233-3.541c-50.239-23.638-88.358 3.541-88.358 3.541s14.477 35.809 56.934 35.809c-4.453 39.286 16.319 85.1 66.6 109.124 1.124.537 2.18 1.124 3.334 1.639-29.348-15.169-53.582-43.834-56.609-78.644z"
+              fill="url(#fox-muzzle)" filter="url(#muzzle-shadow)"/>
+
+        <!-- Layer H: Warm top-lit gloss sheen over entire fox -->
+        <path d="M478.711 166.353c-10.445-25.124-31.6-52.248-48.212-60.821 13.52 26.505 21.345 53.093 24.335 72.936 0 .039.015.136.047.4C427.706 111.135 381.627 83.823 344 24.355c-1.9-3.007-3.805-6.022-5.661-9.2a73.716 73.716 0 01-2.646-4.972A43.7 43.7 0 01332.1.677a.626.626 0 00-.546-.644.818.818 0 00-.451 0c-.034.012-.084.051-.12.065-.053.021-.12.069-.176.1.027-.036.083-.117.1-.136-60.37 35.356-80.85 100.761-82.732 133.484 2.8-.194 5.592-.429 8.442-.429 45.053 0 84.291 24.77 105.3 61.484-12.832-9.014-35.81-17.917-57.947-14.067 86.441 43.214 63.235 192.026-56.545 186.408a106.743 106.743 0 01-31.271-6.031 134.51 134.51 0 01-7.059-2.886c-1.356-.618-2.711-1.243-4.05-1.935.048.033.114.07.163.1a144.108 144.108 0 01-3.5-1.743c1.124.537 2.18 1.124 3.334 1.639-29.35-15.168-53.584-43.833-56.611-78.643 0 0 11.093-41.335 79.432-41.335 7.388 0 28.509-20.615 28.9-26.593-.089-1.952-41.917-18.59-58.223-34.656-8.713-8.584-12.85-12.723-16.514-15.828a71.355 71.355 0 00-6.225-4.7 111.338 111.338 0 01-.674-58.732c-24.688 11.241-43.89 29.01-57.85 44.7h-.111c-9.527-12.067-8.855-51.873-8.312-60.184-.114-.515-7.107 3.63-8.023 4.255a175.073 175.073 0 00-23.486 20.12 210.478 210.478 0 00-22.435 26.916a202.838 202.838 0 00-32.247 72.805c-.115.521-.212 1.061-.324 1.586-.452 2.116-2.486 12.853-2.77 15.156-.022.177.021-.176 0 0a279.565 279.565 0 00-3.544 33.53c0 .41-.025.816-.025 1.227C16 388.418 123.6 496 256.324 496c118.865 0 217.56-86.288 236.882-199.63.407-3.076.733-6.168 1.092-9.271 4.777-41.21-.53-84.525-15.587-120.746z"
+              fill="url(#fox-sheen)"/>
+
+        <!-- Subtle continuous sunlit ridge sheen along the main tail plume -->
+        <path d="M 330.2 5.2 C 296 36, 286 96, 336 156 C 350 173, 368 190, 381 206"
+              fill="none" stroke="#ffffff" stroke-width="5.0" stroke-linecap="round" opacity="0.28"/>
+
+        <!-- Elementary signature 1px top-lit inner bevel (cleanly clipped inside silhouette) -->
+        <path d="M478.711 166.353c-10.445-25.124-31.6-52.248-48.212-60.821 13.52 26.505 21.345 53.093 24.335 72.936 0 .039.015.136.047.4C427.706 111.135 381.627 83.823 344 24.355c-1.9-3.007-3.805-6.022-5.661-9.2a73.716 73.716 0 01-2.646-4.972A43.7 43.7 0 01332.1.677a.626.626 0 00-.546-.644.818.818 0 00-.451 0c-.034.012-.084.051-.12.065-.053.021-.12.069-.176.1.027-.036.083-.117.1-.136-60.37 35.356-80.85 100.761-82.732 133.484a120.249 120.249 0 00-66.142 25.488 71.355 71.355 0 00-6.225-4.7 111.338 111.338 0 01-.674-58.732c-24.688 11.241-43.89 29.01-57.85 44.7h-.111c-9.527-12.067-8.855-51.873-8.312-60.184-.114-.515-7.107 3.63-8.023 4.255a175.073 175.073 0 00-23.486 20.12 210.478 210.478 0 00-22.442 26.913a202.838 202.838 0 00-32.247 72.805c-.115.521-.212 1.061-.324 1.586-.452 2.116-2.08 12.7-2.365 15-.022.177-.032.347-.053.524a229.066 229.066 0 00-3.9 33.157c0 .41-.025.816-.025 1.227C16 388.418 123.6 496 256.324 496c118.865 0 217.56-86.288 236.882-199.63.407-3.076.733-6.168 1.092-9.271 4.777-41.21-.53-84.525-15.587-120.746z"
+              fill="none" stroke="url(#fox-inner-bevel)" stroke-width="10.5" stroke-linejoin="round"
+              transform="translate(0, 3.5)" opacity="0.72"/>
+      </g>
+
+      <!-- Crisp harmonious dark outer hairline outline (elementary OS signature ~1px at 128px) -->
+      <path d="M478.711 166.353c-10.445-25.124-31.6-52.248-48.212-60.821 13.52 26.505 21.345 53.093 24.335 72.936 0 .039.015.136.047.4C427.706 111.135 381.627 83.823 344 24.355c-1.9-3.007-3.805-6.022-5.661-9.2a73.716 73.716 0 01-2.646-4.972A43.7 43.7 0 01332.1.677a.626.626 0 00-.546-.644.818.818 0 00-.451 0c-.034.012-.084.051-.12.065-.053.021-.12.069-.176.1.027-.036.083-.117.1-.136-60.37 35.356-80.85 100.761-82.732 133.484a120.249 120.249 0 00-66.142 25.488 71.355 71.355 0 00-6.225-4.7 111.338 111.338 0 01-.674-58.732c-24.688 11.241-43.89 29.01-57.85 44.7h-.111c-9.527-12.067-8.855-51.873-8.312-60.184-.114-.515-7.107 3.63-8.023 4.255a175.073 175.073 0 00-23.486 20.12 210.478 210.478 0 00-22.442 26.913a202.838 202.838 0 00-32.247 72.805c-.115.521-.212 1.061-.324 1.586-.452 2.116-2.08 12.7-2.365 15-.022.177-.032.347-.053.524a229.066 229.066 0 00-3.9 33.157c0 .41-.025.816-.025 1.227C16 388.418 123.6 496 256.324 496c118.865 0 217.56-86.288 236.882-199.63.407-3.076.733-6.168 1.092-9.271 4.777-41.21-.53-84.525-15.587-120.746z"
+            fill="none" stroke="url(#fox-outer-stroke)" stroke-width="4.2" stroke-linejoin="round"/>
+    </g>
+  </g>
+      </g>
+    </g>
+  </g>
+  <!-- Exact Native Pantheon 8 1px Inner Bevel & Outer Hairline -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.42"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#120a30" stroke-opacity="0.6" stroke-width="1"/>
+
+</svg>

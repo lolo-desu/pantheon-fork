@@ -1,0 +1,77 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:21+0000\n"
+"PO-Revision-Date: 2021-08-27 11:29+0000\n"
+"Last-Translator: Muhammad Al-Jayyousi <m7md.j99@protonmail.com>\n"
+"Language-Team: Arabic <https://l10n.elementary.io/projects/wingpanel/"
+"wingpanel-indicator-datetime/ar/>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"X-Generator: Weblate 4.4.2\n"
+"X-Launchpad-Export-Date: 2017-02-19 05:57+0000\n"
+
+#: src/Indicator.vala:53
+msgid "Middle-click to open Calendar"
+msgstr ""
+
+#: src/Indicator.vala:66
+msgid "No events this day"
+msgstr "لا يوجد أحداث في هذا اليوم"
+
+#: src/Indicator.vala:89
+msgid "Date & Time Settings…"
+msgstr "إعدادات التاريخ والوقت…"
+
+#: src/Indicator.vala:128
+#, fuzzy
+#| msgid "Unable To Launch Calendar"
+msgid "Unable To launch Tasks"
+msgstr "غير قادر على فتح التقويم"
+
+#: src/Indicator.vala:129
+#, fuzzy
+#| msgid "The program \"io.elementary.calendar\" may not be installed"
+msgid "The program \"io.elementary.tasks\" may not be installed"
+msgstr "البرنامج \"io.elementary.calendar\" قد لا يكون مثبتاً"
+
+#: src/Indicator.vala:162
+msgid "During the Day"
+msgstr "خلال اليوم"
+
+#: src/Indicator.vala:170
+msgid "All Day"
+msgstr "طوال اليوم"
+
+#: src/Widgets/PanelLabel.vala:89 src/Widgets/calendar/CalendarView.vala:248
+msgid "Unable To Launch Calendar"
+msgstr "غير قادر على فتح التقويم"
+
+#: src/Widgets/PanelLabel.vala:90 src/Widgets/calendar/CalendarView.vala:249
+msgid "The program \"io.elementary.calendar\" may not be installed"
+msgstr "البرنامج \"io.elementary.calendar\" قد لا يكون مثبتاً"
+
+#: src/Widgets/calendar/CalendarView.vala:39
+#: src/Widgets/calendar/CalendarView.vala:138
+#: src/Widgets/calendar/CalendarView.vala:173
+#: src/Widgets/calendar/CalendarView.vala:232
+msgid "%OB, %Y"
+msgstr "%OB, %Y"
+
+#: src/Widgets/calendar/CalendarView.vala:56
+msgid "Go to today's date"
+msgstr "اذهب إلى تاريخ اليوم"
+
+#~ msgid "Date & Time"
+#~ msgstr "التاريخ و الوقت"
+
+#~ msgid "The date and time indicator"
+#~ msgstr "مؤشر التاريخ والوقت"
+
+#~ msgid "%OB %Y"
+#~ msgstr "%OB %Y"

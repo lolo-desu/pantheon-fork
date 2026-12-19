@@ -1,0 +1,70 @@
+# Chinese (Simplified) translation for wingpanel-indicator-sound
+# Copyright (c) 2015 Rosetta Contributors and Canonical Ltd 2015
+# This file is distributed under the same license as the wingpanel-indicator-sound package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2015.
+# colindemian <colindemian@outlook.com>, 2020.
+# imgradeone Yan <imgradeone@outlook.com>, 2021.
+# JieXu <xujie0739@qq.com>, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: wingpanel-indicator-sound\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-20 22:03+0000\n"
+"PO-Revision-Date: 2025-08-10 04:55+0000\n"
+"Last-Translator: JieXu <xujie0739@qq.com>\n"
+"Language-Team: Chinese (Simplified Han script) <https://"
+"l10n.elementaryos.org/projects/wingpanel/wingpanel-indicator-sound/zh_Hans/"
+">\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.11.4\n"
+"X-Launchpad-Export-Date: 2017-04-05 07:45+0000\n"
+
+#: src/Indicator.vala:393
+msgid "Sound Settings…"
+msgstr "声音设置…"
+
+#: src/Indicator.vala:679
+#, c-format
+msgid "Volume: %.0f%%"
+msgstr "音量：%.0f%%"
+
+#: src/Indicator.vala:682
+msgid "Middle-click to unmute"
+msgstr "中键单击以取消静音"
+
+#: src/Indicator.vala:682
+msgid "Middle-click to mute"
+msgstr "中键单击以静音"
+
+#: src/Widgets/PlayerRow.vala:16
+msgid "Not playing"
+msgstr "未播放"
+
+#: src/Widgets/PlayerRow.vala:30
+msgid "Music player"
+msgstr "音乐播放器"
+
+#: src/Widgets/PlayerRow.vala:538
+msgid "Unknown Artist"
+msgstr "未知艺术家"
+
+#: src/Widgets/Scale.vala:74
+msgid "Mute"
+msgstr "静音"
+
+#: src/Widgets/Scale.vala:76
+msgid "Unmute"
+msgstr "解除静音"
+
+#~ msgid "Indicator Sound"
+#~ msgstr "指示声音"
+
+#~ msgid "The sound indicator"
+#~ msgstr "声音指示器"
+
+#~ msgid "by "
+#~ msgstr "艺术家 "

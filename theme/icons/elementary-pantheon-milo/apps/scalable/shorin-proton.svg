@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- SHORIN PROTON BOTANICAL LIME CERAMIC TILE -->
+    <linearGradient id="sp_tile_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#ecfaab"/>
+      <stop offset="0.48" stop-color="#c3e66e"/>
+      <stop offset="1" stop-color="#7ec23a"/>
+    </linearGradient>
+    <radialGradient id="sp_center_glow" gradientUnits="userSpaceOnUse" cx="64" cy="64" r="52">
+      <stop offset="0" stop-color="#ffffdb" stop-opacity="0.72"/>
+      <stop offset="0.55" stop-color="#d8f285" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4e9424" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sp_top_sheen" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- ORBITAL RING METALLIC-LIME & GLASS GRADIENTS -->
+    <linearGradient id="sp_orbit_body" gradientUnits="userSpaceOnUse" x1="28" y1="28" x2="100" y2="104">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#d4f76e"/>
+      <stop offset="0.7" stop-color="#74c926"/>
+      <stop offset="1" stop-color="#3c8a14"/>
+    </linearGradient>
+    <linearGradient id="sp_orbit_hl" gradientUnits="userSpaceOnUse" x1="30" y1="26" x2="96" y2="100">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="0.5" stop-color="#f7ffcf" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#b8f05b" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- 3D GLOSSY EMERALD-CHARTREUSE NUCLEUS -->
+    <radialGradient id="sp_nucleus_grad" gradientUnits="userSpaceOnUse" cx="58" cy="59" r="22" fx="56" fy="57">
+      <stop offset="0" stop-color="#f8ff8c"/>
+      <stop offset="0.32" stop-color="#9be82a"/>
+      <stop offset="0.72" stop-color="#1fa32f"/>
+      <stop offset="1" stop-color="#0b6122"/>
+    </radialGradient>
+    <radialGradient id="sp_nucleus_rim" gradientUnits="userSpaceOnUse" cx="69" cy="75" r="16">
+      <stop offset="0" stop-color="#a6ff70" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a6ff70" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ELECTRON ORB GRADIENT -->
+    <radialGradient id="sp_electron_grad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="7" fx="-2" fy="-2">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e5ff80"/>
+      <stop offset="0.82" stop-color="#7cd422"/>
+      <stop offset="1" stop-color="#398512"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & SEMI-SKEUOMORPHIC ARTWORK -->
+  <g clip-path="url(#p8_tile_clip)">
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#sp_tile_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#sp_center_glow)"/>
+    <path d="M 12.5,15.5 H 115.5 V 50 Q 64,62 12.5,50 Z" fill="url(#sp_top_sheen)"/>
+
+    <!-- Subtle laboratory instrument reticle etched into ceramic tile -->
+    <circle cx="64" cy="67" r="41" fill="none" stroke="#3c7a18" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="3 4"/>
+    <circle cx="64" cy="67" r="28" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="0.9"/>
+
+    <!-- Bottom recessed dark-emerald bevel lip for tactile weight -->
+    <rect x="12.5" y="114.5" width="103" height="4" fill="#2c6914" opacity="0.20"/>
+
+    <!-- Soft drop shadow under the 3 orbital rings -->
+    <g transform="translate(0, 2.4)" opacity="0.24" fill="none" stroke="#18470a" stroke-linecap="round">
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" stroke-width="5.2"/>
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" transform="rotate(60 64 67)" stroke-width="5.2"/>
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" transform="rotate(-60 64 67)" stroke-width="5.2"/>
+    </g>
+
+    <!-- Orbital Ring 1 (Vertical) -->
+    <g>
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" fill="none" stroke="#317512" stroke-opacity="0.55" stroke-width="6.0"/>
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" fill="none" stroke="url(#sp_orbit_body)" stroke-width="4.4"/>
+      <ellipse cx="63.3" cy="66.2" rx="16.3" ry="40.6" fill="none" stroke="url(#sp_orbit_hl)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Orbital Ring 2 (+60 deg) -->
+    <g transform="rotate(60 64 67)">
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" fill="none" stroke="#317512" stroke-opacity="0.55" stroke-width="6.0"/>
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" fill="none" stroke="url(#sp_orbit_body)" stroke-width="4.4"/>
+      <ellipse cx="63.3" cy="66.2" rx="16.3" ry="40.6" fill="none" stroke="url(#sp_orbit_hl)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Orbital Ring 3 (-60 deg) -->
+    <g transform="rotate(-60 64 67)">
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" fill="none" stroke="#317512" stroke-opacity="0.55" stroke-width="6.0"/>
+      <ellipse cx="64" cy="67" rx="16.5" ry="41" fill="none" stroke="url(#sp_orbit_body)" stroke-width="4.4"/>
+      <ellipse cx="63.3" cy="66.2" rx="16.3" ry="40.6" fill="none" stroke="url(#sp_orbit_hl)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Central Nucleus Sphere Shadow & 3D Glossy Orb -->
+    <ellipse cx="64" cy="70.5" rx="18" ry="17.5" fill="#104210" opacity="0.32"/>
+    <circle cx="64" cy="67" r="17.5" fill="url(#sp_nucleus_grad)" stroke="#0d5c1f" stroke-opacity="0.72" stroke-width="1.2"/>
+    <circle cx="64" cy="67" r="16.4" fill="url(#sp_nucleus_rim)"/>
+    <circle cx="64" cy="67" r="16.4" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.9"/>
+    <!-- Crisp glassy specular catchlight -->
+    <ellipse cx="58.2" cy="60.4" rx="5.2" ry="4.4" transform="rotate(-24 58.2 60.4)" fill="#ffffff" opacity="0.92"/>
+    <circle cx="53.4" cy="66.2" r="1.5" fill="#ffffff" opacity="0.55"/>
+
+    <!-- Glossy Electron Orb 1 (Top-Right) -->
+    <g transform="translate(74.8, 35.8)">
+      <circle cx="0" cy="1.8" r="5.6" fill="#194d0c" opacity="0.32"/>
+      <circle cx="0" cy="0" r="5.3" fill="url(#sp_electron_grad)" stroke="#2e7310" stroke-opacity="0.7" stroke-width="1"/>
+      <ellipse cx="-1.6" cy="-1.7" rx="1.9" ry="1.4" transform="rotate(-25 -1.6 -1.7)" fill="#ffffff" opacity="0.92"/>
+    </g>
+
+    <!-- Glossy Electron Orb 2 (Bottom-Left) -->
+    <g transform="translate(36.2, 87.5)">
+      <circle cx="0" cy="1.8" r="5.6" fill="#194d0c" opacity="0.32"/>
+      <circle cx="0" cy="0" r="5.3" fill="url(#sp_electron_grad)" stroke="#2e7310" stroke-opacity="0.7" stroke-width="1"/>
+      <ellipse cx="-1.6" cy="-1.7" rx="1.9" ry="1.4" transform="rotate(-25 -1.6 -1.7)" fill="#ffffff" opacity="0.92"/>
+    </g>
+
+    <!-- Luminous Four-Point Starlight Sparkles -->
+    <g fill="#ffffff">
+      <path d="M 41,30 L 42.3,33.7 L 46,35 L 42.3,36.3 L 41,40 L 39.7,36.3 L 36,35 L 39.7,33.7 Z" opacity="0.92"/>
+      <path d="M 94,31 L 95.1,34.1 L 98.2,35.2 L 95.1,36.3 L 94,39.4 L 92.9,36.3 L 89.8,35.2 L 92.9,34.1 Z" opacity="0.90"/>
+      <path d="M 102,69 L 103.0,71.8 L 105.8,72.8 L 103.0,73.8 L 102,76.6 L 101.0,73.8 L 98.2,72.8 L 101.0,71.8 Z" opacity="0.86"/>
+      <path d="M 26,65 L 26.9,67.5 L 29.4,68.4 L 26.9,69.3 L 26,71.8 L 25.1,69.3 L 22.6,68.4 L 25.1,67.5 Z" opacity="0.86"/>
+      <path d="M 88,97 L 89.1,99.9 L 92,101 L 89.1,102.1 L 88,105 L 86.9,102.1 L 84,101 L 86.9,99.9 Z" opacity="0.88"/>
+      <circle cx="82" cy="24.5" r="1.3" opacity="0.78"/>
+      <circle cx="46.5" cy="99" r="1.4" opacity="0.78"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.65"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#22570e" stroke-opacity="0.48" stroke-width="1"/>
+</svg>

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- HWLOC SPECIFIC DEFS -->
+    <linearGradient id="pcb_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#2b9674"/>
+      <stop offset="0.52" stop-color="#186b51"/>
+      <stop offset="1" stop-color="#0d4534"/>
+    </linearGradient>
+    <radialGradient id="pcb_sheen" gradientUnits="userSpaceOnUse" cx="64" cy="30" r="68">
+      <stop offset="0" stop-color="#5be0b6" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#2b9674" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#06291e" stop-opacity="0.18"/>
+    </radialGradient>
+    <linearGradient id="gold_grad" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a6"/>
+      <stop offset="0.45" stop-color="#e5b84b"/>
+      <stop offset="1" stop-color="#a8751a"/>
+    </linearGradient>
+    <linearGradient id="ihs_base" gradientUnits="userSpaceOnUse" x1="64" y1="33" x2="64" y2="101">
+      <stop offset="0" stop-color="#d2d8e0"/>
+      <stop offset="0.5" stop-color="#a2acb8"/>
+      <stop offset="1" stop-color="#7c8796"/>
+    </linearGradient>
+    <linearGradient id="ihs_top" gradientUnits="userSpaceOnUse" x1="64" y1="35" x2="64" y2="99">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="0.45" stop-color="#e4e9f0"/>
+      <stop offset="1" stop-color="#c9d1dc"/>
+    </linearGradient>
+    <linearGradient id="ihs_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="35.5" x2="64" y2="98.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.15" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.88" stop-color="#606d7c" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#485463" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="etch_l3" gradientUnits="userSpaceOnUse" x1="64" y1="43" x2="64" y2="53">
+      <stop offset="0" stop-color="#2e445c"/>
+      <stop offset="1" stop-color="#3e5975"/>
+    </linearGradient>
+    <linearGradient id="etch_l2" gradientUnits="userSpaceOnUse" x1="64" y1="58" x2="64" y2="66">
+      <stop offset="0" stop-color="#3d5a78"/>
+      <stop offset="1" stop-color="#4f6f90"/>
+    </linearGradient>
+    <linearGradient id="etch_core" gradientUnits="userSpaceOnUse" x1="64" y1="73" x2="64" y2="87">
+      <stop offset="0" stop-color="#27639e"/>
+      <stop offset="1" stop-color="#3a7fc2"/>
+    </linearGradient>
+    <filter id="ihs_shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="2.8" stdDeviation="2.4" flood-color="#031a12" flood-opacity="0.58"/>
+    </filter>
+    <linearGradient id="ihs_sheen" gradientUnits="userSpaceOnUse" x1="32" y1="35" x2="96" y2="99">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="0.52" stop-color="#8b97a6" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#6c7887" stop-opacity="0.16"/>
+    </linearGradient>
+    <clipPath id="ihs_clip">
+      <rect x="32" y="35" width="64" height="64" rx="6" ry="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. EMERALD PCB SUBSTRATE & SILICON CPU PACKAGE -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- PCB Base -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#pcb_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#pcb_sheen)"/>
+
+    <!-- Fine Etched Copper / Solder-Mask Circuit Traces -->
+    <g fill="none" stroke="#3fc49b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.34">
+      <!-- Top traces -->
+      <path d="M 46,35 L 46,24 L 40,18 L 40,14"/>
+      <path d="M 52,35 L 52,22 L 48,18 L 48,14"/>
+      <path d="M 58,35 L 58,14"/>
+      <path d="M 64,35 L 64,14"/>
+      <path d="M 70,35 L 70,14"/>
+      <path d="M 76,35 L 76,22 L 80,18 L 80,14"/>
+      <path d="M 82,35 L 82,24 L 88,18 L 88,14"/>
+      <!-- Bottom traces -->
+      <path d="M 46,99 L 46,110 L 40,116 L 40,120"/>
+      <path d="M 52,99 L 52,112 L 48,116 L 48,120"/>
+      <path d="M 58,99 L 58,120"/>
+      <path d="M 64,99 L 64,120"/>
+      <path d="M 70,99 L 70,120"/>
+      <path d="M 76,99 L 76,112 L 80,116 L 80,120"/>
+      <path d="M 82,99 L 82,110 L 88,116 L 88,120"/>
+      <!-- Left traces -->
+      <path d="M 32,49 L 22,49 L 16,43 L 11,43"/>
+      <path d="M 32,55 L 20,55 L 15,50 L 11,50"/>
+      <path d="M 32,61 L 11,61"/>
+      <path d="M 32,67 L 11,67"/>
+      <path d="M 32,73 L 11,73"/>
+      <path d="M 32,79 L 20,79 L 15,84 L 11,84"/>
+      <path d="M 32,85 L 22,85 L 16,91 L 11,91"/>
+      <!-- Right traces -->
+      <path d="M 96,49 L 106,49 L 112,43 L 117,43"/>
+      <path d="M 96,55 L 108,55 L 113,50 L 117,50"/>
+      <path d="M 96,61 L 117,61"/>
+      <path d="M 96,67 L 117,67"/>
+      <path d="M 96,73 L 117,73"/>
+      <path d="M 96,79 L 108,79 L 113,84 L 117,84"/>
+      <path d="M 96,85 L 106,85 L 112,91 L 117,91"/>
+    </g>
+
+    <!-- Diagonal Gold/Copper Accent Traces & Vias -->
+    <g fill="none" stroke="#e5c163" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
+      <path d="M 34,37 L 23,26 L 23,22"/>
+      <path d="M 94,37 L 105,26 L 105,22"/>
+      <path d="M 94,97 L 105,108 L 105,112"/>
+      <path d="M 38,35 L 38,26 L 31,19"/>
+      <path d="M 90,35 L 90,26 L 97,19"/>
+      <path d="M 90,99 L 90,108 L 97,115"/>
+      <path d="M 38,99 L 38,108 L 31,115"/>
+    </g>
+
+    <!-- Gold Solder Vias -->
+    <g>
+      <circle cx="23" cy="24" r="2.2" fill="url(#gold_grad)" opacity="0.85"/>
+      <circle cx="23" cy="24" r="0.9" fill="#0d3d2d"/>
+      <circle cx="105" cy="24" r="2.2" fill="url(#gold_grad)" opacity="0.85"/>
+      <circle cx="105" cy="24" r="0.9" fill="#0d3d2d"/>
+      <circle cx="105" cy="110" r="2.2" fill="url(#gold_grad)" opacity="0.85"/>
+      <circle cx="105" cy="110" r="0.9" fill="#0d3d2d"/>
+
+      <circle cx="31" cy="22" r="1.6" fill="url(#gold_grad)" opacity="0.72"/>
+      <circle cx="31" cy="22" r="0.6" fill="#0d3d2d"/>
+      <circle cx="97" cy="22" r="1.6" fill="url(#gold_grad)" opacity="0.72"/>
+      <circle cx="97" cy="22" r="0.6" fill="#0d3d2d"/>
+      <circle cx="97" cy="112" r="1.6" fill="url(#gold_grad)" opacity="0.72"/>
+      <circle cx="97" cy="112" r="0.6" fill="#0d3d2d"/>
+      <circle cx="33" cy="112" r="1.6" fill="url(#gold_grad)" opacity="0.72"/>
+      <circle cx="33" cy="112" r="0.6" fill="#0d3d2d"/>
+    </g>
+
+    <!-- Subtle Gold Corner Alignment Triangle (Pin-1 Marker, Bottom-Left) -->
+    <path d="M 19,103 L 19,112 L 28,112 Z" fill="url(#gold_grad)" opacity="0.95"/>
+    <path d="M 19,103 L 28,112" stroke="#fff4c4" stroke-width="0.6" opacity="0.6"/>
+    <!-- Subtle Smaller Corner Alignment Marks -->
+    <path d="M 109,22 L 109,27 L 104,22 Z" fill="url(#gold_grad)" opacity="0.45"/>
+
+    <!-- Micro SMD Capacitor Components Around Package Perimeter -->
+    <g opacity="0.85">
+      <!-- Top SMD caps -->
+      <rect x="44" y="27.5" width="4.5" height="2.4" rx="0.5" fill="#9c7a4c"/>
+      <rect x="44" y="27.5" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+      <rect x="47.4" y="27.5" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+
+      <rect x="79.5" y="27.5" width="4.5" height="2.4" rx="0.5" fill="#9c7a4c"/>
+      <rect x="79.5" y="27.5" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+      <rect x="82.9" y="27.5" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+
+      <!-- Bottom SMD caps -->
+      <rect x="44" y="104.2" width="4.5" height="2.4" rx="0.5" fill="#9c7a4c"/>
+      <rect x="44" y="104.2" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+      <rect x="47.4" y="104.2" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+
+      <rect x="79.5" y="104.2" width="4.5" height="2.4" rx="0.5" fill="#9c7a4c"/>
+      <rect x="79.5" y="104.2" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+      <rect x="82.9" y="104.2" width="1.1" height="2.4" rx="0.3" fill="#e5e8ec"/>
+
+      <!-- Left & Right SMD caps -->
+      <rect x="24.5" y="51" width="2.4" height="4.5" rx="0.5" fill="#9c7a4c"/>
+      <rect x="24.5" y="51" width="2.4" height="1.1" rx="0.3" fill="#e5e8ec"/>
+      <rect x="24.5" y="54.4" width="2.4" height="1.1" rx="0.3" fill="#e5e8ec"/>
+
+      <rect x="101.1" y="78.5" width="2.4" height="4.5" rx="0.5" fill="#9c7a4c"/>
+      <rect x="101.1" y="78.5" width="2.4" height="1.1" rx="0.3" fill="#e5e8ec"/>
+      <rect x="101.1" y="81.9" width="2.4" height="1.1" rx="0.3" fill="#e5e8ec"/>
+    </g>
+
+    <!-- Machined Brushed-Aluminum CPU Heatspreader (64x64, rx=6) -->
+    <g filter="url(#ihs_shadow)">
+      <!-- Subtle dark silicon sealant seam beneath IHS -->
+      <rect x="30.5" y="33.5" width="67" height="67" rx="7.5" ry="7.5" fill="#072219" opacity="0.65"/>
+      <!-- Stepped Machined Lower Lip -->
+      <rect x="31.5" y="34.5" width="65" height="65" rx="6.5" ry="6.5" fill="url(#ihs_base)"/>
+      <!-- Primary Brushed Aluminum Plate -->
+      <rect x="32" y="35" width="64" height="64" rx="6" ry="6" fill="url(#ihs_top)"/>
+    </g>
+
+    <!-- Brushed Metal Micro-Grain & Chamfer on IHS -->
+    <g clip-path="url(#ihs_clip)">
+      <!-- Smooth diagonal CNC anodized aluminum sheen -->
+      <rect x="32" y="35" width="64" height="64" fill="url(#ihs_sheen)"/>
+      <!-- Delicate horizontal brushed lines -->
+      <g stroke="#ffffff" stroke-width="0.6" opacity="0.22">
+        <line x1="32" y1="41" x2="96" y2="41"/>
+        <line x1="32" y1="48" x2="96" y2="48"/>
+        <line x1="32" y1="55" x2="96" y2="55"/>
+        <line x1="32" y1="62" x2="96" y2="62"/>
+        <line x1="32" y1="69" x2="96" y2="69"/>
+        <line x1="32" y1="76" x2="96" y2="76"/>
+        <line x1="32" y1="83" x2="96" y2="83"/>
+        <line x1="32" y1="90" x2="96" y2="90"/>
+      </g>
+    </g>
+
+    <!-- Crisp 1px IHS Inner Top Highlight & Chamfer Border -->
+    <rect x="32.5" y="35.5" width="63" height="63" rx="5.5" ry="5.5"
+          fill="none" stroke="url(#ihs_bevel)" stroke-width="1.2"/>
+    <rect x="34.5" y="37.5" width="59" height="59" rx="4" ry="4"
+          fill="none" stroke="#8f9aa8" stroke-width="0.7" stroke-opacity="0.35"/>
+
+    <!-- Laser-Etched 4-Core Hierarchical Topology Block Diagram (lstopo) -->
+    <!-- Soft white bottom etch catchlight (shifted +0.8px Y for engraved depth) -->
+    <g transform="translate(0, 0.9)" opacity="0.72">
+      <!-- Interconnect Bus -->
+      <path d="M 64,51.5 L 64,55.5 M 51.5,55.5 L 76.5,55.5 M 51.5,55.5 L 51.5,59 M 76.5,55.5 L 76.5,59
+               M 51.5,66.5 L 51.5,70 M 46,70 L 57,70 M 46,70 L 46,74 M 57,70 L 57,74
+               M 76.5,66.5 L 76.5,70 M 71,70 L 82,70 M 71,70 L 71,74 M 82,70 L 82,74"
+            fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Blocks -->
+      <rect x="42" y="43.5" width="44" height="8" rx="2" fill="#ffffff"/>
+      <rect x="42" y="59" width="19" height="7.5" rx="1.8" fill="#ffffff"/>
+      <rect x="67" y="59" width="19" height="7.5" rx="1.8" fill="#ffffff"/>
+      <rect x="42" y="74" width="8.5" height="13.5" rx="1.8" fill="#ffffff"/>
+      <rect x="52.5" y="74" width="8.5" height="13.5" rx="1.8" fill="#ffffff"/>
+      <rect x="67" y="74" width="8.5" height="13.5" rx="1.8" fill="#ffffff"/>
+      <rect x="77.5" y="74" width="8.5" height="13.5" rx="1.8" fill="#ffffff"/>
+    </g>
+
+    <!-- Primary Slate-Blue Laser Etch -->
+    <g>
+      <!-- Orthogonal Topology Interconnects -->
+      <path d="M 64,51.5 L 64,55.5 M 51.5,55.5 L 76.5,55.5 M 51.5,55.5 L 51.5,59 M 76.5,55.5 L 76.5,59
+               M 51.5,66.5 L 51.5,70 M 46.25,70 L 56.75,70 M 46.25,70 L 46.25,74 M 56.75,70 L 56.75,74
+               M 76.5,66.5 L 76.5,70 M 71.25,70 L 81.75,70 M 71.25,70 L 71.25,74 M 81.75,70 L 81.75,74"
+            fill="none" stroke="#486078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Level 1: Package / Shared L3 Cache -->
+      <rect x="42" y="43.5" width="44" height="8" rx="2" fill="url(#etch_l3)"/>
+      <!-- Subtle etched micro-detail inside L3 bar -->
+      <rect x="45.5" y="46.5" width="14" height="2" rx="1" fill="#8bb4db" opacity="0.55"/>
+      <circle cx="81.5" cy="47.5" r="1.4" fill="#43d6b5" opacity="0.9"/>
+
+      <!-- Level 2: Two L2 / NUMA Clusters -->
+      <rect x="42" y="59" width="19" height="7.5" rx="1.8" fill="url(#etch_l2)"/>
+      <rect x="67" y="59" width="19" height="7.5" rx="1.8" fill="url(#etch_l2)"/>
+      <rect x="45" y="62" width="8" height="1.6" rx="0.8" fill="#a7c4e0" opacity="0.5"/>
+      <rect x="70" y="62" width="8" height="1.6" rx="0.8" fill="#a7c4e0" opacity="0.5"/>
+
+      <!-- Level 3: Four CPU Cores -->
+      <rect x="42" y="74" width="8.5" height="13.5" rx="1.8" fill="url(#etch_core)"/>
+      <rect x="52.5" y="74" width="8.5" height="13.5" rx="1.8" fill="url(#etch_core)"/>
+      <rect x="67" y="74" width="8.5" height="13.5" rx="1.8" fill="url(#etch_core)"/>
+      <rect x="77.5" y="74" width="8.5" height="13.5" rx="1.8" fill="url(#etch_core)"/>
+
+      <!-- Tiny PU / Thread Laser Pips Inside Each Core -->
+      <g fill="#d6ebff" opacity="0.85">
+        <rect x="44.2" y="77" width="4.1" height="2.2" rx="0.7"/>
+        <rect x="44.2" y="81.2" width="4.1" height="2.2" rx="0.7" opacity="0.55"/>
+
+        <rect x="54.7" y="77" width="4.1" height="2.2" rx="0.7"/>
+        <rect x="54.7" y="81.2" width="4.1" height="2.2" rx="0.7" opacity="0.55"/>
+
+        <rect x="69.2" y="77" width="4.1" height="2.2" rx="0.7"/>
+        <rect x="69.2" y="81.2" width="4.1" height="2.2" rx="0.7" opacity="0.55"/>
+
+        <rect x="79.7" y="77" width="4.1" height="2.2" rx="0.7"/>
+        <rect x="79.7" y="81.2" width="4.1" height="2.2" rx="0.7" opacity="0.55"/>
+      </g>
+    </g>
+
+    <!-- Subtle Micro Laser Corner Mark on IHS (Bottom-Left) -->
+    <polygon points="36.5,90.5 36.5,94.5 40.5,94.5" fill="#485a6c" opacity="0.55"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.45"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#06291e" stroke-opacity="0.55" stroke-width="1"/>
+</svg>

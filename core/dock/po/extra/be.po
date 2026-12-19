@@ -1,0 +1,72 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"PO-Revision-Date: 2025-07-27 09:55+0000\n"
+"Last-Translator: lenify <lenify@tutanota.com>\n"
+"Language-Team: Belarusian <https://l10n.elementaryos.org/projects/desktop/"
+"dock-extra/be/>\n"
+"Language: be\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.11.4\n"
+
+#: data/dock.metainfo.xml.in:11
+msgid "Dock"
+msgstr "Док"
+
+#: data/dock.metainfo.xml.in:12
+msgid "Launch apps and switch between them"
+msgstr "Запускайце праграмы і пераключайцеся паміж імі"
+
+#: data/dock.metainfo.xml.in:21
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
+#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
+#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
+#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
+#: data/dock.metainfo.xml.in:119
+msgid "Updated translations"
+msgstr "Абноўлены пераклады"
+
+#: data/dock.metainfo.xml.in:93
+msgid "Open context menus with long-press"
+msgstr "Адкрыццё кантэкстнага меню праз доўгае націсканне"
+
+#: data/dock.metainfo.xml.in:94
+msgid "Cycle through windows when hovering over an app with drag-and-drop"
+msgstr "Цыклаванне акон пры навядзенні на праграму пры перацягванні аб'ектаў"
+
+#: data/dock.metainfo.xml.in:95
+msgid "Improve memory usage"
+msgstr "Паляпшэнні выкарыстання памяці"
+
+#: data/dock.metainfo.xml.in:96
+msgid "Fix dock bounds when hide mode is 'Never'"
+msgstr "Выпраўленні граніц доку, калі рэжым хавання \"Ніколі\""
+
+#: data/dock.metainfo.xml.in:120
+msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+msgstr "Выпраўленне збою пры перацягванні в док не праграмы для запуску"
+
+#: data/dock.metainfo.xml.in:121
+msgid ""
+"Hide badges, progressbars, and running indicators while dragging a launcher"
+msgstr ""
+"Хаванне значкоў, панэляў выканання і індыкатараў працы пры перацягванні "
+"праграмы запуску"
+
+#: data/dock.metainfo.xml.in:135
+msgid "Complete rewrite 🎉️"
+msgstr "Поўнае перапісванне 🎉️"

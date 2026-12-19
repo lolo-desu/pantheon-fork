@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Elementary OS 8 Dual-Layer Ground Shadows -->
+    <radialGradient id="shadow-wide" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-tight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#000000" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Satin Obsidian Penguin Body -->
+    <radialGradient id="body-grad" cx="50%" cy="22%" r="74%" fx="50%" fy="18%">
+      <stop offset="0%" stop-color="#4c525a"/>
+      <stop offset="30%" stop-color="#282c32"/>
+      <stop offset="70%" stop-color="#15171b"/>
+      <stop offset="100%" stop-color="#0a0b0d"/>
+    </radialGradient>
+
+    <!-- Top Dome Specular Sheen -->
+    <linearGradient id="head-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Body Inner Rim Highlight (fades smoothly at shoulders so flippers blend organically) -->
+    <linearGradient id="body-bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.36"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="86%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Flippers Gradient -->
+    <linearGradient id="flipper-left-grad" x1="0.85" y1="0.1" x2="0.15" y2="0.95">
+      <stop offset="0%" stop-color="#353a41"/>
+      <stop offset="48%" stop-color="#1b1e23"/>
+      <stop offset="100%" stop-color="#0b0c0f"/>
+    </linearGradient>
+    <linearGradient id="flipper-right-grad" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#353a41"/>
+      <stop offset="48%" stop-color="#1b1e23"/>
+      <stop offset="100%" stop-color="#0b0c0f"/>
+    </linearGradient>
+    <linearGradient id="flipper-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Luminous Ivory Belly -->
+    <linearGradient id="belly-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f4f6f9"/>
+      <stop offset="86%" stop-color="#e4e8ef"/>
+      <stop offset="100%" stop-color="#d4d9e2"/>
+    </linearGradient>
+    <linearGradient id="belly-top-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1d22" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#1a1d22" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#1a1d22" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Banana-to-Orange Beak & Feet -->
+    <linearGradient id="orange-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffde63"/>
+      <stop offset="30%" stop-color="#ffb144"/>
+      <stop offset="72%" stop-color="#f58225"/>
+      <stop offset="100%" stop-color="#e35f14"/>
+    </linearGradient>
+    <linearGradient id="foot-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffc952"/>
+      <stop offset="48%" stop-color="#ff9f38"/>
+      <stop offset="100%" stop-color="#e56718"/>
+    </linearGradient>
+    <linearGradient id="orange-highlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Rich Elementary Strawberry Red Scarf -->
+    <linearGradient id="scarf-band-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fa5a56"/>
+      <stop offset="28%" stop-color="#eb3f45"/>
+      <stop offset="76%" stop-color="#cf262e"/>
+      <stop offset="100%" stop-color="#a8171f"/>
+    </linearGradient>
+    <linearGradient id="scarf-tail-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bd1b23"/>
+      <stop offset="24%" stop-color="#e83b41"/>
+      <stop offset="74%" stop-color="#d42830"/>
+      <stop offset="100%" stop-color="#ad1921"/>
+    </linearGradient>
+    <linearGradient id="scarf-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.20"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="scarf-top-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Eyes -->
+    <linearGradient id="eye-white-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#f6f8fa"/>
+      <stop offset="100%" stop-color="#e0e5ec"/>
+    </linearGradient>
+    <radialGradient id="pupil-grad" cx="38%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#3a4048"/>
+      <stop offset="45%" stop-color="#16181c"/>
+      <stop offset="100%" stop-color="#07080a"/>
+    </radialGradient>
+
+    <!-- Crisp Soft Drop Shadow Filters -->
+    <filter id="beak-shadow" x="-15%" y="-20%" width="130%" height="160%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.3" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+    <filter id="eye-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.0" stdDeviation="0.8" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+    <filter id="tail-blur" x="-25%" y="-15%" width="150%" height="140%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+
+    <!-- Reusable Body Silhouette Path (friendly rounded QQ egg proportions) -->
+    <path id="body-path"
+          d="M 64,12.5 C 86.2,12.5 98.8,27.8 99.6,55.5 C 102.6,73.5 101.2,95.2 90.0,105.4 C 82.6,111.6 73.0,113.0 64,113.0 C 55.0,113.0 45.4,111.6 38.0,105.4 C 26.8,95.2 25.4,73.5 28.4,55.5 C 29.2,27.8 41.8,12.5 64,12.5 Z"/>
+
+    <!-- Clip Paths -->
+    <clipPath id="body-clip">
+      <use href="#body-path"/>
+    </clipPath>
+    <clipPath id="flipper-left-clip">
+      <path d="M 30.0,63.0 C 22.8,73.2 18.0,86.5 19.2,94.2 C 19.8,97.2 21.6,97.4 23.6,95.4 C 27.0,92.0 30.2,87.2 33.6,81.2 Z"/>
+    </clipPath>
+    <clipPath id="flipper-right-clip">
+      <path d="M 98.0,63.0 C 105.2,73.2 110.0,86.5 108.8,94.2 C 108.2,97.2 106.4,97.4 104.4,95.4 C 101.0,92.0 97.8,87.2 94.4,81.2 Z"/>
+    </clipPath>
+    <clipPath id="belly-clip">
+      <path d="M 64,64.5 C 81.2,64.5 91.5,73.2 91.5,87.0 C 91.5,101.5 79.4,109.2 64,109.2 C 48.6,109.2 36.5,101.5 36.5,87.0 C 36.5,73.2 46.8,64.5 64,64.5 Z"/>
+    </clipPath>
+    <clipPath id="scarf-band-clip">
+      <path d="M 28.0,54.8 C 43.8,59.5 55.2,61.0 64,61.0 C 72.8,61.0 84.2,59.5 100.0,54.8 L 103.5,66.2 C 87.2,71.2 74.2,73.2 64,73.2 C 53.8,73.2 40.8,71.2 24.5,66.2 Z"/>
+    </clipPath>
+  
+    <!-- Verbatim Native Pantheon 8 Ground Shadow Defs (from io.elementary.music.svg) -->
+    <linearGradient id="p8_sh_bar_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_cap_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_floor_stops">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+
+    <linearGradient id="p8_tile_bg" x1="64" y1="15.5" x2="64" y2="118.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8cd5ff"/><stop offset="0.50" stop-color="#54aef7"/><stop offset="1" stop-color="#2a7ee0"/>
+    </linearGradient>
+    <radialGradient id="p8_tile_sheen" cx="64" cy="24" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+    <filter id="p8_art_shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="2.0" stdDeviation="2.0" flood-color="#0c3570" flood-opacity="0.34"/>
+      <feDropShadow dx="0" dy="0.8" stdDeviation="0.5" flood-color="#000000" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+    <!-- Verbatim Native Pantheon 8 Tile Ground Shadow (baseline y=118.0) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#p8_tile_bg)"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#p8_tile_sheen)"/>
+  <g clip-path="url(#p8_tile_clip)">
+    <g filter="url(#p8_art_shadow)">
+      <g transform="translate(64, 67.5) scale(0.80) translate(-64, -63.5)">
+<!-- 1. Ground Contact Shadow -->
+<!-- 2. Webbed Orange Feet (behind lower body edge) -->
+  <g id="feet">
+    <!-- Left Foot -->
+    <path d="M 47.5,102.5 C 36.5,104.2 29.5,108.4 29.5,112.2 C 29.5,114.6 36.8,115.0 48.2,115.0 C 56.5,115.0 61.5,114.3 63.0,113.0 L 62.0,104.5 Z"
+          fill="url(#foot-grad)" stroke="#a62100" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M 46.5,103.8 C 37.5,105.4 31.0,108.8 30.8,111.7"
+          fill="none" stroke="url(#orange-highlight)" stroke-width="1.2" stroke-linecap="round"/>
+
+    <!-- Right Foot -->
+    <path d="M 80.5,102.5 C 91.5,104.2 98.5,108.4 98.5,112.2 C 98.5,114.6 91.2,115.0 79.8,115.0 C 71.5,115.0 66.5,114.3 65.0,113.0 L 66.0,104.5 Z"
+          fill="url(#foot-grad)" stroke="#a62100" stroke-opacity="0.42" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M 81.5,103.8 C 90.5,105.4 97.0,108.8 97.2,111.7"
+          fill="none" stroke="url(#orange-highlight)" stroke-width="1.2" stroke-linecap="round"/>
+
+    <!-- Body Cast Shadow onto Feet -->
+    <ellipse cx="47.0" cy="107.6" rx="12.5" ry="3.8" fill="#6b1d00" opacity="0.22"/>
+    <ellipse cx="81.0" cy="107.6" rx="12.5" ry="3.8" fill="#6b1d00" opacity="0.22"/>
+  </g>
+
+  <!-- 3. Side Flippers -->
+  <g id="flippers">
+    <!-- Left Flipper -->
+    <path d="M 30.0,63.0 C 22.8,73.2 18.0,86.5 19.2,94.2 C 19.8,97.2 21.6,97.4 23.6,95.4 C 27.0,92.0 30.2,87.2 33.6,81.2 Z"
+          fill="url(#flipper-left-grad)" stroke="#000000" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M 29.2,64.8 C 23.0,74.2 19.5,86.0 20.2,93.2"
+          fill="none" stroke="url(#flipper-rim)" stroke-width="1.1" stroke-linecap="round"/>
+    <!-- Scarf shadow cleanly clipped inside left flipper -->
+    <g clip-path="url(#flipper-left-clip)">
+      <path d="M 22.0,65.5 L 33.0,68.5 L 31.2,74.8 L 20.5,72.0 Z" fill="#000000" opacity="0.34"/>
+    </g>
+
+    <!-- Right Flipper -->
+    <path d="M 98.0,63.0 C 105.2,73.2 110.0,86.5 108.8,94.2 C 108.2,97.2 106.4,97.4 104.4,95.4 C 101.0,92.0 97.8,87.2 94.4,81.2 Z"
+          fill="url(#flipper-right-grad)" stroke="#000000" stroke-opacity="0.55" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M 98.8,64.8 C 105.0,74.2 108.5,86.0 107.8,93.2"
+          fill="none" stroke="url(#flipper-rim)" stroke-width="1.1" stroke-linecap="round"/>
+    <!-- Scarf shadow cleanly clipped inside right flipper -->
+    <g clip-path="url(#flipper-right-clip)">
+      <path d="M 106.0,65.5 L 95.0,68.5 L 96.8,74.8 L 107.5,72.0 Z" fill="#000000" opacity="0.34"/>
+    </g>
+  </g>
+
+  <!-- 4. Main Penguin Body & Head -->
+  <g id="penguin-body">
+    <use href="#body-path" fill="url(#body-grad)"/>
+
+    <!-- Sculpted Top Dome Specular Highlight -->
+    <g clip-path="url(#body-clip)">
+      <ellipse cx="64" cy="22.5" rx="28" ry="11.5" fill="url(#head-sheen)"/>
+      <!-- Subtle Lower Rim Bounce Light -->
+      <ellipse cx="64" cy="112" rx="29" ry="5" fill="#ffffff" opacity="0.06"/>
+    </g>
+
+    <!-- Inner Bevel (faded smoothly through shoulders) & Outer Contour -->
+    <path d="M 64,13.5 C 85.4,13.5 97.8,28.4 98.6,55.6 C 101.5,73.3 100.2,94.6 89.3,104.6 C 82.1,110.6 72.8,112.0 64,112.0 C 55.2,112.0 45.9,110.6 38.7,104.6 C 27.8,94.6 26.5,73.3 29.4,55.6 C 30.2,28.4 42.6,13.5 64,13.5 Z"
+          fill="none" stroke="url(#body-bevel)" stroke-width="1"/>
+    <use href="#body-path" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+  </g>
+
+  <!-- 5. Luminous Ivory White Belly -->
+  <g id="belly">
+    <path d="M 64,64.5 C 81.2,64.5 91.5,73.2 91.5,87.0 C 91.5,101.5 79.4,109.2 64,109.2 C 48.6,109.2 36.5,101.5 36.5,87.0 C 36.5,73.2 46.8,64.5 64,64.5 Z"
+          fill="url(#belly-grad)"/>
+    <!-- Cast shadows from red scarf & hanging tail cleanly clipped inside belly -->
+    <g clip-path="url(#belly-clip)">
+      <path d="M 32,65 C 47,71 57,72.5 64,72.5 C 71,72.5 81,71 96,65 L 96,81.5 C 81,85 71,86 64,86 C 57,86 47,85 32,81.5 Z"
+            fill="url(#belly-top-shadow)"/>
+      <!-- Soft blurred shadow cast by hanging scarf tail onto belly -->
+      <path d="M 41.8,70.5 L 56.8,71.4 L 56.8,89.4 C 52.0,90.3 46.5,90.0 41.8,88.9 Z"
+            fill="#101318" opacity="0.22" filter="url(#tail-blur)"/>
+      <!-- Soft luminous specular highlight on lower-center belly -->
+      <ellipse cx="64" cy="90.5" rx="19" ry="12" fill="#ffffff" opacity="0.34"/>
+    </g>
+    <!-- Subtle inner contour for tactile depth -->
+    <path d="M 64,65.0 C 80.8,65.0 91.0,73.5 91.0,87.0 C 91.0,101.1 79.1,108.7 64,108.7 C 48.9,108.7 37.0,101.1 37.0,87.0 C 37.0,73.5 47.2,65.0 64,65.0 Z"
+          fill="none" stroke="#000000" stroke-opacity="0.11" stroke-width="0.9"/>
+  </g>
+
+  <!-- 6. Elementary Strawberry Red Scarf (razor-clean silhouette, shadows already cast inside belly/flippers) -->
+  <g id="scarf">
+    <!-- Hanging Left Scarf Tail -->
+    <path d="M 41.4,67.5 L 56.0,68.8 L 56.0,87.0 C 51.2,87.9 46.0,87.6 41.4,86.5 Z"
+          fill="url(#scarf-tail-grad)" stroke="#800c11" stroke-opacity="0.50" stroke-width="1" stroke-linejoin="round"/>
+    <!-- Crease shadow right under collar band -->
+    <path d="M 41.9,69.2 L 55.5,70.2 L 55.5,76.0 L 41.9,74.6 Z"
+          fill="#630306" opacity="0.32"/>
+    <!-- Subtle inner edge highlight on tail -->
+    <path d="M 42.6,70.4 L 42.6,85.6"
+          fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Main Wrapping Scarf Collar Band -->
+    <path d="M 28.0,54.8 C 43.8,59.5 55.2,61.0 64,61.0 C 72.8,61.0 84.2,59.5 100.0,54.8 L 103.5,66.2 C 87.2,71.2 74.2,73.2 64,73.2 C 53.8,73.2 40.8,71.2 24.5,66.2 Z"
+          fill="url(#scarf-band-grad)"/>
+
+    <!-- Cylindrical Fabric Lighting Overlay inside Collar -->
+    <g clip-path="url(#scarf-band-clip)">
+      <rect x="23" y="54" width="82" height="21" fill="url(#scarf-sheen)"/>
+      <!-- Subtle fabric fold crease line near lower edge -->
+      <path d="M 25,63.2 C 41,68.2 53.8,70.0 64,70.0 C 74.2,70.0 87,68.2 103,63.2"
+            fill="none" stroke="#78070d" stroke-opacity="0.26" stroke-width="1"/>
+      <!-- Crisp 1px top specular highlight -->
+      <path d="M 28.5,55.9 C 44.0,60.5 55.2,62.0 64,62.0 C 72.8,62.0 84.0,60.5 99.5,55.9"
+            fill="none" stroke="url(#scarf-top-edge)" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Collar Outer Hairline Contour -->
+    <path d="M 28.0,54.8 C 43.8,59.5 55.2,61.0 64,61.0 C 72.8,61.0 84.2,59.5 100.0,54.8 L 103.5,66.2 C 87.2,71.2 74.2,73.2 64,73.2 C 53.8,73.2 40.8,71.2 24.5,66.2 Z"
+          fill="none" stroke="#800c11" stroke-opacity="0.52" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 7. Friendly Orange Oval Beak -->
+  <g id="beak" filter="url(#beak-shadow)">
+    <path d="M 64,44.0 C 75.0,44.0 84.0,46.5 85.4,49.0 C 85.9,49.8 85.0,50.8 83.4,51.8 C 78.2,54.7 71.5,56.4 64,56.4 C 56.5,56.4 49.8,54.7 44.6,51.8 C 43.0,50.8 42.1,49.8 42.6,49.0 C 44.0,46.5 53.0,44.0 64,44.0 Z"
+          fill="url(#orange-grad)" stroke="#a62100" stroke-opacity="0.44" stroke-width="1" stroke-linejoin="round"/>
+    <!-- Top Specular Gloss on Beak -->
+    <path d="M 45.8,48.3 C 50.0,46.1 56.8,45.1 64,45.1 C 71.2,45.1 78.0,46.1 82.2,48.3"
+          fill="none" stroke="url(#orange-highlight)" stroke-width="1.3" stroke-linecap="round"/>
+    <!-- Subtle warm satin sheen -->
+    <ellipse cx="64" cy="47.4" rx="11.5" ry="1.6" fill="#fff5bf" opacity="0.28"/>
+  </g>
+
+  <!-- 8. Expressive Eyes (Open Left Eye + Cute Winking Right Eye) -->
+  <g id="eyes" filter="url(#eye-shadow)">
+    <!-- Left Eye White Oval -->
+    <ellipse cx="54.8" cy="34.0" rx="5.9" ry="8.8" fill="url(#eye-white-grad)" stroke="#000000" stroke-opacity="0.22" stroke-width="0.8"/>
+    <!-- Left Eye Glossy Pupil -->
+    <ellipse cx="56.7" cy="35.1" rx="2.7" ry="3.8" fill="url(#pupil-grad)"/>
+    <!-- Crisp Bright Catchlight Dot -->
+    <circle cx="55.7" cy="33.5" r="1.05" fill="#ffffff" opacity="0.95"/>
+    <circle cx="57.5" cy="36.4" r="0.45" fill="#ffffff" opacity="0.42"/>
+
+    <!-- Right Eye White Oval -->
+    <ellipse cx="73.2" cy="34.0" rx="5.9" ry="8.8" fill="url(#eye-white-grad)" stroke="#000000" stroke-opacity="0.22" stroke-width="0.8"/>
+    <!-- Right Eye Cute Winking Arc -->
+    <path d="M 69.5,35.4 C 71.0,33.1 74.0,32.9 76.3,34.6"
+          fill="none" stroke="#181b20" stroke-width="2.45" stroke-linecap="round"/>
+  </g>
+      </g>
+    </g>
+  </g>
+  <!-- Exact Native Pantheon 8 1px Inner Bevel & Outer Hairline -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.55"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#0d47a1" stroke-opacity="0.48" stroke-width="1"/>
+
+</svg>

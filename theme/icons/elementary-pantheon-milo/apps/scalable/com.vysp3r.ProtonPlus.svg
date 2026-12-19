@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- PROTONPLUS GRAPE-TO-INDIGO LABORATORY TILE -->
+    <linearGradient id="pp_tile_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#9b6ae8"/>
+      <stop offset="0.52" stop-color="#6d3cc7"/>
+      <stop offset="1" stop-color="#43218a"/>
+    </linearGradient>
+    <radialGradient id="pp_lab_glow" gradientUnits="userSpaceOnUse" cx="61" cy="63" r="52">
+      <stop offset="0" stop-color="#dfc8ff" stop-opacity="0.36"/>
+      <stop offset="0.52" stop-color="#9b6ae8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#43218a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- LUMINOUS MACHINED SILVER-WHITE ATOM & BLUE-WHITE NUCLEUS -->
+    <linearGradient id="pp_orbit_grad" gradientUnits="userSpaceOnUse" x1="30" y1="32" x2="92" y2="96">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#e5ecff"/>
+      <stop offset="1" stop-color="#b8c6f0"/>
+    </linearGradient>
+    <radialGradient id="pp_core_halo" gradientUnits="userSpaceOnUse" cx="61" cy="64" r="22">
+      <stop offset="0" stop-color="#9be0ff" stop-opacity="0.65"/>
+      <stop offset="0.55" stop-color="#64baff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#64baff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pp_nucleus_grad" gradientUnits="userSpaceOnUse" cx="57.5" cy="60.5" r="13.5" fx="56.5" fy="59.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.38" stop-color="#dff4ff"/>
+      <stop offset="0.74" stop-color="#7ec8ff"/>
+      <stop offset="1" stop-color="#3c73e6"/>
+    </radialGradient>
+    <radialGradient id="pp_electron_grad" gradientUnits="objectBoundingBox" cx="0.35" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#c9edff"/>
+      <stop offset="1" stop-color="#5da8f5"/>
+    </radialGradient>
+
+    <!-- TACTILE GLOSSY MINT-LIME "+" BADGE GRADIENTS -->
+    <linearGradient id="pp_badge_bg" gradientUnits="userSpaceOnUse" x1="100.5" y1="81.5" x2="100.5" y2="117.5">
+      <stop offset="0" stop-color="#56e6c4"/>
+      <stop offset="0.48" stop-color="#28bca3"/>
+      <stop offset="1" stop-color="#0e9a83"/>
+    </linearGradient>
+    <linearGradient id="pp_badge_bevel" gradientUnits="userSpaceOnUse" x1="100.5" y1="82.5" x2="100.5" y2="116.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="0.28" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.82" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="pp_badge_gloss" gradientUnits="userSpaceOnUse" cx="100.5" cy="88" r="14">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pp_plus_grad" gradientUnits="userSpaceOnUse" x1="100.5" y1="91" x2="100.5" y2="108">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#defcf5"/>
+    </linearGradient>
+
+    <filter id="pp_atom_drop" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.0" flood-color="#1d094a" flood-opacity="0.54"/>
+    </filter>
+    <filter id="pp_badge_cast" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="pp_plus_drop" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="1.3" stdDeviation="1.0" flood-color="#045245" flood-opacity="0.62"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW (baseline y=118.0) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & LUMINOUS ORBITAL ATOM -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Grape-to-Indigo laboratory tile -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#pp_tile_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" fill="url(#pp_lab_glow)"/>
+
+    <!-- Subtle blue-white core aura behind nucleus -->
+    <circle cx="61" cy="64" r="22" fill="url(#pp_core_halo)"/>
+
+    <!-- Machined silver-white orbital atom -->
+    <g filter="url(#pp_atom_drop)">
+      <!-- 3 crisp angled elliptical electron orbits -->
+      <ellipse cx="61" cy="64" rx="33" ry="12.8" fill="none"
+               stroke="url(#pp_orbit_grad)" stroke-width="3.6" opacity="0.96"/>
+      <ellipse cx="61" cy="64" rx="33" ry="12.8" transform="rotate(60 61 64)" fill="none"
+               stroke="url(#pp_orbit_grad)" stroke-width="3.6" opacity="0.96"/>
+      <ellipse cx="61" cy="64" rx="33" ry="12.8" transform="rotate(-60 61 64)" fill="none"
+               stroke="url(#pp_orbit_grad)" stroke-width="3.6" opacity="0.96"/>
+
+      <!-- Crisp 1px top specular highlight sheen along orbits -->
+      <ellipse cx="61" cy="63.2" rx="33" ry="12.8" fill="none"
+               stroke="#ffffff" stroke-width="0.9" opacity="0.72"/>
+      <ellipse cx="61" cy="63.2" rx="33" ry="12.8" transform="rotate(60 61 64)" fill="none"
+               stroke="#ffffff" stroke-width="0.9" opacity="0.65"/>
+      <ellipse cx="61" cy="63.2" rx="33" ry="12.8" transform="rotate(-60 61 64)" fill="none"
+               stroke="#ffffff" stroke-width="0.9" opacity="0.65"/>
+
+      <!-- 3 gleaming orbiting electron spheres positioned mathematically dead-center on each distinct orbit -->
+      <!-- +60° orbit top-left (t=182° -> 44.9, 35.2) -->
+      <circle cx="44.9" cy="35.2" r="3.5" fill="url(#pp_electron_grad)"/>
+      <circle cx="43.8" cy="34.1" r="1.05" fill="#ffffff" opacity="0.94"/>
+      <!-- 0° orbit right (t=-14° -> 93.0, 60.9) -->
+      <circle cx="93.0" cy="60.9" r="3.5" fill="url(#pp_electron_grad)"/>
+      <circle cx="91.9" cy="59.8" r="1.05" fill="#ffffff" opacity="0.94"/>
+      <!-- -60° orbit bottom-left (t=174° -> 45.7, 93.1) -->
+      <circle cx="45.7" cy="93.1" r="3.5" fill="url(#pp_electron_grad)"/>
+      <circle cx="44.6" cy="92.0" r="1.05" fill="#ffffff" opacity="0.94"/>
+
+      <!-- Gleaming spherical nucleus with blue-white core glow -->
+      <circle cx="61" cy="64" r="10.4" fill="url(#pp_nucleus_grad)"/>
+      <circle cx="61" cy="64" r="10.4" fill="none" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.55"/>
+      <ellipse cx="57.6" cy="60.4" rx="3.7" ry="2.2" transform="rotate(-32 57.6 60.4)"
+               fill="#ffffff" opacity="0.92"/>
+    </g>
+
+    <!-- Soft cast shadow of the overlapping Mint-Lime "+" badge onto the Grape tile (clipped inside tile so baseline y=118.5 is untouched!) -->
+    <circle cx="99.2" cy="101.2" r="18.6" fill="#1b0747" opacity="0.48" filter="url(#pp_badge_cast)"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.45"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#27105c" stroke-opacity="0.50" stroke-width="1"/>
+
+  <!-- 4. TACTILE GLOSSY MINT-LIME "+" BADGE PLAYFULLY PROTRUDING 3PX ON RIGHT (bottom strictly at y=118.0 <= 118.5!) -->
+  <g>
+    <circle cx="100.5" cy="99.5" r="18" fill="url(#pp_badge_bg)"/>
+    <ellipse cx="100.5" cy="89.8" rx="11.5" ry="6.2" fill="url(#pp_badge_gloss)"/>
+    <!-- Crisp 1px inner specular highlight ring -->
+    <circle cx="100.5" cy="99.5" r="17" fill="none" stroke="url(#pp_badge_bevel)" stroke-width="1"/>
+    <!-- Outer hairline border -->
+    <circle cx="100.5" cy="99.5" r="18" fill="none" stroke="#055748" stroke-opacity="0.70" stroke-width="1"/>
+
+    <!-- Sculpted pure-white "+" glyph -->
+    <g filter="url(#pp_plus_drop)">
+      <path fill="url(#pp_plus_grad)"
+        d="M 100.5,90.8
+           C 101.8,90.8 102.8,91.8 102.8,93.1
+           L 102.8,97.2
+           L 106.9,97.2
+           C 108.2,97.2 109.2,98.2 109.2,99.5
+           C 109.2,100.8 108.2,101.8 106.9,101.8
+           L 102.8,101.8
+           L 102.8,105.9
+           C 102.8,107.2 101.8,108.2 100.5,108.2
+           C 99.2,108.2 98.2,107.2 98.2,105.9
+           L 98.2,101.8
+           L 94.1,101.8
+           C 92.8,101.8 91.8,100.8 91.8,99.5
+           C 91.8,98.2 92.8,97.2 94.1,97.2
+           L 98.2,97.2
+           L 98.2,93.1
+           C 98.2,91.8 99.2,90.8 100.5,90.8 Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <path fill="#ffffff" fill-rule="evenodd" class="foreground" d="M 6.5 2.2 C 3.45 2.2 1.1 4.65 1.1 7.8 C 1.1 10.95 3.45 13.4 6.5 13.4 C 9.55 13.4 11.9 10.95 11.9 7.8 C 11.9 4.65 9.55 2.2 6.5 2.2 Z M 6.5 4.6 C 8.2 4.6 9.5 6.0 9.5 7.8 C 9.5 9.6 8.2 11.0 6.5 11.0 C 4.8 11.0 3.5 9.6 3.5 7.8 C 3.5 6.0 4.8 4.6 6.5 4.6 Z"/>
+  <circle fill="#ffffff" class="foreground" cx="13.4" cy="11.6" r="1.65"/>
+</svg>

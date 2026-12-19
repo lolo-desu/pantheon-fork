@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- BRUSHED DARK SLATE-CHARCOAL STUDIO CONSOLE FACEPLATE -->
+    <linearGradient id="mx_console_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#3d444d"/>
+      <stop offset="0.38" stop-color="#2a3039"/>
+      <stop offset="0.72" stop-color="#20252d"/>
+      <stop offset="1" stop-color="#15191f"/>
+    </linearGradient>
+    <radialGradient id="mx_console_sheen" gradientUnits="userSpaceOnUse" cx="64" cy="24" r="78">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- RECESSED FADER CHANNEL GROOVE -->
+    <linearGradient id="mx_slot_well" gradientUnits="userSpaceOnUse" x1="0" y1="29" x2="0" y2="105">
+      <stop offset="0" stop-color="#0a0d11"/>
+      <stop offset="0.85" stop-color="#11151b"/>
+      <stop offset="1" stop-color="#1a2029"/>
+    </linearGradient>
+
+    <!-- GLOWING ACTIVE BLUEBERRY & MINT LEVEL FILLS -->
+    <linearGradient id="mx_fill_blue" gradientUnits="userSpaceOnUse" x1="0" y1="42" x2="0" y2="103">
+      <stop offset="0" stop-color="#90d6ff"/>
+      <stop offset="0.35" stop-color="#64baff"/>
+      <stop offset="1" stop-color="#2a79d9"/>
+    </linearGradient>
+    <linearGradient id="mx_fill_mint" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="103">
+      <stop offset="0" stop-color="#86f5dc"/>
+      <stop offset="0.40" stop-color="#43d6b5"/>
+      <stop offset="1" stop-color="#1a9e86"/>
+    </linearGradient>
+    <filter id="mx_led_glow_blue" x="-120%" y="-20%" width="340%" height="140%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="mx_led_glow_mint" x="-120%" y="-25%" width="340%" height="150%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+
+    <!-- MACHINED ALUMINUM FADER SLIDER CAP (LOCAL COORDS: w=20, h=15, centered at 0,0 -> x=-10..10, y=-7.5..7.5) -->
+    <linearGradient id="mx_cap_body" gradientUnits="userSpaceOnUse" x1="0" y1="-7.5" x2="0" y2="7.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.14" stop-color="#edf1f6"/>
+      <stop offset="0.42" stop-color="#c6cdd7"/>
+      <stop offset="0.54" stop-color="#d9dfe8"/>
+      <stop offset="0.82" stop-color="#aeb7c4"/>
+      <stop offset="1" stop-color="#7c8594"/>
+    </linearGradient>
+    <linearGradient id="mx_cap_side_bevel" gradientUnits="userSpaceOnUse" x1="-10" y1="0" x2="10" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="0.14" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.86" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+    <filter id="mx_cap_shadow" x="-35%" y="-30%" width="170%" height="200%">
+      <feDropShadow dx="0" dy="3.4" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+
+    <!-- REUSABLE MACHINED ALUMINUM FADER CAP SYMBOL -->
+    <g id="mx_fader_cap">
+      <!-- Sculpted machined aluminum body -->
+      <rect x="-10" y="-7.5" width="20" height="15" rx="3" ry="3" fill="url(#mx_cap_body)" stroke="#0d1117" stroke-opacity="0.65" stroke-width="0.8"/>
+      <rect x="-9.6" y="-7.1" width="19.2" height="14.2" rx="2.6" ry="2.6" fill="url(#mx_cap_side_bevel)"/>
+      <!-- Crisp top specular edge -->
+      <line x1="-7.5" y1="-6.6" x2="7.5" y2="-6.6" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.1" stroke-linecap="round"/>
+      <!-- Subtle lower metallic lip -->
+      <line x1="-7.5" y1="6.4" x2="7.5" y2="6.4" stroke="#535c69" stroke-opacity="0.6" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Upper tactile grip groove -->
+      <line x1="-7.2" y1="-3.4" x2="7.2" y2="-3.4" stroke="#7d8694" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round"/>
+      <line x1="-7.2" y1="-2.5" x2="7.2" y2="-2.5" stroke="#ffffff" stroke-opacity="0.75" stroke-width="0.7" stroke-linecap="round"/>
+      <!-- Center recessed precision indicator groove -->
+      <rect x="-8.2" y="-1.0" width="16.4" height="2.0" rx="0.9" fill="#232933"/>
+      <line x1="-7.8" y1="1.5" x2="7.8" y2="1.5" stroke="#ffffff" stroke-opacity="0.85" stroke-width="0.8" stroke-linecap="round"/>
+      <!-- Lower tactile grip groove -->
+      <line x1="-7.2" y1="3.4" x2="7.2" y2="3.4" stroke="#6f7886" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round"/>
+      <line x1="-7.2" y1="4.3" x2="7.2" y2="4.3" stroke="#ffffff" stroke-opacity="0.65" stroke-width="0.7" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TACTILE STUDIO AUDIO MIXER CONSOLE FACEPLATE -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Brushed dark Slate-Charcoal base -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#mx_console_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#mx_console_sheen)"/>
+
+    <!-- Subtle horizontal brushed-anodized console sheen bands -->
+    <g opacity="0.035" fill="#ffffff">
+      <rect x="12.5" y="23" width="103" height="1.5"/>
+      <rect x="12.5" y="45" width="103" height="1"/>
+      <rect x="12.5" y="70" width="103" height="1.5"/>
+      <rect x="12.5" y="96" width="103" height="1"/>
+    </g>
+
+    <!-- Subtle recessed panel divider hairlines between mixer strips -->
+    <line x1="50" y1="26" x2="50" y2="108" stroke="#0d1116" stroke-opacity="0.48" stroke-width="1"/>
+    <line x1="51" y1="26" x2="51" y2="108" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    <line x1="78" y1="26" x2="78" y2="108" stroke="#0d1116" stroke-opacity="0.48" stroke-width="1"/>
+    <line x1="79" y1="26" x2="79" y2="108" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+
+    <!-- Calibrated horizontal silk-screened tick marks flanking all 3 fader channels (x=36, 64, 92) -->
+    <g stroke="#92a3b5" stroke-linecap="round">
+      <!-- Channel 1 ticks (x=36) -->
+      <g stroke-opacity="0.30" stroke-width="1">
+        <line x1="26.5" y1="32" x2="29.5" y2="32"/><line x1="42.5" y1="32" x2="45.5" y2="32"/>
+        <line x1="27.2" y1="41" x2="29.5" y2="41"/><line x1="42.5" y1="41" x2="44.8" y2="41"/>
+        <line x1="27.2" y1="59" x2="29.5" y2="59"/><line x1="42.5" y1="59" x2="44.8" y2="59"/>
+        <line x1="27.2" y1="68" x2="29.5" y2="68"/><line x1="42.5" y1="68" x2="44.8" y2="68"/>
+        <line x1="27.2" y1="77" x2="29.5" y2="77"/><line x1="42.5" y1="77" x2="44.8" y2="77"/>
+        <line x1="27.2" y1="86" x2="29.5" y2="86"/><line x1="42.5" y1="86" x2="44.8" y2="86"/>
+        <line x1="27.2" y1="95" x2="29.5" y2="95"/><line x1="42.5" y1="95" x2="44.8" y2="95"/>
+        <line x1="26.5" y1="102" x2="29.5" y2="102"/><line x1="42.5" y1="102" x2="45.5" y2="102"/>
+      </g>
+      <!-- 0 dB reference accent tick -->
+      <g stroke-opacity="0.55" stroke-width="1.2">
+        <line x1="25.5" y1="50" x2="29.5" y2="50"/><line x1="42.5" y1="50" x2="46.5" y2="50"/>
+      </g>
+
+      <!-- Channel 2 ticks (x=64) -->
+      <g stroke-opacity="0.30" stroke-width="1">
+        <line x1="54.5" y1="32" x2="57.5" y2="32"/><line x1="70.5" y1="32" x2="73.5" y2="32"/>
+        <line x1="55.2" y1="41" x2="57.5" y2="41"/><line x1="70.5" y1="41" x2="72.8" y2="41"/>
+        <line x1="55.2" y1="59" x2="57.5" y2="59"/><line x1="70.5" y1="59" x2="72.8" y2="59"/>
+        <line x1="55.2" y1="68" x2="57.5" y2="68"/><line x1="70.5" y1="68" x2="72.8" y2="68"/>
+        <line x1="55.2" y1="77" x2="57.5" y2="77"/><line x1="70.5" y1="77" x2="72.8" y2="77"/>
+        <line x1="55.2" y1="86" x2="57.5" y2="86"/><line x1="70.5" y1="86" x2="72.8" y2="86"/>
+        <line x1="55.2" y1="95" x2="57.5" y2="95"/><line x1="70.5" y1="95" x2="72.8" y2="95"/>
+        <line x1="54.5" y1="102" x2="57.5" y2="102"/><line x1="70.5" y1="102" x2="73.5" y2="102"/>
+      </g>
+      <g stroke-opacity="0.55" stroke-width="1.2">
+        <line x1="53.5" y1="50" x2="57.5" y2="50"/><line x1="70.5" y1="50" x2="74.5" y2="50"/>
+      </g>
+
+      <!-- Channel 3 ticks (x=92) -->
+      <g stroke-opacity="0.30" stroke-width="1">
+        <line x1="82.5" y1="32" x2="85.5" y2="32"/><line x1="98.5" y1="32" x2="101.5" y2="32"/>
+        <line x1="83.2" y1="41" x2="85.5" y2="41"/><line x1="98.5" y1="41" x2="100.8" y2="41"/>
+        <line x1="83.2" y1="59" x2="85.5" y2="59"/><line x1="98.5" y1="59" x2="100.8" y2="59"/>
+        <line x1="83.2" y1="68" x2="85.5" y2="68"/><line x1="98.5" y1="68" x2="100.8" y2="68"/>
+        <line x1="83.2" y1="77" x2="85.5" y2="77"/><line x1="98.5" y1="77" x2="100.8" y2="77"/>
+        <line x1="83.2" y1="86" x2="85.5" y2="86"/><line x1="98.5" y1="86" x2="100.8" y2="86"/>
+        <line x1="83.2" y1="95" x2="85.5" y2="95"/><line x1="98.5" y1="95" x2="100.8" y2="95"/>
+        <line x1="82.5" y1="102" x2="85.5" y2="102"/><line x1="98.5" y1="102" x2="101.5" y2="102"/>
+      </g>
+      <g stroke-opacity="0.55" stroke-width="1.2">
+        <line x1="81.5" y1="50" x2="85.5" y2="50"/><line x1="98.5" y1="50" x2="102.5" y2="50"/>
+      </g>
+    </g>
+
+    <!-- 3 recessed vertical fader channels at x=36, 64, 92 -->
+    <!-- Channel 1 (x=36) -->
+    <rect x="32.5" y="29" width="7" height="76" rx="3.5" fill="url(#mx_slot_well)"/>
+    <rect x="32.5" y="29" width="7" height="76" rx="3.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.8"/>
+    <rect x="33.8" y="30.5" width="4.4" height="73" rx="2.2" fill="#07090c"/>
+
+    <!-- Channel 2 (x=64) -->
+    <rect x="60.5" y="29" width="7" height="76" rx="3.5" fill="url(#mx_slot_well)"/>
+    <rect x="60.5" y="29" width="7" height="76" rx="3.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.8"/>
+    <rect x="61.8" y="30.5" width="4.4" height="73" rx="2.2" fill="#07090c"/>
+
+    <!-- Channel 3 (x=92) -->
+    <rect x="88.5" y="29" width="7" height="76" rx="3.5" fill="url(#mx_slot_well)"/>
+    <rect x="88.5" y="29" width="7" height="76" rx="3.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.8"/>
+    <rect x="89.8" y="30.5" width="4.4" height="73" rx="2.2" fill="#07090c"/>
+
+    <!-- Glowing active Blueberry & Mint level fills below each fader cap -->
+    <!-- Channel 1 (High, y=45 -> 103.5): Blueberry glow -->
+    <rect x="33.8" y="46" width="4.4" height="57.5" rx="2.2" fill="#64baff" opacity="0.55" filter="url(#mx_led_glow_blue)"/>
+    <rect x="33.8" y="45" width="4.4" height="58.5" rx="2.2" fill="url(#mx_fill_blue)"/>
+    <rect x="35.1" y="46" width="1.4" height="56" rx="0.7" fill="#d9f0ff" opacity="0.65"/>
+
+    <!-- Channel 2 (Low, y=80 -> 103.5): Mint glow -->
+    <rect x="61.8" y="81" width="4.4" height="22.5" rx="2.2" fill="#43d6b5" opacity="0.62" filter="url(#mx_led_glow_mint)"/>
+    <rect x="61.8" y="80" width="4.4" height="23.5" rx="2.2" fill="url(#mx_fill_mint)"/>
+    <rect x="63.1" y="81" width="1.4" height="21" rx="0.7" fill="#d9fff6" opacity="0.72"/>
+
+    <!-- Channel 3 (Mid-High, y=58 -> 103.5): Mint-Blueberry glow (Mint to match duo balance) -->
+    <rect x="89.8" y="59" width="4.4" height="44.5" rx="2.2" fill="#64baff" opacity="0.55" filter="url(#mx_led_glow_blue)"/>
+    <rect x="89.8" y="58" width="4.4" height="45.5" rx="2.2" fill="url(#mx_fill_blue)"/>
+    <rect x="91.1" y="59" width="1.4" height="43" rx="0.7" fill="#d9f0ff" opacity="0.65"/>
+
+    <!-- 3 dimensional machined aluminum fader slider caps (high, low, mid-high) -->
+    <g filter="url(#mx_cap_shadow)">
+      <!-- Fader 1: High (x=36, y=45) -->
+      <use href="#mx_fader_cap" transform="translate(36, 45)"/>
+      <!-- Fader 2: Low (x=64, y=80) -->
+      <use href="#mx_fader_cap" transform="translate(64, 80)"/>
+      <!-- Fader 3: Mid-High (x=92, y=58) -->
+      <use href="#mx_fader_cap" transform="translate(92, 58)"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.32"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.60" stroke-width="1"/>
+</svg>

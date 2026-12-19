@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Elementary OS 8 Dual-Layer Ground Shadows -->
+    <radialGradient id="shadow-wide" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-tight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#000000" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Elementary Silver-White Ceramic Tile Surface -->
+    <linearGradient id="tile-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="44%" stop-color="#f7f9fc"/>
+      <stop offset="84%" stop-color="#edf1f6"/>
+      <stop offset="100%" stop-color="#e2e7ee"/>
+    </linearGradient>
+    <radialGradient id="tile-sheen" cx="50%" cy="16%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp 1px Top-Lit Inner Bevel -->
+    <linearGradient id="inner-bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="9%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="91%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <!-- Faithful Antigravity Arched "A" Ribbon/Boomerang Silhouette -->
+    <!--
+      Exact proportion match to reference antigravity.png:
+      Centered at x=64, spanning y: 31..95 (h=64), x: 28..100 (w=72, ratio ~1.125).
+      Smooth rounded dome peak, wide generous rounded inner arch hollow at y=65.5,
+      graceful S-curve outward sweep into sleek tapered rounded feet.
+    -->
+    <path id="ag-arch-path"
+          d="M 64,31.0
+             C 73.6,31.0 78.8,39.2 82.8,53.6
+             C 86.4,66.4 90.2,79.2 98.4,88.6
+             C 101.0,91.6 100.8,94.6 98.0,95.6
+             C 94.8,96.8 89.2,93.6 83.4,86.4
+             C 78.2,79.8 75.0,73.2 71.8,69.2
+             C 69.5,66.4 67.2,65.2 64,65.2
+             C 60.8,65.2 58.5,66.4 56.2,69.2
+             C 53.0,73.2 49.8,79.8 44.6,86.4
+             C 38.8,93.6 33.2,96.8 30.0,95.6
+             C 27.2,94.6 27.0,91.6 29.6,88.6
+             C 37.8,79.2 41.6,66.4 45.2,53.6
+             C 49.2,39.2 54.4,31.0 64,31.0 Z"/>
+
+    <clipPath id="ag-clip">
+      <use href="#ag-arch-path"/>
+    </clipPath>
+
+    <!-- Vibrant Radiant Blueberry Base Gradient -->
+    <linearGradient id="ag-base-blue" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#4ba2ff"/>
+      <stop offset="46%" stop-color="#2e83f7"/>
+      <stop offset="82%" stop-color="#206ee6"/>
+      <stop offset="100%" stop-color="#1a5ed6"/>
+    </linearGradient>
+
+    <!-- Upper-Left Lush Emerald-Lime-Mint Spectrum Blend -->
+    <radialGradient id="ag-green-glow" cx="30%" cy="32%" r="40%" fx="27%" fy="30%">
+      <stop offset="0%" stop-color="#58c437" stop-opacity="1"/>
+      <stop offset="42%" stop-color="#3eb54a" stop-opacity="0.92"/>
+      <stop offset="72%" stop-color="#28bca3" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#28bca3" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top-Right Fiery Orange-Strawberry Spectrum Blend -->
+    <radialGradient id="ag-red-glow" cx="62%" cy="14%" r="38%" fx="64%" fy="12%">
+      <stop offset="0%" stop-color="#ff5336" stop-opacity="1"/>
+      <stop offset="38%" stop-color="#f2493f" stop-opacity="0.95"/>
+      <stop offset="68%" stop-color="#cf4770" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#6863e0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top-Center-Left Sunny Banana-Amber Crown Blend -->
+    <radialGradient id="ag-yellow-glow" cx="44%" cy="7%" r="30%" fx="44%" fy="5%">
+      <stop offset="0%" stop-color="#ffd53d" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#ffae24" stop-opacity="0.92"/>
+      <stop offset="72%" stop-color="#f38221" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#f38221" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Luminous Blueberry Center Core Bloom (keeps center arch crisp & radiant) -->
+    <radialGradient id="ag-blue-core" cx="50%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#48a2ff" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#2d82f5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2d82f5" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Sky-Blue Luster on Lower Leg Tips -->
+    <radialGradient id="ag-left-tip" cx="6%" cy="94%" r="26%">
+      <stop offset="0%" stop-color="#70c4ff" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#70c4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-right-tip" cx="94%" cy="94%" r="26%">
+      <stop offset="0%" stop-color="#5cb4ff" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#5cb4ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Refined Tactile Volumetric Gloss & Subtle Lower Vault Depth -->
+    <linearGradient id="ag-top-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="68%" stop-color="#0a2047" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a2047" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Crisp Subtle 1px Top-Ridge Specular Rim Highlight -->
+    <linearGradient id="ag-rim-highlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Harmonious Warm-to-Cool Subtle Outer Contour -->
+    <linearGradient id="ag-contour" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e3800" stop-opacity="0.14"/>
+      <stop offset="45%" stop-color="#143a6e" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0d295c" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <!-- Soft Blue-Tinted Drop Shadow onto Ceramic Tile -->
+    <filter id="ag-drop-shadow" x="-20%" y="-15%" width="140%" height="148%">
+      <feDropShadow dx="0" dy="3.4" stdDeviation="2.6" flood-color="#16448a" flood-opacity="0.26"/>
+      <feDropShadow dx="0" dy="1.2" stdDeviation="0.9" flood-color="#0e264f" flood-opacity="0.16"/>
+    </filter>
+  
+    <!-- Verbatim Native Pantheon 8 Ground Shadow Defs (from io.elementary.music.svg) -->
+    <linearGradient id="p8_sh_bar_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_cap_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_floor_stops">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+  </defs>
+
+    <!-- Verbatim Native Pantheon 8 Tile Ground Shadow (baseline y=118.0) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+  <g transform="translate(0, 3)">
+<!-- 1. Elementary OS 8 Dual-Layer Ground Shadow -->
+<!-- 2. Silver-White Ceramic Rounded-Square Tile -->
+  <rect x="12.5" y="12.5" width="103" height="103" rx="10" ry="10" fill="url(#tile-bg)"/>
+  <rect x="12.5" y="12.5" width="103" height="103" rx="10" ry="10" fill="url(#tile-sheen)"/>
+
+  <!-- 3. Sculptural Antigravity "A" Arch Centerpiece -->
+  <g filter="url(#ag-drop-shadow)">
+    <!-- Solid Base for Shadow Casting -->
+    <use href="#ag-arch-path" fill="url(#ag-base-blue)"/>
+
+    <!-- Clipped Multi-Layered Spectrum Shading & Tactile Lighting -->
+    <g clip-path="url(#ag-clip)">
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-base-blue)"/>
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-green-glow)"/>
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-red-glow)"/>
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-yellow-glow)"/>
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-blue-core)"/>
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-left-tip)"/>
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-right-tip)"/>
+
+      <!-- Volumetric Top-Lit Sheen & Subtle Bottom Depth -->
+      <rect x="24" y="29" width="80" height="70" fill="url(#ag-top-gloss)"/>
+
+      <!-- Crisp Subtle 1px Top-Edge Gloss Highlight (cleanly inset) -->
+      <use href="#ag-arch-path" fill="none" stroke="url(#ag-rim-highlight)" stroke-width="1.6" transform="translate(0, 0.7)"/>
+    </g>
+
+    <!-- Delicate Harmonious Outer Contour -->
+    <use href="#ag-arch-path" fill="none" stroke="url(#ag-contour)" stroke-width="0.9"/>
+  </g>
+
+  <!-- 4. Tile Top-Lit Inner Bevel & Outer Hairline Border -->
+  </g>
+  <!-- Exact Native Pantheon 8 1px Inner Bevel & Outer Hairline -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.85"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.25" stroke-width="1"/>
+
+  
+  
+</svg>

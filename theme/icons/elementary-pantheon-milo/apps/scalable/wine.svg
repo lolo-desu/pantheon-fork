@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- ICON-SPECIFIC GRADIENTS & FILTERS -->
+    <linearGradient id="ceramic_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.52" stop-color="#f2f4f7"/>
+      <stop offset="1" stop-color="#e1e5ec"/>
+    </linearGradient>
+    <radialGradient id="ceramic_sheen" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="76">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.65" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="foot_shadow" gradientUnits="userSpaceOnUse" cx="60" cy="100.5" r="24"
+      gradientTransform="matrix(1,0,0,0.28,0,72.36)">
+      <stop offset="0" stop-color="#273445" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#273445" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#273445" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wine_caustic" gradientUnits="userSpaceOnUse" cx="60" cy="100" r="14"
+      gradientTransform="matrix(1,0,0,0.25,0,75)">
+      <stop offset="0" stop-color="#ed5353" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ed5353" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crystal Glass Bowl Gradients -->
+    <linearGradient id="glass_body" gradientUnits="userSpaceOnUse" x1="39" y1="52" x2="81" y2="52">
+      <stop offset="0" stop-color="#c9d4e2" stop-opacity="0.72"/>
+      <stop offset="0.18" stop-color="#f8fbff" stop-opacity="0.85"/>
+      <stop offset="0.50" stop-color="#e5ecf4" stop-opacity="0.45"/>
+      <stop offset="0.82" stop-color="#ffffff" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#b8c5d6" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="glass_rim_interior" gradientUnits="userSpaceOnUse" x1="60" y1="25.5" x2="60" y2="33">
+      <stop offset="0" stop-color="#cad4e0" stop-opacity="0.65"/>
+      <stop offset="0.55" stop-color="#eef3f9" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="glass_stroke" gradientUnits="userSpaceOnUse" x1="60" y1="27" x2="60" y2="99">
+      <stop offset="0" stop-color="#9aa8ba" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="#7c8b9e" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#8b99ab" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- Ruby-Strawberry Red Wine Gradients -->
+    <radialGradient id="wine_liquid" gradientUnits="userSpaceOnUse" cx="56" cy="57" fx="54" fy="55" r="24">
+      <stop offset="0" stop-color="#ff6b6b"/>
+      <stop offset="0.32" stop-color="#ed5353"/>
+      <stop offset="0.68" stop-color="#c6262e"/>
+      <stop offset="1" stop-color="#7a060b"/>
+    </radialGradient>
+    <linearGradient id="wine_depth" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="60" y2="74">
+      <stop offset="0" stop-color="#ed5353" stop-opacity="0.15"/>
+      <stop offset="0.55" stop-color="#a10705" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5c0005" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="wine_surface" gradientUnits="userSpaceOnUse" x1="42" y1="51" x2="78" y2="51">
+      <stop offset="0" stop-color="#c6262e"/>
+      <stop offset="0.30" stop-color="#ff6b6b"/>
+      <stop offset="0.65" stop-color="#ed5353"/>
+      <stop offset="1" stop-color="#a10705"/>
+    </linearGradient>
+    <linearGradient id="glass_spec_left" gradientUnits="userSpaceOnUse" x1="44" y1="33" x2="49" y2="69">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="glass_spec_right" gradientUnits="userSpaceOnUse" x1="74" y1="35" x2="71" y2="66">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Stem & Foot Crystal Gradients -->
+    <linearGradient id="stem_grad" gradientUnits="userSpaceOnUse" x1="56" y1="86" x2="64" y2="86">
+      <stop offset="0" stop-color="#9aa8b9"/>
+      <stop offset="0.28" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#dde5ef"/>
+      <stop offset="0.82" stop-color="#aebacc"/>
+      <stop offset="1" stop-color="#e8eff7"/>
+    </linearGradient>
+    <linearGradient id="foot_top" gradientUnits="userSpaceOnUse" x1="60" y1="93.5" x2="60" y2="101.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.52" stop-color="#e3eaf2"/>
+      <stop offset="1" stop-color="#bcc7d6"/>
+    </linearGradient>
+
+    <!-- Inner Glass Cavity Clip for Wine -->
+    <clipPath id="bowl_inner_clip">
+      <path d="M 43.8,30.5 C 41.8,42 40.3,52.5 42.9,61 C 45.6,68.6 52.6,72.4 60,72.9 C 67.4,72.4 74.4,68.6 77.1,61 C 79.7,52.5 78.2,42 76.2,30.5 Z"/>
+    </clipPath>
+
+    <!-- Protontricks Mini Wrench Badge Gradients -->
+    <linearGradient id="badge_slate" gradientUnits="userSpaceOnUse" x1="96.5" y1="81" x2="96.5" y2="112">
+      <stop offset="0" stop-color="#526578"/>
+      <stop offset="0.48" stop-color="#2c394a"/>
+      <stop offset="1" stop-color="#161e28"/>
+    </linearGradient>
+    <linearGradient id="badge_bevel" gradientUnits="userSpaceOnUse" x1="96.5" y1="82" x2="96.5" y2="111">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="mini_wrench_silver" gradientUnits="userSpaceOnUse" x1="-10" y1="-6" x2="10" y2="6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.48" stop-color="#e3e7ed"/>
+      <stop offset="1" stop-color="#adb6c2"/>
+    </linearGradient>
+
+    <!-- Soft Drop Shadow Filters -->
+    <filter id="goblet_shadow" x="-20%" y="-15%" width="140%" height="135%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.0"/>
+      <feOffset dx="0" dy="2.2" result="offsetblur"/>
+      <feFlood flood-color="#1f2937" flood-opacity="0.20"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="badge_shadow" x="-30%" y="-25%" width="160%" height="165%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.0"/>
+      <feOffset dx="0" dy="2.2" result="offsetblur"/>
+      <feFlood flood-color="#0e141f" flood-opacity="0.38"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="mini_wrench_shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.9"/>
+      <feOffset dx="0" dy="1.0" result="offsetblur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.55"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE: LUMINOUS SILVER-WHITE CERAMIC -->
+  <g clip-path="url(#p8_tile_clip)">
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#ceramic_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#ceramic_sheen)"/>
+
+    <!-- Soft Ceramic Foot Shadow & Ruby Caustic -->
+    <ellipse cx="60" cy="100.5" rx="23" ry="6.2" fill="url(#foot_shadow)"/>
+    <ellipse cx="60" cy="100.2" rx="13.5" ry="3.2" fill="url(#wine_caustic)"/>
+
+    <!-- SCULPTURAL CRYSTAL WINE GOBLET -->
+    <g filter="url(#goblet_shadow)">
+      <!-- Oval Crystal Base (Foot) -->
+      <ellipse cx="60" cy="98.6" rx="18" ry="4.4" fill="#9aa8ba" opacity="0.72"/>
+      <ellipse cx="60" cy="97.6" rx="17.6" ry="4.1" fill="url(#foot_top)" stroke="#8e9db0" stroke-width="0.9"/>
+      <path d="M 45.5,98.3 C 49.5,100.4 55,101 60,101 C 64.5,101 68.5,100.5 71.5,99.3"
+            fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.88"/>
+
+      <!-- Slender Crystal Stem -->
+      <path d="M 57.4,74.5 C 58.2,78.5 58.1,88.5 56.6,93.2 C 55.6,95.4 52.8,96.4 49.5,97.1 L 70.5,97.1 C 67.2,96.4 64.4,95.4 63.4,93.2 C 61.9,88.5 61.8,78.5 62.6,74.5 Z"
+            fill="url(#stem_grad)" stroke="#8b99ac" stroke-width="0.85" stroke-linejoin="round"/>
+      <!-- Subtle ruby light refraction into top of stem -->
+      <path d="M 58.1,74.8 C 58.5,76.8 58.6,78.5 58.6,79.8 L 61.4,79.8 C 61.4,78.5 61.5,76.8 61.9,74.8 Z"
+            fill="#c6262e" opacity="0.32"/>
+      <!-- Crisp stem specular glint -->
+      <path d="M 59.1,76.5 L 58.9,93.8" fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" opacity="0.9"/>
+
+      <!-- Outer Crystal Bowl Shell -->
+      <path d="M 42,29 C 39.8,41.5 38.0,53 41.0,62.2 C 44.2,70.4 51.8,74.8 57.5,76 L 62.5,76 C 68.2,74.8 75.8,70.4 79.0,62.2 C 82.0,53 80.2,41.5 78,29 Z"
+            fill="url(#glass_body)" stroke="url(#glass_stroke)" stroke-width="1.1" stroke-linejoin="round"/>
+
+      <!-- Back Rim Ellipse -->
+      <ellipse cx="60" cy="29" rx="18" ry="3.2" fill="url(#glass_rim_interior)" stroke="#98a7b9" stroke-width="0.95"/>
+
+      <!-- Rich Ruby-Strawberry Red Wine Inside Bowl -->
+      <g clip-path="url(#bowl_inner_clip)">
+        <rect x="38" y="51" width="44" height="24" fill="url(#wine_liquid)"/>
+        <rect x="38" y="51" width="44" height="24" fill="url(#wine_depth)"/>
+        <!-- Luminous bright ruby glow in lower-center of wine -->
+        <ellipse cx="57" cy="64.5" rx="10.5" ry="5.2" fill="#ff7878" opacity="0.32"/>
+        <!-- Wine Meniscus Surface -->
+        <ellipse cx="60" cy="51.2" rx="18.2" ry="3.7" fill="url(#wine_surface)"/>
+        <!-- Crisp Meniscus Front Highlight -->
+        <path d="M 43.2,51.7 C 47.5,54.4 54,55.2 60,55.2 C 66,55.2 72.5,54.4 76.8,51.7"
+              fill="none" stroke="#ffb3b3" stroke-width="1.05" stroke-linecap="round" opacity="0.82"/>
+      </g>
+
+      <!-- Crisp Curved Crystal Glass Reflections -->
+      <path d="M 45.2,33.5 C 43.5,43.5 42.6,52.8 45.0,60.6 C 46.8,66.2 50.8,69.8 54.5,71.2 C 51.5,68.4 48.8,64.8 47.5,59.8 C 45.7,52.4 46.4,43.4 48.0,34.0 Z"
+            fill="url(#glass_spec_left)"/>
+      <path d="M 74.4,34.5 C 75.8,43.5 76.4,52.2 74.4,59.6 C 73.1,64.2 70.6,67.5 68.0,69.5 C 71.5,67.2 74.7,63.2 76.0,57.8 C 77.7,50.8 77.0,42.5 75.6,34.0 Z"
+            fill="url(#glass_spec_right)"/>
+      <!-- Rim Top Specular Accent -->
+      <path d="M 44.5,28.8 C 49,26.8 55,26.2 60,26.2 C 65,26.2 71,26.8 75.5,28.8"
+            fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" opacity="0.92"/>
+      <!-- Bowl Base Crystal Thickness Highlight -->
+      <path d="M 49.5,72.2 C 53,74.5 56.5,75.3 60,75.3 C 63.5,75.3 67,74.5 70.5,72.2"
+            fill="none" stroke="#ffffff" stroke-width="1.0" stroke-linecap="round" opacity="0.72"/>
+    </g>
+
+    <!-- SLEEK PROTONTRICKS DARK-SLATE & SILVER MINI WRENCH BADGE -->
+    <g filter="url(#badge_shadow)">
+      <circle cx="96.5" cy="96.5" r="15.4" fill="url(#badge_slate)" stroke="#0e141f" stroke-opacity="0.72" stroke-width="1"/>
+      <circle cx="96.5" cy="96.5" r="14.3" fill="none" stroke="url(#badge_bevel)" stroke-width="1"/>
+      <!-- Satin-Silver Mini Wrench -->
+      <g transform="translate(96.5,96.5) rotate(-45) scale(1.04)" filter="url(#mini_wrench_shadow)">
+        <path d="M -9.2,-2.2 L 2.1,-2.2 C 3.2,-3.9 5.1,-5.0 7.3,-5.0 C 8.9,-5.0 10.2,-4.3 11.1,-3.2 L 7.4,-1.8 C 6.8,-1.5 6.8,1.5 7.4,1.8 L 11.1,3.2 C 10.2,4.3 8.9,5.0 7.3,5.0 C 5.1,5.0 3.2,3.9 2.1,2.2 L -9.2,2.2 C -10.5,2.2 -11.5,1.2 -11.5,0 C -11.5,-1.2 -10.5,-2.2 -9.2,-2.2 Z"
+              fill="url(#mini_wrench_silver)" stroke="#0e141f" stroke-opacity="0.35" stroke-width="0.6" stroke-linejoin="round"/>
+        <!-- Subtle Handle Rivet / Eyelet -->
+        <circle cx="-8.8" cy="0" r="1.05" fill="#273445"/>
+        <!-- Crisp Specular Glint along Shaft -->
+        <line x1="-6.8" y1="-0.9" x2="2.2" y2="-0.9" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.88"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.85"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.25" stroke-width="1"/>
+</svg>

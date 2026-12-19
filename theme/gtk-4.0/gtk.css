@@ -1,0 +1,261 @@
+/*
+ * Pantheon 8 Wingpanel customizations & GTK 4 fixes
+ * GTK 4.24+ spinner workaround lives in gtk424-spinner-fix.css and is appended
+ * conditionally by install.sh when GTK >= 4.24.
+ */
+
+/* -------------------------------------------------------------------------
+ * 1. Top-bar geometry (0px maximized gap) & 100% transparent idle state
+ *
+ * Upstream Application.css sets `panel.translucent > box { margin-bottom: 4px; }`
+ * on top of `min-height: 30px`, causing Wingpanel to report a 34px strut to Gala
+ * at startup while shrinking to 30px when maximized (leaving a 4px wallpaper gap).
+ *
+ * Fix: lock panel height to a constant 32px (= exact 40.0 physical px at 1.25x)
+ * with zero bottom margin in all states, fully transparent when idle/translucent,
+ * and solid #000000 when a window is maximized.
+ * ------------------------------------------------------------------------- */
+panel {
+    background-color: transparent;
+    border-bottom: none;
+}
+
+panel > box,
+panel.translucent > box,
+panel.translucent.color-dark > box,
+panel.translucent.color-light > box {
+    min-height: 32px;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+panel.maximized,
+panel.maximized > box {
+    background-color: #000000;
+    background-image: none;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+/* Keep text & icons crisp and uniform over wallpaper when panel is transparent.
+ * Use filter: drop-shadow(...) with -gtk-icon-shadow: none so ALL top-bar icons
+ * (GtkImage tray pixmaps/symbolic, GtkSvg bell, -gtk-icon-transform scaled Sound/
+ * Network, and GtkSpinner background-image Bluetooth/Night Light/Mic) share one
+ * consistent, stronger shadow without double-shadowing or transform shrinkage. */
+panel revealer.composited-indicator,
+panel.translucent.color-dark revealer.composited-indicator {
+    text-shadow:
+        0 0 2px alpha(black, 0.45),
+        0 1px 2px alpha(black, 0.75);
+}
+
+panel revealer.composited-indicator image,
+panel revealer.composited-indicator spinner,
+panel revealer.composited-indicator drawingarea,
+panel.translucent.color-dark revealer.composited-indicator image,
+panel.translucent.color-dark revealer.composited-indicator spinner,
+panel.translucent.color-dark revealer.composited-indicator drawingarea {
+    -gtk-icon-shadow: none;
+    filter:
+        drop-shadow(0 0 1.5px alpha(black, 0.45))
+        drop-shadow(0 1px 2px alpha(black, 0.75));
+}
+
+panel.color-light revealer.composited-indicator,
+panel.translucent.color-light revealer.composited-indicator {
+    text-shadow:
+        0 0 2px alpha(white, 0.45),
+        0 1px 1px alpha(white, 0.45);
+}
+
+panel.color-light revealer.composited-indicator image,
+panel.color-light revealer.composited-indicator spinner,
+panel.color-light revealer.composited-indicator drawingarea,
+panel.translucent.color-light revealer.composited-indicator image,
+panel.translucent.color-light revealer.composited-indicator spinner,
+panel.translucent.color-light revealer.composited-indicator drawingarea {
+    -gtk-icon-shadow: none;
+    filter:
+        drop-shadow(0 0 1.5px alpha(white, 0.45))
+        drop-shadow(0 1px 1px alpha(white, 0.45));
+}
+
+panel.maximized revealer.composited-indicator {
+    text-shadow: none;
+}
+
+panel.maximized revealer.composited-indicator image,
+panel.maximized revealer.composited-indicator spinner,
+panel.maximized revealer.composited-indicator drawingarea {
+    -gtk-icon-shadow: none;
+    filter: none;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Hide magnifying-glass icon next to Applications ("应用程序")
+ *
+ * Direct child combinators keep #app-launcher\/popover icons untouched.
+ * Uses -gtk-icon-size: 1px + margin-left: -1px instead of 0px to avoid
+ * GTK 4.24 `size > 0` criticals while collapsing layout width to 0px.
+ * ------------------------------------------------------------------------- */
+#app-launcher\/entry > revealer.composited-indicator {
+    padding-left: 10px;
+}
+
+#app-launcher\/entry > revealer.composited-indicator > grid > image {
+    -gtk-icon-size: 1px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    margin-left: -1px;
+    padding: 0;
+    opacity: 0;
+    filter: none;
+}
+
+#app-launcher\/entry > revealer.composited-indicator > grid > image + label {
+    padding-left: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Optical vertical alignment & uniform right-bar icon sizing/spacing
+ *
+ * - Center clock (IBM Plex Sans Latin metrics with deep unused descender box)
+ *   floats ~1.0px higher than pure-CJK "应用程序" and centered icons; nudging
+ *   padding-top: 2px brings Left, Center, and Right onto the exact same center.
+ * - Equalizes horizontal edge-to-edge gaps across tray items (16px pixel-size)
+ *   and system indicators (24px pixel-size with varying internal SVG margins).
+ * ------------------------------------------------------------------------- */
+panel .composited-indicator label {
+    font-size: 1.05em;
+}
+
+#datetime\/entry > revealer.composited-indicator {
+    padding-top: 2px;
+}
+
+/* Default slot padding for right-side tray items (ayatana-tray-N) & generic indicators.
+ * Direct child combinators target only top-level IndicatorEntry revealers and avoid
+ * inflating nested `.composited-indicator` widgets (e.g. Sound's `spinner.mic-icon`). */
+panel > box > box:last-child > * > revealer.composited-indicator {
+    padding: 0 5px;
+}
+
+/* Neutralize Wingpanel Application.css `.composited-indicator image + revealer { padding-left: 0.5em; }`
+ * which adds ~6.7dp of dead trailing space to collapsed extra-info revealers (Network's hidden
+ * label revealer already sets margin-start: 4px on its inner label; Power's percentage label gets
+ * its 4px gap on the child label so it collapses cleanly to 0px when hidden). */
+#network\/entry > revealer.composited-indicator image + revealer,
+#power\/entry > revealer.composited-indicator image + revealer {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#power\/entry > revealer.composited-indicator image + revealer > label {
+    padding-left: 4px;
+}
+
+/* Equalize every right-bar indicator to ~6dp visual margin per side (~12dp edge-to-edge gap,
+ * ~26-28dp pitch) accounting for each icon's internal SVG padding inside its 16px/24px box. */
+panel > box > box:last-child > .system-im-indicator > revealer.composited-indicator,
+panel > box > box:last-child > * > revealer.composited-indicator.system-im-indicator,
+#system-im-1\/entry > revealer.composited-indicator {
+    padding: 0 3px;
+}
+
+#sound\/entry > revealer.composited-indicator {
+    padding: 0 2px;
+}
+
+#sound\/entry > revealer.composited-indicator image {
+    -gtk-icon-transform: scale(0.95);
+}
+
+#network\/entry > revealer.composited-indicator {
+    padding: 0 3px;
+}
+
+#network\/entry > revealer.composited-indicator image {
+    -gtk-icon-transform: scale(0.92);
+}
+
+#bluetooth\/entry > revealer.composited-indicator {
+    padding: 0 2px;
+}
+
+#nightlight\/entry > revealer.composited-indicator {
+    padding: 0 4px;
+}
+
+#messages\/entry > revealer.composited-indicator {
+    padding: 0 6px 0 2px;
+}
+
+#power\/entry > revealer.composited-indicator {
+    padding: 0 3px;
+}
+
+#control-center\/entry > revealer.composited-indicator {
+    padding: 0 4px;
+}
+
+#quick-settings\/entry > revealer.composited-indicator {
+    padding: 0 3px 0 2px;
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Keep Wingpanel popover / Applications Menu icons vivid in :backdrop
+ *    (io.elementary.stylesheet applies button:backdrop { filter: opacity(0.5); }
+ *    which washes out AppButton icons whenever Wingpanel briefly lacks focus).
+ *    Note: GTK 4.24+ GtkSpinner icon workaround is in gtk424-spinner-fix.css.
+ * ------------------------------------------------------------------------- */
+panel popover button:backdrop,
+panel popover button:backdrop image,
+panel popover image:backdrop,
+panel popover drawingarea:backdrop,
+panel popover scale:backdrop,
+panel popover switch:backdrop,
+panel popover entry:backdrop {
+    filter: none;
+    opacity: 1;
+}
+
+panel popover button:backdrop label,
+panel popover label:backdrop {
+    filter: none;
+}
+
+panel popover button.flat:backdrop {
+    background-image: none;
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Unified 10px window corner radius (matches gala-rounded-corners)
+ *
+ * Harmonizes libadwaita (default 15px --window-radius) and elementary GTK4
+ * (default ~6.5px) to the exact same 10px curvature enforced by Gala's
+ * rounded-corners compositor shader across all Wayland/XWayland apps.
+ * Maximized, fullscreen, tiled windows and Wingpanel stay sharp (0px).
+ * ------------------------------------------------------------------------- */
+:root {
+    --window-radius: 10px;
+}
+
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.popup):not(.tooltip):not(panel) {
+    border-radius: 10px;
+}
+
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.popup):not(.tooltip):not(panel) > headerbar,
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.popup):not(.tooltip):not(panel) > .titlebar {
+    border-radius: 10px 10px 0 0;
+}
+
+panel,
+panel > box {
+    border-radius: 0;
+}

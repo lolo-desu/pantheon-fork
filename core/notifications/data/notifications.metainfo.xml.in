@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2019-2023 elementary, Inc. <contact@elementary.io> -->
+<component>
+  <id>io.elementary.notifications</id>
+  <translation type="gettext">io.elementary.notifications</translation>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0+</project_license>
+  <compulsory_for_desktop>Pantheon</compulsory_for_desktop>
+
+  <name>Notifications</name>
+  <summary>Notification bubbles and sounds for the desktop</summary>
+  <description>
+    <p>A notification server for Pantheon</p>
+  </description>
+  <icon type="stock">preferences-system-notifications</icon>
+
+  <content_rating type="oars-1.1" />
+
+  <provides>
+    <binary>io.elementary.notifications</binary>
+  </provides>
+
+  <url type="homepage">http://elementary.io</url>
+  <url type="bugtracker">https://github.com/elementary/notifications/issues</url>
+  <url type="donation">https://elementary.io/get-involved#funding</url>
+  <url type="help">https://github.com/elementary/notifications/discussions/categories/q-a</url>
+  <url type="translate">https://l10n.elementary.io/engage/desktop/</url>
+
+  <developer id="org.elementaryos">
+    <name>elementary, Inc.</name>
+  </developer>
+  <project_group>elementary</project_group>
+  <update_contact>contact_at_elementary.io</update_contact>
+
+  <releases>
+    <release version="8.1.2" date="2025-11-19" urgency="medium">
+      <description>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/notifications/issues/279">Notification Focus Settings</issue>
+        <issue url="https://github.com/elementary/notifications/issues/284">Missing, notification banner icon</issue>
+      </issues>
+    </release>
+
+    <release version="8.1.1" date="2025-11-07" urgency="medium">
+      <description>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/notifications/issues/155">Port Notifications to GTK4</issue>
+        <issue url="https://github.com/elementary/notifications/issues/263">Notifications are using Fd.o sound theme</issue>
+      </issues>
+    </release>
+
+    <release version="8.1.0" date="2025-05-21" urgency="medium">
+      <description>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/notifications/issues/238">Notifications are not accessible with Orca and keyboard</issue>
+      </issues>
+    </release>
+
+    <release version="8.0.0" date="2024-07-24" urgency="medium">
+      <description>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/notifications/issues/222">FTBFS with Vala 0.56.16</issue>
+      </issues>
+    </release>
+
+    <release version="7.0.1" date="2023-08-21" urgency="medium">
+      <description>
+        <p>Block GSD "Automatic Suspend" notifications</p>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/notifications/issues/104">Notifications are closed automatically with reason expired</issue>
+        <issue url="https://github.com/elementary/notifications/issues/208">All notifications' settings belong to the other category</issue>
+        <issue url="https://github.com/elementary/notifications/issues/212">Invisible notification blocking input</issue>
+      </issues>
+    </release>
+
+    <release version="7.0.0" date="2023-07-03" urgency="medium">
+      <description>
+        <p>Increase sound and brightness notifications width to match other notifications</p>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+      <issues>
+        <issue url="https://github.com/elementary/wingpanel-indicator-notifications/issues/245">Turning off sounds for "Other" notifications still plays sounds</issue>
+        <issue url="https://github.com/elementary/notifications/issues/196">Send Critical Notifications regardless of Do Not Disturb</issue>
+        <issue url="https://github.com/elementary/notifications/issues/86">Should critical notifications bypass DND?</issue>
+      </issues>
+    </release>
+
+    <release version="6.0.3" date="2022-10-20" urgency="medium">
+      <description>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+    </release>
+
+    <release version="6.0.2" date="2022-06-09" urgency="medium">
+      <description>
+        <p>Minor Updates:</p>
+        <ul>
+          <li>Fix missing icon when set from icon name</li>
+          <li>Updated translations</li>
+        </ul>
+      </description>
+    </release>
+
+    <release version="6.0.1" date="2022-04-06" urgency="medium" />
+    <release version="6.0.0" date="2021-07-19" urgency="medium" />
+  </releases>
+</component>

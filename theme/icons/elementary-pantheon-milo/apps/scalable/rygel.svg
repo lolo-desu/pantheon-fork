@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- RYGEL MEDIA STREAMING HUB DEFS -->
+    <linearGradient id="rygel_bg" gradientUnits="userSpaceOnUse" x1="22" y1="18" x2="106" y2="116">
+      <stop offset="0" stop-color="#43d6b5"/>
+      <stop offset="0.48" stop-color="#24a8c4"/>
+      <stop offset="1" stop-color="#1a6dd4"/>
+    </linearGradient>
+    <radialGradient id="rygel_glow" gradientUnits="userSpaceOnUse" cx="46" cy="30" r="76">
+      <stop offset="0" stop-color="#8ff7de" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#43d6b5" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#0b3a78" stop-opacity="0.18"/>
+    </radialGradient>
+    <radialGradient id="hub_halo" gradientUnits="userSpaceOnUse" cx="46" cy="84" r="46">
+      <stop offset="0" stop-color="#9cf7e8" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#43d6b5" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#1a6dd4" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Pearl-White Sculptural Wave Gradient -->
+    <linearGradient id="wave_pearl" gradientUnits="userSpaceOnUse" x1="46" y1="26" x2="102" y2="88">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#eef7fc"/>
+      <stop offset="1" stop-color="#d2e8f5"/>
+    </linearGradient>
+    <!-- Glossy Dimensional Satin-White Play Orb -->
+    <linearGradient id="orb_body" gradientUnits="userSpaceOnUse" x1="46" y1="64" x2="46" y2="105">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.58" stop-color="#f2f7fb"/>
+      <stop offset="1" stop-color="#d0e0ec"/>
+    </linearGradient>
+    <linearGradient id="orb_gloss" gradientUnits="userSpaceOnUse" x1="46" y1="65" x2="46" y2="83">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+    <!-- Embossed Play Triangle Jewel Fill -->
+    <linearGradient id="play_jewel" gradientUnits="userSpaceOnUse" x1="40" y1="76" x2="54" y2="93">
+      <stop offset="0" stop-color="#1a9bb5"/>
+      <stop offset="0.55" stop-color="#1978c8"/>
+      <stop offset="1" stop-color="#1251ad"/>
+    </linearGradient>
+    <!-- Soft Cast Shadows -->
+    <filter id="wave_shadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.0" flood-color="#07315c" flood-opacity="0.34"/>
+    </filter>
+    <filter id="orb_shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="3.2" stdDeviation="2.8" flood-color="#062c54" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. LUMINOUS HOME MEDIA STREAMING HUB TILE -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Mint-to-Blueberry Ceramic Tile Surface -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#rygel_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#rygel_glow)"/>
+
+    <!-- Subtle Ambient Broadcast Glow Radiating From Hub -->
+    <circle cx="46" cy="84" r="46" fill="url(#hub_halo)"/>
+
+    <!-- SCULPTURAL PEARL-WHITE 3-RING WIRELESS BROADCAST WAVE ARCS + PLAY-ORB HUB (optically centered) -->
+    <g transform="translate(-0.8, 1.5)">
+      <!-- Subtle Concentric Acoustic Background Ripples (very delicate tactile depth) -->
+      <g fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1">
+        <circle cx="46" cy="84" r="36.5"/>
+        <circle cx="46" cy="84" r="48.5"/>
+        <circle cx="46" cy="84" r="60.5"/>
+      </g>
+
+      <g filter="url(#wave_shadow)" fill="none" stroke-linecap="round">
+        <!-- Inner Arc (r=30) -->
+        <path d="M 46,54 A 30,30 0 0 1 76,84"
+              stroke="url(#wave_pearl)" stroke-width="7.0"/>
+        <!-- Middle Arc (r=42) -->
+        <path d="M 46,42 A 42,42 0 0 1 88,84"
+              stroke="url(#wave_pearl)" stroke-width="7.0" opacity="0.95"/>
+        <!-- Outer Arc (r=54) -->
+        <path d="M 46,30 A 54,54 0 0 1 100,84"
+              stroke="url(#wave_pearl)" stroke-width="7.0" opacity="0.88"/>
+      </g>
+
+      <!-- Crisp Specular Top-Ridge Highlights Along Sculptural Wave Arcs -->
+      <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="1.2">
+        <path d="M 46.5,52.6 A 31.4,31.4 0 0 1 77.4,83.5" opacity="0.85"/>
+        <path d="M 46.5,40.6 A 43.4,43.4 0 0 1 89.4,83.5" opacity="0.75"/>
+        <path d="M 46.5,28.6 A 55.4,55.4 0 0 1 101.4,83.5" opacity="0.65"/>
+      </g>
+
+      <!-- GLOSSY DIMENSIONAL CIRCULAR PLAY-ORB HUB (cx=46, cy=84, r=20) -->
+      <g filter="url(#orb_shadow)">
+        <!-- Main Satin-White Disc -->
+        <circle cx="46" cy="84" r="20" fill="url(#orb_body)"/>
+      </g>
+
+      <!-- Top Specular Glass Dome Gloss on Orb -->
+      <path d="M 30.2,76.5 A 18.2,18.2 0 0 1 61.8,76.5 C 55.5,80.5 36.5,80.5 30.2,76.5 Z"
+            fill="url(#orb_gloss)"/>
+
+      <!-- Tactile Rim & Inner Precision Ring -->
+      <circle cx="46" cy="84" r="19.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.85"/>
+      <circle cx="46" cy="84" r="16.2" fill="none" stroke="#8ab7d4" stroke-width="0.75" stroke-opacity="0.32"/>
+
+      <!-- EMBOSSED CRISP PLAY TRIANGLE (optically centered at x=47.5, y=84) -->
+      <!-- Bottom 1px White Emboss Catchlight (recessed inlay feel) -->
+      <path d="M 41.2,76.3 C 41.2,75.0 42.6,74.2 43.7,74.9 L 55.4,82.1 C 56.4,82.7 56.4,84.3 55.4,84.9 L 43.7,92.1 C 42.6,92.8 41.2,92.0 41.2,90.7 Z"
+            transform="translate(0, 1.0)" fill="#ffffff" opacity="0.92"/>
+      <!-- Primary Mint-Blueberry Jewel Triangle -->
+      <path d="M 41.2,76.3 C 41.2,75.0 42.6,74.2 43.7,74.9 L 55.4,82.1 C 56.4,82.7 56.4,84.3 55.4,84.9 L 43.7,92.1 C 42.6,92.8 41.2,92.0 41.2,90.7 Z"
+            fill="url(#play_jewel)"/>
+      <!-- Subtle Inner Top Edge Shadow inside Recessed Triangle -->
+      <path d="M 42.2,76.4 C 42.2,75.7 42.9,75.4 43.5,75.7 L 54.5,82.5"
+            fill="none" stroke="#083063" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.50"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#0a4775" stroke-opacity="0.50" stroke-width="1"/>
+</svg>

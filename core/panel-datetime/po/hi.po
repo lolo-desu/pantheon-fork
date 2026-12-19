@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:21+0000\n"
+"PO-Revision-Date: 2018-03-20 00:14+0000\n"
+"Last-Translator: Anand Kumar <anand@anandkumar.net>\n"
+"Language-Team: Hindi <https://weblate.elementary.io/projects/wingpanel/"
+"wingpanel-indicator-datetime/hi/>\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2.18\n"
+"X-Launchpad-Export-Date: 2017-02-19 05:57+0000\n"
+
+#: src/Indicator.vala:53
+msgid "Middle-click to open Calendar"
+msgstr ""
+
+#: src/Indicator.vala:66
+msgid "No events this day"
+msgstr ""
+
+#: src/Indicator.vala:89
+msgid "Date & Time Settings…"
+msgstr "दिनांक एवं समय सेटिंग्स"
+
+#: src/Indicator.vala:128
+msgid "Unable To launch Tasks"
+msgstr ""
+
+#: src/Indicator.vala:129
+msgid "The program \"io.elementary.tasks\" may not be installed"
+msgstr ""
+
+#: src/Indicator.vala:162
+msgid "During the Day"
+msgstr ""
+
+#: src/Indicator.vala:170
+msgid "All Day"
+msgstr ""
+
+#: src/Widgets/PanelLabel.vala:89 src/Widgets/calendar/CalendarView.vala:248
+msgid "Unable To Launch Calendar"
+msgstr ""
+
+#: src/Widgets/PanelLabel.vala:90 src/Widgets/calendar/CalendarView.vala:249
+msgid "The program \"io.elementary.calendar\" may not be installed"
+msgstr ""
+
+#: src/Widgets/calendar/CalendarView.vala:39
+#: src/Widgets/calendar/CalendarView.vala:138
+#: src/Widgets/calendar/CalendarView.vala:173
+#: src/Widgets/calendar/CalendarView.vala:232
+msgid "%OB, %Y"
+msgstr ""
+
+#: src/Widgets/calendar/CalendarView.vala:56
+msgid "Go to today's date"
+msgstr ""
+
+#~ msgid "Date & Time"
+#~ msgstr "दिनांक एवं समय"
+
+#~ msgid "The date and time indicator"
+#~ msgstr "दिनांक एवं समय सूचक"

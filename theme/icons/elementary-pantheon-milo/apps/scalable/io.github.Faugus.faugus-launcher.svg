@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- FAUGUS OBSIDIAN-SLATE TACTICAL GAME-DECK GRADIENTS -->
+    <linearGradient id="faugus_tile_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#3e4550"/>
+      <stop offset="0.52" stop-color="#242932"/>
+      <stop offset="1" stop-color="#13171d"/>
+    </linearGradient>
+    <radialGradient id="faugus_ember_glow" gradientUnits="userSpaceOnUse" cx="64" cy="73" r="46">
+      <stop offset="0" stop-color="#f37329" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#c6262e" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#13171d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- TACTILE EMBOSSED GUNMETAL RIM & WELL -->
+    <linearGradient id="faugus_rim_grad" gradientUnits="userSpaceOnUse" x1="64" y1="30" x2="64" y2="104">
+      <stop offset="0" stop-color="#5a6473"/>
+      <stop offset="0.45" stop-color="#323844"/>
+      <stop offset="1" stop-color="#181c23"/>
+    </linearGradient>
+    <radialGradient id="faugus_well_grad" gradientUnits="userSpaceOnUse" cx="64" cy="70" r="32">
+      <stop offset="0" stop-color="#282326"/>
+      <stop offset="0.65" stop-color="#171a21"/>
+      <stop offset="1" stop-color="#0f1218"/>
+    </radialGradient>
+
+    <!-- SCULPTURAL FLAME-WING GRADIENTS (BANANA -> ORANGE -> STRAWBERRY) -->
+    <linearGradient id="faugus_flame_outer" gradientUnits="userSpaceOnUse" x1="64" y1="36" x2="64" y2="102">
+      <stop offset="0" stop-color="#ffa154"/>
+      <stop offset="0.38" stop-color="#f37329"/>
+      <stop offset="0.78" stop-color="#dc3c2c"/>
+      <stop offset="1" stop-color="#b81d25"/>
+    </linearGradient>
+    <linearGradient id="faugus_flame_mid" gradientUnits="userSpaceOnUse" x1="64" y1="44" x2="64" y2="98">
+      <stop offset="0" stop-color="#ffe16b"/>
+      <stop offset="0.45" stop-color="#ffa154"/>
+      <stop offset="1" stop-color="#e8492a"/>
+    </linearGradient>
+    <linearGradient id="faugus_flame_inner" gradientUnits="userSpaceOnUse" x1="64" y1="60" x2="64" y2="102">
+      <stop offset="0" stop-color="#fff6c2"/>
+      <stop offset="0.48" stop-color="#ffe16b"/>
+      <stop offset="1" stop-color="#f37329"/>
+    </linearGradient>
+
+    <!-- SATIN-WHITE LAUNCH CHEVRON FACETS -->
+    <linearGradient id="faugus_chev_left" gradientUnits="userSpaceOnUse" x1="44" y1="28" x2="64" y2="78">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#eef2f7"/>
+      <stop offset="1" stop-color="#cfd7e2"/>
+    </linearGradient>
+    <linearGradient id="faugus_chev_right" gradientUnits="userSpaceOnUse" x1="64" y1="28" x2="84" y2="78">
+      <stop offset="0" stop-color="#e5ebf2"/>
+      <stop offset="0.6" stop-color="#c1cbd8"/>
+      <stop offset="1" stop-color="#9aa6b8"/>
+    </linearGradient>
+
+    <filter id="faugus_emblem_drop" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#05070a" flood-opacity="0.72"/>
+    </filter>
+    <filter id="faugus_chev_drop" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#5e0d12" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW (baseline y=118.0) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & TACTICAL GAME-DECK ARTWORK -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Obsidian-Slate tactical tile -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#faugus_tile_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" fill="url(#faugus_ember_glow)"/>
+
+    <!-- Subtle recessed tactical chassis grip channels (left & right edges) -->
+    <rect x="19.5" y="48" width="2.2" height="38" rx="1.1" fill="#0d1015" opacity="0.65"/>
+    <rect x="20.6" y="48.5" width="0.9" height="37" rx="0.45" fill="#ffffff" opacity="0.09"/>
+    <rect x="106.3" y="48" width="2.2" height="38" rx="1.1" fill="#0d1015" opacity="0.65"/>
+    <rect x="106.5" y="48.5" width="0.9" height="37" rx="0.45" fill="#ffffff" opacity="0.09"/>
+
+    <!-- Tactile embossed circular launch medallion rim -->
+    <g filter="url(#faugus_emblem_drop)">
+      <circle cx="64" cy="67" r="36.5" fill="url(#faugus_rim_grad)"/>
+      <circle cx="64" cy="67" r="36.0" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.22"/>
+      <!-- Recessed dark-obsidian inner deck well -->
+      <circle cx="64" cy="67" r="31.2" fill="url(#faugus_well_grad)"/>
+      <circle cx="64" cy="67" r="31.2" fill="none" stroke="#080a0e" stroke-width="1.3" stroke-opacity="0.85"/>
+      <!-- Bottom rim inner catchlight -->
+      <path d="M 41.9,89.1 A 31.2,31.2 0 0 0 86.1,89.1" fill="none" stroke="#ff9a52" stroke-width="0.8" opacity="0.26"/>
+    </g>
+
+    <!-- SCULPTURAL ELEMENTARY STRAWBERRY-TO-ORANGE FLAME-WINGS -->
+    <g filter="url(#faugus_emblem_drop)">
+      <!-- Outer dramatic swept-back Strawberry-to-Orange flame-wings (2 crisp aerodynamic flame blades per side) -->
+      <path fill="url(#faugus_flame_outer)"
+        d="M 64,48.0
+           C 72.0,51.2 82.8,47.5 96.4,37.8
+           C 96.8,47.4 91.2,57.4 81.8,63.2
+           C 88.2,62.4 94.4,60.2 99.6,55.6
+           C 97.6,67.6 90.2,78.6 78.4,84.4
+           C 73.2,87.0 69.8,89.4 67.6,93.8
+           L 64,102.6
+           L 60.4,93.8
+           C 58.2,89.4 54.8,87.0 49.6,84.4
+           C 37.8,78.6 30.4,67.6 28.4,55.6
+           C 33.6,60.2 39.8,62.4 46.2,63.2
+           C 36.8,57.4 31.2,47.4 31.6,37.8
+           C 45.2,47.5 56.0,51.2 64,48.0 Z"/>
+
+      <!-- Secondary inner Banana-to-Orange sculptural flame-wing layer -->
+      <path fill="url(#faugus_flame_mid)"
+        d="M 64,53.5
+           C 71.2,55.8 79.5,52.8 89.2,45.8
+           C 88.4,54.2 83.2,62.0 75.2,66.4
+           C 80.5,66.2 85.4,64.8 89.4,62.0
+           C 87.0,72.2 80.6,79.8 72.2,84.0
+           C 68.8,85.8 66.2,88.6 64,94.2
+           C 61.8,88.6 59.2,85.8 55.8,84.0
+           C 47.4,79.8 41.0,72.2 38.6,62.0
+           C 42.6,64.8 47.5,66.2 52.8,66.4
+           C 44.8,62.0 39.6,54.2 38.8,45.8
+           C 48.5,52.8 56.8,55.8 64,53.5 Z"/>
+
+      <!-- Crisp 1px embossed top specular rim on flame-wings -->
+      <path fill="none" stroke="#fff2b0" stroke-width="1.0" stroke-opacity="0.82" stroke-linecap="round"
+        d="M 32.5,39.2 C 44.6,47.8 54.8,51.2 62.5,48.6
+           M 95.5,39.2 C 83.4,47.8 73.2,51.2 65.5,48.6"/>
+
+      <!-- Inner glowing hot Banana-to-Orange thruster core -->
+      <path fill="url(#faugus_flame_inner)"
+        d="M 64,63.5
+           C 70.4,67.0 74.2,72.4 72.8,80.2
+           C 71.6,86.4 67.2,91.8 64,97.4
+           C 60.8,91.8 56.4,86.4 55.2,80.2
+           C 53.8,72.4 57.6,67.0 64,63.5 Z"/>
+      <!-- Bright radiant core flame tongue -->
+      <path fill="#fffbe0" opacity="0.90"
+        d="M 64,70.2
+           C 67.2,73.0 68.6,76.8 67.5,81.6
+           C 66.6,85.6 65.1,88.8 64,91.4
+           C 62.9,88.8 61.4,85.6 60.5,81.6
+           C 59.4,76.8 60.8,73.0 64,70.2 Z"/>
+    </g>
+
+    <!-- CRISP SCULPTURAL SATIN-WHITE LAUNCH CHEVRON / DELTA SPEARHEAD -->
+    <g filter="url(#faugus_chev_drop)">
+      <!-- Left bright satin-white facet -->
+      <path fill="url(#faugus_chev_left)"
+        d="M 64,27.0
+           L 43.2,72.6
+           C 42.7,73.8 43.9,74.9 45.0,74.3
+           L 64,63.4
+           Z"/>
+      <!-- Right cool satin-silver facet -->
+      <path fill="url(#faugus_chev_right)"
+        d="M 64,27.0
+           L 84.8,72.6
+           C 85.3,73.8 84.1,74.9 83.0,74.3
+           L 64,63.4
+           Z"/>
+      <!-- Secondary crisp lower booster micro-chevron -->
+      <path fill="url(#faugus_chev_left)"
+        d="M 64,70.2 L 52.8,77.2 C 52.2,77.6 52.6,78.6 53.4,78.4 L 64,75.4 Z"/>
+      <path fill="url(#faugus_chev_right)"
+        d="M 64,70.2 L 75.2,77.2 C 75.8,77.6 75.4,78.6 74.6,78.4 L 64,75.4 Z"/>
+
+      <!-- Crisp 1px machined specular edge highlight on launch chevron -->
+      <path fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.94" stroke-linejoin="round"
+        d="M 44.1,72.6 L 64,28.2 L 83.9,72.6"/>
+      <!-- Crisp central spine highlight -->
+      <line x1="64" y1="28.4" x2="64" y2="62.6" stroke="#ffffff" stroke-width="0.9" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.30"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.60" stroke-width="1"/>
+</svg>

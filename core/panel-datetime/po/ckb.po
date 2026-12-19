@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:21+0000\n"
+"PO-Revision-Date: 2022-09-21 06:14+0000\n"
+"Last-Translator: Aga Ismael <agaesmaeel@gmail.com>\n"
+"Language-Team: Kurdish (Central) <https://l10n.elementary.io/projects/"
+"wingpanel/wingpanel-indicator-datetime/ckb/>\n"
+"Language: ckb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.4.2\n"
+"X-Launchpad-Export-Date: 2017-02-19 05:58+0000\n"
+
+#: src/Indicator.vala:53
+msgid "Middle-click to open Calendar"
+msgstr "کرتەی ناوەڕاست بۆ کردنەوەی ڕۆژمێر"
+
+#: src/Indicator.vala:66
+msgid "No events this day"
+msgstr "ئەمڕۆ هیچ ڕووداوێک نییە"
+
+#: src/Indicator.vala:89
+msgid "Date & Time Settings…"
+msgstr "ڕێکخستنەکانی کات و ڕێکەوت…"
+
+#: src/Indicator.vala:128
+msgid "Unable To launch Tasks"
+msgstr "نەتوانرا ئەرکەکان بکرێتەوە"
+
+#: src/Indicator.vala:129
+msgid "The program \"io.elementary.tasks\" may not be installed"
+msgstr "لەوەیە پڕۆگرامی \"ئەرکەکان\" دانەمەزرابێت"
+
+#: src/Indicator.vala:162
+msgid "During the Day"
+msgstr "لە ماوەی ڕۆژەکەدا"
+
+#: src/Indicator.vala:170
+msgid "All Day"
+msgstr "هەموو ڕۆژ"
+
+#: src/Widgets/PanelLabel.vala:89 src/Widgets/calendar/CalendarView.vala:248
+msgid "Unable To Launch Calendar"
+msgstr "نەتوانرا ڕۆژمێر بکرێتەوە"
+
+#: src/Widgets/PanelLabel.vala:90 src/Widgets/calendar/CalendarView.vala:249
+msgid "The program \"io.elementary.calendar\" may not be installed"
+msgstr "لەوەیە بەرنامەی \"ڕۆژمێر\" دانەمەزرابێت"
+
+#: src/Widgets/calendar/CalendarView.vala:39
+#: src/Widgets/calendar/CalendarView.vala:138
+#: src/Widgets/calendar/CalendarView.vala:173
+#: src/Widgets/calendar/CalendarView.vala:232
+msgid "%OB, %Y"
+msgstr "%OB، %س"
+
+#: src/Widgets/calendar/CalendarView.vala:56
+msgid "Go to today's date"
+msgstr "بڕۆ بۆ ڕێکەوتی ئەمڕۆ"
+
+#~ msgid "Date & Time"
+#~ msgstr "کات & ڕیکەوت"
+
+#~ msgid "The date and time indicator"
+#~ msgstr "پێوەری کات و ڕێکەوت"

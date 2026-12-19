@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- QVIDCAP CLAPPERBOARD & OPTICAL DECK DEFS -->
+    <linearGradient id="deck_body" gradientUnits="userSpaceOnUse" x1="64" y1="36" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#343d4a"/>
+      <stop offset="0.55" stop-color="#222934"/>
+      <stop offset="1" stop-color="#151a22"/>
+    </linearGradient>
+    <clipPath id="clapper_clip">
+      <rect x="12.5" y="15.5" width="103" height="21.5"/>
+    </clipPath>
+    <linearGradient id="clapper_white" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="37">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#edf1f7"/>
+      <stop offset="1" stop-color="#cfd6e0"/>
+    </linearGradient>
+    <linearGradient id="clapper_dark" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="37">
+      <stop offset="0" stop-color="#2d3440"/>
+      <stop offset="0.6" stop-color="#1b2029"/>
+      <stop offset="1" stop-color="#10141a"/>
+    </linearGradient>
+    <linearGradient id="rivet_grad" gradientUnits="userSpaceOnUse" x1="20" y1="22" x2="27" y2="31">
+      <stop offset="0" stop-color="#f2f5f9"/>
+      <stop offset="0.5" stop-color="#a8b2bf"/>
+      <stop offset="1" stop-color="#5d6775"/>
+    </linearGradient>
+    <!-- Lens Barrel Gradients -->
+    <linearGradient id="barrel_outer" gradientUnits="userSpaceOnUse" x1="64" y1="47" x2="64" y2="108">
+      <stop offset="0" stop-color="#586476"/>
+      <stop offset="0.35" stop-color="#2b3340"/>
+      <stop offset="0.75" stop-color="#1b212b"/>
+      <stop offset="1" stop-color="#434f60"/>
+    </linearGradient>
+    <linearGradient id="barrel_inner" gradientUnits="userSpaceOnUse" x1="64" y1="51" x2="64" y2="104">
+      <stop offset="0" stop-color="#141922"/>
+      <stop offset="0.5" stop-color="#262e3c"/>
+      <stop offset="1" stop-color="#4e5b6e"/>
+    </linearGradient>
+    <!-- Optical Blueberry-Grape Coated Lens Glass -->
+    <radialGradient id="lens_glass" gradientUnits="userSpaceOnUse" cx="64" cy="77.5" r="24">
+      <stop offset="0" stop-color="#090c18"/>
+      <stop offset="0.32" stop-color="#181740"/>
+      <stop offset="0.58" stop-color="#3c328c"/>
+      <stop offset="0.80" stop-color="#2b6cc4"/>
+      <stop offset="0.93" stop-color="#53a4f5"/>
+      <stop offset="1" stop-color="#16294a"/>
+    </radialGradient>
+    <radialGradient id="lens_iris" gradientUnits="userSpaceOnUse" cx="60" cy="73.5" r="15">
+      <stop offset="0" stop-color="#12172b"/>
+      <stop offset="0.6" stop-color="#292466"/>
+      <stop offset="1" stop-color="#0b1024"/>
+    </radialGradient>
+    <radialGradient id="lens_caustic_tl" gradientUnits="userSpaceOnUse" cx="54" cy="67" r="14">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="0.45" stop-color="#9bd0ff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#64baff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lens_caustic_br" gradientUnits="userSpaceOnUse" cx="74" cy="87.5" r="10">
+      <stop offset="0" stop-color="#cd9ef7" stop-opacity="0.62"/>
+      <stop offset="0.5" stop-color="#43d6b5" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#3689e6" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Strawberry Red Record Dot -->
+    <radialGradient id="cap_rec_halo" gradientUnits="userSpaceOnUse" cx="100" cy="50.5" r="8">
+      <stop offset="0" stop-color="#ff5252" stop-opacity="0.65"/>
+      <stop offset="0.55" stop-color="#ed5353" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ed5353" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cap_rec_dot" gradientUnits="userSpaceOnUse" cx="99.2" cy="49.5" r="4">
+      <stop offset="0" stop-color="#ffb8b8"/>
+      <stop offset="0.38" stop-color="#ff4d4d"/>
+      <stop offset="0.82" stop-color="#c6262e"/>
+      <stop offset="1" stop-color="#7a0d12"/>
+    </radialGradient>
+    <filter id="lens_drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. CINEMA CLAPPERBOARD & OPTICAL CAPTURE DECK -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Lower Slate-Blue Deck Body -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#deck_body)"/>
+
+    <!-- Subtle Vertical Framing Marks on Deck -->
+    <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" fill="none">
+      <path d="M 23,54 L 23,49 L 28,49"/>
+      <path d="M 23,101 L 23,106 L 28,106"/>
+      <path d="M 105,101 L 105,106 L 100,106"/>
+    </g>
+
+    <!-- TOP CLAPPERBOARD STRIP (y=15.5..37) -->
+    <g clip-path="url(#clapper_clip)">
+      <!-- Obsidian Base -->
+      <rect x="12.5" y="15.5" width="103" height="21.5" fill="url(#clapper_dark)"/>
+
+      <!-- Crisp Diagonal Pearl-White Clapper Stripes (3 balanced cinema stripes, no edge sliver) -->
+      <polygon points="36.5,15.5 51.5,15.5 42.5,37 27.5,37" fill="url(#clapper_white)"/>
+      <polygon points="66.5,15.5 81.5,15.5 72.5,37 57.5,37" fill="url(#clapper_white)"/>
+      <polygon points="96.5,15.5 111.5,15.5 102.5,37 87.5,37" fill="url(#clapper_white)"/>
+
+      <!-- Left Obsidian Hinge Plate -->
+      <path d="M 12.5,15.5 L 33.5,15.5 L 26,37 L 12.5,37 Z" fill="url(#clapper_dark)"/>
+      <line x1="33.5" y1="15.5" x2="26" y2="37" stroke="#000000" stroke-width="1.1" stroke-opacity="0.5"/>
+
+      <!-- Sleek Machined Hinge Rivet -->
+      <circle cx="22.5" cy="26.5" r="4.6" fill="#0b0e14"/>
+      <circle cx="22.5" cy="26.5" r="3.8" fill="url(#rivet_grad)"/>
+      <circle cx="22.5" cy="26.5" r="3.4" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.55"/>
+      <circle cx="22.5" cy="26.5" r="1.4" fill="#2c3340"/>
+      <circle cx="22.1" cy="26.1" r="0.6" fill="#ffffff" opacity="0.5"/>
+    </g>
+
+    <!-- Clapperboard Hinge Seam & Cast Shadow Onto Deck -->
+    <rect x="12.5" y="36.5" width="103" height="1.4" fill="#090c12"/>
+    <rect x="12.5" y="37.9" width="103" height="3.2" fill="#000000" opacity="0.32"/>
+    <line x1="12.5" y1="38.2" x2="115.5" y2="38.2" stroke="#ffffff" stroke-width="0.7" stroke-opacity="0.14"/>
+
+    <!-- RECESSED GLEAMING OPTICAL BLUEBERRY-GRAPE CAMERA LENS (center 64, 77.5) -->
+    <!-- Recessed Well & Shadow -->
+    <circle cx="64" cy="77.5" r="32.2" fill="#0d1118"/>
+    <path d="M 38,97 A 32.2,32.2 0 0 0 90,97" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.15"/>
+
+    <!-- Anodized Outer Lens Barrel Ring -->
+    <g filter="url(#lens_drop)">
+      <circle cx="64" cy="77.5" r="30.2" fill="url(#barrel_outer)"/>
+      <circle cx="64" cy="77.5" r="29.4" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.22"/>
+      <!-- Stepped Inner Chamfer Ring -->
+      <circle cx="64" cy="77.5" r="26.5" fill="url(#barrel_inner)"/>
+      <circle cx="64" cy="77.5" r="25.2" fill="#0a0e16"/>
+    </g>
+
+    <!-- Subtle Strawberry Red Pro-Cinema Lens Accent Ring (thin micro-bezel) -->
+    <circle cx="64" cy="77.5" r="27.8" fill="none" stroke="#ed5353" stroke-width="0.9" stroke-opacity="0.65"/>
+
+    <!-- Main Optical Coated Glass Element (r=24) -->
+    <circle cx="64" cy="77.5" r="24" fill="url(#lens_glass)"/>
+
+    <!-- Concentric Internal Optical Aperture & Iris Elements -->
+    <circle cx="64" cy="77.5" r="18.2" fill="none" stroke="#85c4ff" stroke-width="0.9" stroke-opacity="0.22"/>
+    <circle cx="64" cy="77.5" r="14.5" fill="url(#lens_iris)"/>
+    <circle cx="64" cy="77.5" r="14.5" fill="none" stroke="#cd9ef7" stroke-width="0.7" stroke-opacity="0.3"/>
+    <circle cx="64" cy="77.5" r="8.2" fill="#060812"/>
+    <circle cx="64" cy="77.5" r="8.2" fill="none" stroke="#64baff" stroke-width="0.6" stroke-opacity="0.25"/>
+
+    <!-- Glossy Iris & Multi-Coated Reflections -->
+    <!-- Soft Broad Upper-Left Caustic -->
+    <circle cx="54" cy="67.5" r="14" fill="url(#lens_caustic_tl)"/>
+    <!-- Secondary Lower-Right Mint-Grape Anti-Reflective Caustic -->
+    <circle cx="74" cy="87.5" r="10" fill="url(#lens_caustic_br)"/>
+
+    <!-- Crisp Curved Glass Specular Crescent (Top-Left) -->
+    <path d="M 46.2,68.2 A 20.5,20.5 0 0 1 73.2,59.4 A 18,18 0 0 0 49.6,71.8 Z"
+          fill="#ffffff" opacity="0.68"/>
+    <!-- Lower-Right Subtle Rim Bounce Arc -->
+    <path d="M 81.8,86.5 A 20.5,20.5 0 0 1 57.5,97.2 A 19,19 0 0 0 79.4,84.4 Z"
+          fill="#a56de2" opacity="0.38"/>
+
+    <!-- Pinpoint Optical Glints -->
+    <ellipse cx="55.5" cy="68.5" rx="3.4" ry="2.6" transform="rotate(-35 55.5 68.5)" fill="#ffffff" opacity="0.92"/>
+    <circle cx="61.2" cy="73.2" r="1.4" fill="#d9f0ff" opacity="0.82"/>
+    <circle cx="73.5" cy="86.8" r="2.1" fill="#e5d4ff" opacity="0.58"/>
+
+    <!-- Crisp Outer Glass Edge Ring -->
+    <circle cx="64" cy="77.5" r="24" fill="none" stroke="#000000" stroke-width="1" stroke-opacity="0.55"/>
+
+    <!-- BRIGHT STRAWBERRY RED RECORD RING DOT (Upper-Right Deck) -->
+    <circle cx="100" cy="50.5" r="8" fill="url(#cap_rec_halo)"/>
+    <circle cx="100" cy="50.5" r="4.8" fill="#0d1118"/>
+    <circle cx="100" cy="50.5" r="4.6" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.16"/>
+    <circle cx="100" cy="50.5" r="3.3" fill="url(#cap_rec_dot)"/>
+    <circle cx="99.0" cy="49.4" r="1.05" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.34"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.60" stroke-width="1"/>
+</svg>

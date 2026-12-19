@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g transform="translate(4 4)">
+    <path fill="url(#gpa:foreground) #555761" fill-rule="evenodd" class="foreground" d="M 4 1 H 12 A 3 3 0 0 1 15 4 V 12 A 3 3 0 0 1 12 15 H 4 A 3 3 0 0 1 1 12 V 4 A 3 3 0 0 1 4 1 Z M 4.05 2.4 H 11.95 A 1.65 1.65 0 0 1 13.6 4.05 V 11.95 A 1.65 1.65 0 0 1 11.95 13.6 H 4.05 A 1.65 1.65 0 0 1 2.4 11.95 V 4.05 A 1.65 1.65 0 0 1 4.05 2.4 Z M 5.1 6.1 H 9.4 V 4.85 L 11.65 6.7 L 9.4 8.55 V 7.3 H 5.1 A 0.6 0.6 0 0 1 5.1 6.1 Z M 10.9 9.9 H 6.6 V 11.15 L 4.35 9.3 L 6.6 7.45 V 8.7 H 10.9 A 0.6 0.6 0 0 1 10.9 9.9 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="fm24_grad" x1="12" y1="2.0" x2="12" y2="22.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb870"/>
+      <stop offset="0.45" stop-color="#ff8a47"/>
+      <stop offset="1" stop-color="#f35c2b"/>
+    </linearGradient>
+    <linearGradient id="fm24_hi" x1="12" y1="2.5" x2="12" y2="9.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4e6" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffb870" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fm24_grad)" stroke="#9e2a00" stroke-opacity="0.52" stroke-width="0.85" stroke-linejoin="round"
+        d="M 19.7 2.2 L 9.0 4.95 C 8.25 5.15 7.8 5.8 7.8 6.55 V 16.8 C 7.05 16.42 6.08 16.35 5.1 16.62 C 3.25 17.15 2.08 18.65 2.5 20.02 C 2.92 21.4 4.72 22.15 6.58 21.62 C 8.18 21.18 9.3 19.95 9.38 18.65 V 9.55 L 18.45 7.2 V 14.15 C 17.7 13.78 16.72 13.7 15.75 13.98 C 13.9 14.5 12.72 16.0 13.15 17.38 C 13.58 18.75 15.38 19.5 17.22 18.98 C 18.82 18.52 19.95 17.3 20.02 16.0 V 3.25 C 20.02 2.52 20.25 2.05 19.7 2.2 Z"/>
+  <path fill="none" stroke="url(#fm24_hi)" stroke-width="1.2" stroke-linecap="round"
+        d="M 9.1 6.45 L 18.7 4.0"/>
+</svg>

@@ -1,0 +1,203 @@
+# Russian translations for xdg-desktop-portal-pantheon package.
+# Copyright (C) 2021 THE xdg-desktop-portal-pantheon'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the xdg-desktop-portal-pantheon package.
+# Automatically generated, 2021.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: xdg-desktop-portal-pantheon\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-30 18:16+0000\n"
+"PO-Revision-Date: 2026-04-06 02:02+0000\n"
+"Last-Translator: кубик круглый <megarainbow29@gmail.com>\n"
+"Language-Team: Russian <https://l10n.elementaryos.org/projects/desktop/"
+"portals/ru/>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.11.4\n"
+
+#: src/Account/Dialog.vala:22
+#, c-format
+msgid "It provided the following reason, “%s”"
+msgstr "Запрос предъявлён по причине «%s»"
+
+#: src/Account/Dialog.vala:32
+msgid "An application wants to access your name and photo"
+msgstr "Приложение хочет получить доступ к вашим имени и фотографии"
+
+#: src/Account/Dialog.vala:34
+msgid "It did not provide a reason for this request."
+msgstr "Причина запроса не была предъявлена."
+
+#: src/Account/Dialog.vala:40
+#, c-format
+msgid "“%s” wants to access your name and photo"
+msgstr "Приложение «%s» хочет получить доступ к вашим имени и фотографии"
+
+#. /TRANSLATORS: An http link
+#: src/AppChooser/Dialog.vala:52
+msgid "link"
+msgstr "ссылку"
+
+#: src/AppChooser/Dialog.vala:61
+#, c-format
+msgid "An application wants to open a %s"
+msgstr "Приложение хочет открыть %s"
+
+#: src/AppChooser/Dialog.vala:63
+#, c-format
+msgid "“%s” wants to open a %s"
+msgstr "Приложение «%s» хочет открыть %s"
+
+#: src/AppChooser/Dialog.vala:67
+msgid "Open with…"
+msgstr "Открыть с помощью…"
+
+#: src/AppChooser/Dialog.vala:69
+#, c-format
+msgid "Open “%s” with…"
+msgstr "Открыть «%s» с помощью…"
+
+#: src/AppChooser/Dialog.vala:72
+#, c-format
+msgid "No installed apps can open %s"
+msgstr "Ни одно из установленных приложений не может открыть %s"
+
+#: src/AppChooser/Dialog.vala:73
+msgid "New apps can be installed from AppCenter"
+msgstr "Новые приложения можно установить из AppCenter"
+
+#: src/AppChooser/Dialog.vala:94
+msgid "Open"
+msgstr "Открыть"
+
+#: src/Background/NotificationRequest.vala:102
+msgid "Allow"
+msgstr "Разрешить"
+
+#: src/Background/NotificationRequest.vala:104
+msgid "Forbid"
+msgstr "Запретить"
+
+#: src/Background/NotificationRequest.vala:113
+msgid "Background activity"
+msgstr "Фоновая активность"
+
+#: src/Background/NotificationRequest.vala:114
+#, c-format
+msgid "“%s” is running in the background without appropriate permission"
+msgstr "«%s» запущено в фоновом режиме без соответствующего разрешения"
+
+#: src/Background/Portal.vala:164
+msgid "Custom Command"
+msgstr "Пользовательская команда"
+
+#: src/ScreenCast/Dialog.vala:53 src/ScreenCast/Dialog.vala:162
+msgid "Entire Display"
+msgstr "Весь экран"
+
+#: src/ScreenCast/Dialog.vala:74
+msgid "Share"
+msgstr "Начать демонстрацию"
+
+#: src/ScreenCast/Dialog.vala:98
+msgid "Unknown Window"
+msgstr "Неизвестное окно"
+
+#: src/ScreenCast/Dialog.vala:154
+msgid "Windows"
+msgstr "Окна"
+
+#: src/ScreenCast/Dialog.vala:158
+msgid "Monitors"
+msgstr "Мониторы"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:58
+msgid "Clockwise"
+msgstr "По часовой стрелке"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:60
+msgid "Upside-down"
+msgstr "Перевёрнутый"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:62
+msgid "Counterclockwise"
+msgstr "Против часовой стрелки"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:64
+msgid "Flipped"
+msgstr "Отражённый"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:66
+msgid "Flipped Clockwise"
+msgstr "По часовой стрелке (отражённый)"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:68
+msgid "Flipped Upside-down"
+msgstr "Перевёрнутый (отражённый)"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:70
+msgid "Flipped Counterclockwise"
+msgstr "Против часовой стрелки (отражённый)"
+
+#: src/ScreenCast/MonitorTracker/Interface.vala:72
+msgid "None"
+msgstr "Нет"
+
+#: src/Screenshot/SetupDialog.vala:57
+msgid "Screen"
+msgstr "Экран"
+
+#: src/Screenshot/SetupDialog.vala:75
+msgid "Window"
+msgstr "Окно"
+
+#: src/Screenshot/SetupDialog.vala:94
+msgid "Area"
+msgstr "Область"
+
+#: src/Screenshot/SetupDialog.vala:117
+msgid "Grab pointer:"
+msgstr "Захватывать курсор:"
+
+#: src/Screenshot/SetupDialog.vala:128
+msgid "Delay in seconds:"
+msgstr "Задержка в секундах:"
+
+#: src/Screenshot/SetupDialog.vala:133
+msgid "Take Screenshot"
+msgstr "Сделать снимок"
+
+#: src/Screenshot/SetupDialog.vala:142
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/Screenshot/SetupDialog.vala:167
+msgid "Conceal text:"
+msgstr "Скрыть текст:"
+
+#: src/Screenshot/SetupDialog.vala:202
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
+#~ msgid "Deny Access"
+#~ msgstr "Отклонить запрос"
+
+#~ msgid "Grant Access"
+#~ msgstr "Дать доступ"
+
+#~ msgid "Cancel"
+#~ msgstr "Отменить"
+
+#~ msgid "Grab the whole screen"
+#~ msgstr "Захватить весь экран"
+
+#~ msgid "Grab the current window"
+#~ msgstr "Захватить текущее окно"
+
+#~ msgid "Select area to grab"
+#~ msgstr "Выбрать область захвата"

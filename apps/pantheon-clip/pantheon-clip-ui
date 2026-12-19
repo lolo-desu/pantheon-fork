@@ -1,0 +1,1478 @@
+#!/usr/bin/env python3
+"""Pantheon 8 Native Clipboard Utility (GTK4 / Granite 7 / elementary stylesheet).
+
+First-party elementary OS 8 (io.elementary.stylesheet.blueberry + IBM Plex Sans)
+floating clipboard utility with PantheonWayland.ExtendedBehavior shell integration,
+single-instance Win+V toggle (debounced against dual-daemon launch and key-repeat),
+instant search, pinned/recent grouping, crisp image thumbnails, full keyboard
+navigation, focus-loss auto-dismiss, and direct auto-paste via /dev/uinput.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import datetime
+import fcntl
+import json
+import os
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+# Fast-path detached /dev/uinput paste helper (runs before importing GTK4 so it
+# starts in ~15ms with zero GUI/Vulkan overhead).
+_UI_SET_EVBIT = 0x40045564
+_UI_SET_KEYBIT = 0x40045565
+_UI_DEV_SETUP = 0x405C5503
+_UI_DEV_CREATE = 0x5501
+_UI_DEV_DESTROY = 0x5502
+_EV_SYN = 0x00
+_EV_KEY = 0x01
+_SYN_REPORT = 0x00
+_KEY_LEFTCTRL = 29
+_KEY_V = 47
+_BUS_USB = 0x03
+
+
+def _emit_uinput_event(fd: int, ev_type: int, code: int, value: int) -> None:
+    now = time.time()
+    sec = int(now)
+    usec = int((now - sec) * 1_000_000)
+    os.write(fd, struct.pack("llHHi", sec, usec, ev_type, code, value))
+
+
+def _run_uinput_paste_helper(delay_sec: float = 0.15, dry_run: bool = False) -> int:
+    """Create a temporary /dev/uinput virtual keyboard and emit a crisp Ctrl+V."""
+    if not os.access("/dev/uinput", os.W_OK):
+        return 1
+
+    fd = -1
+    created = False
+    try:
+        fd = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
+        fcntl.ioctl(fd, _UI_SET_EVBIT, _EV_KEY)
+        fcntl.ioctl(fd, _UI_SET_EVBIT, _EV_SYN)
+        # Register standard keyboard keys (KEY_ESC..KEY_CAPSLOCK, includes
+        # KEY_LEFTCTRL=29 and KEY_V=47) so systemd-udevd tags ID_INPUT_KEYBOARD=1
+        # and Mutter/Gala's libinput immediately attaches the virtual keyboard.
+        for keycode in range(1, 59):
+            fcntl.ioctl(fd, _UI_SET_KEYBIT, keycode)
+
+        setup = struct.pack(
+            "HHHH80sI",
+            _BUS_USB,
+            0x1234,
+            0x5678,
+            1,
+            b"pantheon-clip-virtual-kbd",
+            0,
+        )
+        fcntl.ioctl(fd, _UI_DEV_SETUP, setup)
+        fcntl.ioctl(fd, _UI_DEV_CREATE)
+        created = True
+
+        # Wait for BOTH (1) Gala to finish unmapping the popup and returning
+        # keyboard focus to the target input box, and (2) udev/libinput to
+        # attach the new virtual keyboard device.
+        time.sleep(max(0.05, delay_sec))
+
+        if not dry_run:
+            # Press Ctrl -> Press V -> Release V -> Release Ctrl
+            _emit_uinput_event(fd, _EV_KEY, _KEY_LEFTCTRL, 1)
+            _emit_uinput_event(fd, _EV_SYN, _SYN_REPORT, 0)
+            time.sleep(0.012)
+
+            _emit_uinput_event(fd, _EV_KEY, _KEY_V, 1)
+            _emit_uinput_event(fd, _EV_SYN, _SYN_REPORT, 0)
+            time.sleep(0.018)
+
+            _emit_uinput_event(fd, _EV_KEY, _KEY_V, 0)
+            _emit_uinput_event(fd, _EV_SYN, _SYN_REPORT, 0)
+            time.sleep(0.012)
+
+            _emit_uinput_event(fd, _EV_KEY, _KEY_LEFTCTRL, 0)
+            _emit_uinput_event(fd, _EV_SYN, _SYN_REPORT, 0)
+            time.sleep(0.025)
+
+        return 0
+    except OSError:
+        return 1
+    finally:
+        if created and fd >= 0:
+            with contextlib.suppress(OSError):
+                fcntl.ioctl(fd, _UI_DEV_DESTROY)
+        if fd >= 0:
+            with contextlib.suppress(OSError):
+                os.close(fd)
+
+
+if "--_paste-helper" in sys.argv:
+    _dry = "--dry-run" in sys.argv
+    sys.exit(_run_uinput_paste_helper(delay_sec=0.15, dry_run=_dry))
+
+import gi
+
+gi.require_version("Gdk", "4.0")
+gi.require_version("Gio", "2.0")
+gi.require_version("GLib", "2.0")
+gi.require_version("GObject", "2.0")
+gi.require_version("Gtk", "4.0")
+gi.require_version("Pango", "1.0")
+
+from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
+
+try:
+    gi.require_version("PantheonWayland", "1")
+    from gi.repository import PantheonWayland
+except (ValueError, ImportError):
+    PantheonWayland = None
+
+XDG_DATA_HOME = Path(
+    os.path.expanduser(
+        os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    )
+)
+XDG_CONFIG_HOME = Path(
+    os.path.expanduser(
+        os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    )
+)
+CONFIG_DIR = XDG_CONFIG_HOME / "pantheon-plus"
+SETTINGS_CONF = CONFIG_DIR / "settings.conf"
+_ENV_DATA_DIR = os.environ.get("PANTHEON_CLIP_DATA_DIR")
+DATA_DIR = (
+    Path(os.path.expanduser(_ENV_DATA_DIR))
+    if _ENV_DATA_DIR
+    else (XDG_DATA_HOME / "pantheon-clip")
+)
+IMAGES_DIR = DATA_DIR / "images"
+HISTORY_FILE = DATA_DIR / "history.json"
+LOCK_FILE = DATA_DIR / ".lock"
+TOGGLE_CLOSE_STAMP = DATA_DIR / ".toggle_closed_at"
+
+BASE_WINDOW_WIDTH = 340
+BASE_WINDOW_HEIGHT = 460
+MAX_MONITOR_HEIGHT_FRACTION = 0.75
+BASE_THUMB_MAX_W = 236
+BASE_THUMB_MAX_H = 76
+ROW_CHROME_WIDTH_OVERHEAD = 104
+
+# Debounce timings (tuned for Gala Wayland + Pantheon dual-daemon / key-repeat)
+TOGGLE_OPEN_DEBOUNCE_SEC = 0.55
+TOGGLE_CLOSE_COOLDOWN_SEC = 0.50
+TOGGLE_CLOSE_HOLD_MS = 350
+FOCUS_ARM_STABLE_MS = 600
+FOCUS_DISMISS_VERIFY_MS = 250
+
+
+def is_wayland_display(display: Gdk.Display | None) -> bool:
+    if display is None:
+        return False
+    return GObject.type_name(display.__gtype__) == "GdkWaylandDisplay"
+
+
+_CLIP_WINDOW_BASES = (
+    (Gtk.ApplicationWindow, PantheonWayland.ExtendedBehavior)
+    if PantheonWayland is not None
+    else (Gtk.ApplicationWindow,)
+)
+
+# Minimal CSS overlay: let io.elementary.stylesheet.blueberry drive 90% of
+# colors, radii, entries, separators, flat buttons, and window chrome natively.
+APP_CSS = """
+window.clip-window {
+    background-color: @bg_color;
+    color: @fg_color;
+}
+
+headerbar.clip-header {
+    background-color: @bg_color;
+    background-image: none;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 8px 10px 8px 14px;
+    min-height: 0;
+}
+
+headerbar.clip-header box.start,
+headerbar.clip-header box.end {
+    margin: 0;
+}
+
+headerbar.clip-header entry.search {
+    margin: 0;
+}
+
+headerbar.clip-header button.clip-clear-btn {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    color: alpha(@fg_color, 0.62);
+}
+
+headerbar.clip-header button.clip-clear-btn:hover {
+    color: @error_color;
+}
+
+headerbar.clip-header button.clip-clear-btn.confirm-clear,
+headerbar.clip-header button.clip-clear-btn.confirm-clear:hover {
+    background-color: @error_color;
+    color: #ffffff;
+    border-radius: 5px;
+}
+
+headerbar.clip-header button.clip-clear-btn:disabled {
+    opacity: 0.34;
+}
+
+scrolledwindow.clip-scroll {
+    background-color: transparent;
+}
+
+list.clip-list {
+    background-color: transparent;
+    padding: 0;
+}
+
+list.clip-list > row.clip-row {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 9px 10px 9px 14px;
+    color: @fg_color;
+    transition: background-color 90ms ease;
+}
+
+list.clip-list > row.clip-row:focus-visible:not(:selected) {
+    background-color: alpha(@fg_color, 0.05);
+}
+
+list.clip-list > row.clip-row:hover:not(:selected) {
+    background-color: alpha(@fg_color, 0.05);
+}
+
+window.clip-window list.clip-list > row.clip-row:selected {
+    background-color: alpha(@accent_color, 0.16);
+    color: @fg_color;
+}
+
+window.clip-window.clip-dark list.clip-list > row.clip-row:selected {
+    background-color: alpha(@accent_color, 0.28);
+    color: @fg_color;
+}
+
+.clip-section-header {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: alpha(@fg_color, 0.56);
+    padding: 8px 14px 4px 14px;
+    margin: 0;
+}
+
+separator.clip-row-sep {
+    min-height: 1px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-bottom: none;
+    background-color: alpha(@fg_color, 0.08);
+}
+
+.clip-text-preview {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.38;
+    color: @fg_color;
+}
+
+.clip-meta {
+    font-size: 0.85rem;
+    color: alpha(@fg_color, 0.58);
+}
+
+.clip-thumb-frame {
+    border-radius: 4px;
+    border: 1px solid alpha(@fg_color, 0.12);
+    background-color: alpha(@fg_color, 0.03);
+    padding: 0;
+}
+
+button.flat.image-button.clip-row-btn {
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+    border-radius: 4px;
+    color: alpha(@fg_color, 0.42);
+    -gtk-icon-size: 16px;
+}
+
+row.clip-row:hover button.flat.image-button.clip-row-btn:not(.pinned),
+row.clip-row:selected button.flat.image-button.clip-row-btn:not(.pinned) {
+    color: alpha(@fg_color, 0.68);
+}
+
+button.flat.image-button.clip-row-btn:hover {
+    background-color: alpha(@fg_color, 0.08);
+    color: @fg_color;
+}
+
+window.clip-window row.clip-row button.flat.image-button.clip-row-btn.pinned,
+window.clip-window row.clip-row:selected button.flat.image-button.clip-row-btn.pinned,
+window.clip-window row.clip-row:hover button.flat.image-button.clip-row-btn.pinned {
+    color: @accent_color_500;
+}
+
+window.clip-window.clip-dark row.clip-row button.flat.image-button.clip-row-btn.pinned,
+window.clip-window.clip-dark row.clip-row:selected button.flat.image-button.clip-row-btn.pinned,
+window.clip-window.clip-dark row.clip-row:hover button.flat.image-button.clip-row-btn.pinned {
+    color: @accent_color_300;
+}
+
+window.clip-window row.clip-row button.flat.image-button.clip-row-btn.pinned:hover {
+    background-color: alpha(@accent_color, 0.14);
+}
+
+window.clip-window row.clip-row button.flat.image-button.clip-row-btn.delete-btn:hover {
+    background-color: alpha(@error_color, 0.12);
+    color: @error_color;
+}
+
+.clip-empty-box {
+    padding: 40px 24px;
+}
+
+.clip-empty-icon {
+    color: alpha(@fg_color, 0.30);
+}
+
+.clip-empty-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: alpha(@fg_color, 0.72);
+}
+
+.clip-empty-subtitle {
+    font-size: 0.92rem;
+    color: alpha(@fg_color, 0.52);
+}
+
+.clip-footer {
+    font-size: 0.82rem;
+    color: alpha(@fg_color, 0.50);
+    padding: 5px 10px;
+}
+"""
+
+
+def ensure_dirs() -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+
+
+@contextlib.contextmanager
+def store_lock():
+    ensure_dirs()
+    with open(LOCK_FILE, "a+", encoding="utf-8") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+
+
+def load_history() -> list[dict[str, Any]]:
+    with store_lock():
+        if not HISTORY_FILE.exists():
+            return []
+        try:
+            raw = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("items"), list):
+                return raw["items"]
+            if isinstance(raw, list):
+                return raw
+        except Exception:
+            return []
+        return []
+
+
+def save_history(items: list[dict[str, Any]]) -> None:
+    with store_lock():
+        ensure_dirs()
+        payload = {"version": 1, "items": items}
+        fd, tmp_name = tempfile.mkstemp(prefix=".history.", suffix=".tmp", dir=str(DATA_DIR))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                json.dump(payload, fh, ensure_ascii=False, indent=2)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp_name, HISTORY_FILE)
+        except Exception:
+            with contextlib.suppress(OSError):
+                os.unlink(tmp_name)
+            raise
+
+        referenced = {
+            Path(it["image_path"]).name
+            for it in items
+            if it.get("type") == "image" and it.get("image_path")
+        }
+        with contextlib.suppress(Exception):
+            for entry in IMAGES_DIR.iterdir():
+                if entry.is_file() and entry.name not in referenced:
+                    entry.unlink(missing_ok=True)
+
+
+def write_toggle_close_stamp() -> None:
+    with contextlib.suppress(OSError):
+        ensure_dirs()
+        TOGGLE_CLOSE_STAMP.write_text(f"{time.time():.6f}\n", encoding="utf-8")
+
+
+def within_toggle_close_cooldown() -> bool:
+    try:
+        ts = float(TOGGLE_CLOSE_STAMP.read_text(encoding="utf-8").strip())
+        elapsed = time.time() - ts
+        if 0.0 <= elapsed < TOGGLE_CLOSE_COOLDOWN_SEC:
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def clear_toggle_close_stamp() -> None:
+    with contextlib.suppress(OSError):
+        TOGGLE_CLOSE_STAMP.unlink(missing_ok=True)
+
+
+def detect_prefer_dark() -> bool:
+    gtk_theme_env = os.environ.get("GTK_THEME", "")
+    if gtk_theme_env:
+        return gtk_theme_env.endswith(":dark")
+    try:
+        src = Gio.SettingsSchemaSource.get_default()
+        if src and src.lookup("io.elementary.settings-daemon.prefers-color-scheme", True):
+            s = Gio.Settings.new("io.elementary.settings-daemon.prefers-color-scheme")
+            if s.get_string("color-scheme") in ("dark", "prefer-dark"):
+                return True
+        if src and src.lookup("org.gnome.desktop.interface", True):
+            s = Gio.Settings.new("org.gnome.desktop.interface")
+            if s.get_string("color-scheme") == "prefer-dark":
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def can_auto_paste(no_paste: bool = False) -> bool:
+    if no_paste:
+        return False
+    # Never emit kernel /dev/uinput events when running inside isolated Xvnc :99
+    if os.environ.get("DISPLAY") == ":99" and not os.environ.get("WAYLAND_DISPLAY"):
+        return False
+    return os.access("/dev/uinput", os.W_OK)
+
+
+def schedule_uinput_paste() -> None:
+    """Spawn a detached stdlib-only helper to emit Ctrl+V after focus returns."""
+    with contextlib.suppress(Exception):
+        subprocess.Popen(
+            [sys.executable, str(Path(__file__).resolve()), "--_paste-helper"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+            close_fds=True,
+        )
+
+
+def format_relative_time(ts: float) -> str:
+    now = time.time()
+    delta = max(0, int(now - ts))
+    if delta < 45:
+        return "刚刚"
+    if delta < 3600:
+        return f"{delta // 60} 分钟前"
+    if delta < 86400:
+        return f"{delta // 3600} 小时前"
+    dt = datetime.datetime.fromtimestamp(ts)
+    today = datetime.date.today()
+    if dt.date() == today - datetime.timedelta(days=1):
+        return f"昨天 {dt.strftime('%H:%M')}"
+    return dt.strftime("%m-%d %H:%M")
+
+
+def format_bytes(size: int) -> str:
+    if size < 1024:
+        return f"{size} B"
+    if size < 1024 * 1024:
+        return f"{size / 1024:.1f} KB"
+    return f"{size / (1024 * 1024):.1f} MB"
+
+
+def format_preview_text(raw: str) -> str:
+    lines = [line.strip() for line in raw.strip().splitlines()]
+    cleaned = [line for line in lines if line]
+    preview = "\n".join(cleaned[:3])
+    if len(preview) > 220:
+        preview = preview[:220].rstrip() + "…"
+    return preview
+
+
+def copy_item_to_clipboard(item: dict[str, Any]) -> bool:
+    use_wayland = bool(os.environ.get("WAYLAND_DISPLAY"))
+    item_type = item.get("type")
+
+    try:
+        if item_type == "image":
+            img_path = Path(item.get("image_path", ""))
+            if not img_path.is_file():
+                return False
+            data = img_path.read_bytes()
+            if use_wayland:
+                subprocess.run(
+                    ["wl-copy", "--type", "image/png"],
+                    input=data,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                    timeout=3,
+                    check=False,
+                )
+            else:
+                subprocess.run(
+                    ["xclip", "-selection", "clipboard", "-t", "image/png"],
+                    input=data,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                    timeout=3,
+                    check=False,
+                )
+        else:
+            text = str(item.get("text", ""))
+            data = text.encode("utf-8")
+            if use_wayland:
+                subprocess.run(
+                    ["wl-copy"],
+                    input=data,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                    timeout=3,
+                    check=False,
+                )
+            else:
+                subprocess.run(
+                    ["xclip", "-selection", "clipboard"],
+                    input=data,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                    timeout=3,
+                    check=False,
+                )
+        return True
+    except Exception:
+        return False
+
+
+def get_text_scaling_factor() -> float:
+    try:
+        src = Gio.SettingsSchemaSource.get_default()
+        if src is not None:
+            schema = src.lookup("org.gnome.desktop.interface", True)
+            if schema is not None and schema.has_key("text-scaling-factor"):
+                val = float(Gio.Settings.new("org.gnome.desktop.interface").get_double("text-scaling-factor"))
+                if 0.5 <= val <= 3.0:
+                    return val
+    except Exception:
+        pass
+    try:
+        settings = Gtk.Settings.get_default()
+        if settings is not None:
+            xft_dpi = int(settings.get_property("gtk-xft-dpi"))
+            if xft_dpi > 0:
+                val = xft_dpi / (96.0 * 1024.0)
+                if 0.5 <= val <= 3.0:
+                    return val
+    except Exception:
+        pass
+    return 1.0
+
+
+def get_active_monitor_geometry(display: Gdk.Display | None) -> tuple[int, int]:
+    fallback = (1920, 1080)
+    if display is None:
+        return fallback
+    try:
+        monitors = display.get_monitors()
+        n = monitors.get_n_items() if monitors is not None else 0
+    except Exception:
+        return fallback
+    if n <= 0:
+        return fallback
+
+    chosen = None
+    for i in range(n):
+        cand = monitors.get_item(i)
+        if cand is None:
+            continue
+        geom = cand.get_geometry()
+        if geom.x == 0 and geom.y == 0:
+            chosen = cand
+            break
+    if chosen is None:
+        chosen = monitors.get_item(0)
+    if chosen is None:
+        return fallback
+    geom = chosen.get_geometry()
+    if geom.width > 0 and geom.height > 0:
+        return (geom.width, geom.height)
+    return fallback
+
+
+def compute_popup_metrics(display: Gdk.Display | None) -> tuple[int, int, int, int, int]:
+    """Compute (win_w, max_win_h, max_list_h, thumb_max_w, thumb_max_h) dynamically."""
+    mon_w, mon_h = get_active_monitor_geometry(display)
+    font_scale = max(1.0, min(2.0, get_text_scaling_factor()))
+
+    max_win_h = max(320, int(mon_h * MAX_MONITOR_HEIGHT_FRACTION))
+    max_win_w = max(300, int(mon_w * 0.45))
+    win_w = min(max_win_w, max(BASE_WINDOW_WIDTH, int(round(BASE_WINDOW_WIDTH * min(font_scale, 1.4)))))
+
+    # Estimate headerbar + separators + footer chrome scaled by font_scale
+    chrome_h = max(92, int(round(98 * font_scale)))
+    max_list_h = max(200, max_win_h - chrome_h)
+
+    thumb_max_w = max(140, win_w - ROW_CHROME_WIDTH_OVERHEAD)
+    thumb_max_h = max(64, int(round(BASE_THUMB_MAX_H * (thumb_max_w / float(BASE_THUMB_MAX_W)))))
+    return (win_w, max_win_h, max_list_h, thumb_max_w, thumb_max_h)
+
+
+class ClipboardRow(Gtk.ListBoxRow):
+    def __init__(
+        self,
+        item: dict[str, Any],
+        on_toggle_pin,
+        on_delete,
+        on_pin_to_screen=None,
+        thumb_max_w: int = BASE_THUMB_MAX_W,
+        thumb_max_h: int = BASE_THUMB_MAX_H,
+    ) -> None:
+        super().__init__()
+        self.item = item
+        self.add_css_class("clip-row")
+
+        outer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        outer.set_hexpand(True)
+        self.set_child(outer)
+
+        content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        content_box.set_hexpand(True)
+        content_box.set_valign(Gtk.Align.CENTER)
+        outer.append(content_box)
+
+        item_type = item.get("type", "text")
+        ts_str = format_relative_time(float(item.get("timestamp", time.time())))
+
+        if item_type == "image":
+            img_path = item.get("image_path", "")
+            w = int(item.get("width", 0))
+            h = int(item.get("height", 0))
+            size_b = int(item.get("size_bytes", 0))
+
+            thumb_frame = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            thumb_frame.add_css_class("clip-thumb-frame")
+            thumb_frame.set_overflow(Gtk.Overflow.HIDDEN)
+            thumb_frame.set_halign(Gtk.Align.START)
+
+            if img_path and Path(img_path).is_file():
+                try:
+                    tex = Gdk.Texture.new_from_filename(img_path)
+                    pic = Gtk.Picture.new_for_paintable(tex)
+                    pic.set_content_fit(Gtk.ContentFit.CONTAIN)
+                    pic.set_can_shrink(True)
+                    max_w, max_h = thumb_max_w, thumb_max_h
+                    if w > 0 and h > 0:
+                        scale = min(max_w / w, max_h / h, 1.0)
+                        disp_w = max(44, int(round(w * scale)))
+                        disp_h = max(28, int(round(h * scale)))
+                    else:
+                        disp_w = max(120, int(round(max_w * 0.76)))
+                        disp_h = max(48, int(round(max_h * 0.95)))
+                    pic.set_size_request(disp_w, disp_h)
+                    thumb_frame.append(pic)
+                except Exception:
+                    fallback = Gtk.Label(label="图片预览不可用")
+                    fallback.add_css_class("clip-meta")
+                    fallback.set_margin_top(6)
+                    fallback.set_margin_bottom(6)
+                    fallback.set_margin_start(8)
+                    fallback.set_margin_end(8)
+                    thumb_frame.append(fallback)
+            else:
+                fallback = Gtk.Label(label="图片文件已缺失")
+                fallback.add_css_class("clip-meta")
+                fallback.set_margin_top(6)
+                fallback.set_margin_bottom(6)
+                fallback.set_margin_start(8)
+                fallback.set_margin_end(8)
+                thumb_frame.append(fallback)
+
+            content_box.append(thumb_frame)
+
+            dims = f"PNG {w}×{h}" if (w and h) else "PNG 图片"
+            size_part = f" · {format_bytes(size_b)}" if size_b else ""
+            meta_lbl = Gtk.Label(label=f"{dims}{size_part} · {ts_str}")
+            meta_lbl.add_css_class("clip-meta")
+            meta_lbl.set_xalign(0.0)
+            meta_lbl.set_single_line_mode(True)
+            meta_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            content_box.append(meta_lbl)
+        else:
+            raw_text = str(item.get("text", ""))
+            preview = format_preview_text(raw_text)
+            lbl = Gtk.Label(label=preview)
+            lbl.add_css_class("clip-text-preview")
+            lbl.set_xalign(0.0)
+            lbl.set_yalign(0.0)
+            lbl.set_wrap(True)
+            lbl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+            lbl.set_lines(2)
+            lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            lbl.set_max_width_chars(28)
+            content_box.append(lbl)
+
+            char_count = len(raw_text.strip())
+            meta_lbl = Gtk.Label(label=f"{ts_str} · {char_count} 字")
+            meta_lbl.add_css_class("clip-meta")
+            meta_lbl.set_xalign(0.0)
+            meta_lbl.set_single_line_mode(True)
+            meta_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            content_box.append(meta_lbl)
+
+        # Right-side native flat symbolic icon buttons
+        actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        actions.set_valign(Gtk.Align.CENTER)
+        outer.append(actions)
+
+        if item_type == "image" and on_pin_to_screen is not None:
+            img_path = item.get("image_path", "")
+            if img_path and Path(img_path).is_file():
+                screen_pin_btn = Gtk.Button.new_from_icon_name("window-new-symbolic")
+                screen_pin_btn.add_css_class("flat")
+                screen_pin_btn.add_css_class("image-button")
+                screen_pin_btn.add_css_class("clip-row-btn")
+                screen_pin_btn.set_focusable(False)
+                screen_pin_btn.set_tooltip_text("贴图（固定到屏幕）")
+                screen_pin_btn.connect("clicked", lambda _b: on_pin_to_screen(self.item))
+                actions.append(screen_pin_btn)
+
+        pin_btn = Gtk.Button.new_from_icon_name("view-pin-symbolic")
+        pin_btn.add_css_class("flat")
+        pin_btn.add_css_class("image-button")
+        pin_btn.add_css_class("clip-row-btn")
+        pin_btn.set_focusable(False)
+        if item.get("pinned"):
+            pin_btn.add_css_class("pinned")
+            pin_btn.set_tooltip_text("取消固定")
+        else:
+            pin_btn.set_tooltip_text("固定此条")
+        pin_btn.connect("clicked", lambda _b: on_toggle_pin(self.item))
+        actions.append(pin_btn)
+
+        del_btn = Gtk.Button.new_from_icon_name("edit-delete-symbolic")
+        del_btn.add_css_class("flat")
+        del_btn.add_css_class("image-button")
+        del_btn.add_css_class("clip-row-btn")
+        del_btn.add_css_class("delete-btn")
+        del_btn.set_focusable(False)
+        del_btn.set_tooltip_text("删除此条")
+        del_btn.connect("clicked", lambda _b: on_delete(self.item))
+        actions.append(del_btn)
+
+
+class ClipboardPopupWindow(*_CLIP_WINDOW_BASES):
+    def __init__(
+        self,
+        app: Gtk.Application,
+        prefer_dark: bool = False,
+        keep_open: bool = False,
+        no_paste: bool = False,
+    ) -> None:
+        super().__init__(application=app, title="剪贴板")
+        self.keep_open = keep_open
+        self.auto_paste_enabled = can_auto_paste(no_paste=no_paste)
+        self.items: list[dict[str, Any]] = []
+        self.filtered_items: list[dict[str, Any]] = []
+        self._has_pinned_section = False
+        self._pantheon_shell_attached = False
+
+        # Focus-loss auto-dismiss state machine
+        self._ever_activated = False
+        self._activated_at = 0.0
+        self._auto_dismiss_armed = False
+        self._arm_source_id: int | None = None
+        self._dismiss_source_id: int | None = None
+        self._pointer_inside = False
+        self._closing = False
+        self._clear_confirm_armed = False
+        self._clear_confirm_source_id: int | None = None
+
+        self._win_w, self._max_win_h, self._max_list_h, self._thumb_max_w, self._thumb_max_h = (
+            compute_popup_metrics(Gdk.Display.get_default())
+        )
+        default_h = min(self._max_win_h, max(320, BASE_WINDOW_HEIGHT))
+
+        self.add_css_class("clip-window")
+        if prefer_dark:
+            self.add_css_class("clip-dark")
+        self.set_default_size(self._win_w, default_h)
+        self.set_size_request(self._win_w, min(280, self._max_win_h))
+        self.set_modal(False)
+        self.set_decorated(True)
+        self.set_resizable(False)
+
+        self._build_header()
+        self._build_body()
+        self._setup_keyboard()
+        self._setup_focus_dismiss()
+        self.connect_after("map", self._on_map)
+        self.reload_items()
+
+    def _on_map(self, _widget: Gtk.Widget) -> None:
+        if self._pantheon_shell_attached or PantheonWayland is None:
+            return
+        if not is_wayland_display(self.get_display()):
+            return
+        try:
+            self.connect_to_shell()
+            self.set_keep_above()
+            self.make_centered()
+            self._pantheon_shell_attached = True
+        except Exception:
+            pass
+
+    def _build_header(self) -> None:
+        header = Gtk.HeaderBar()
+        header.add_css_class("flat")
+        header.add_css_class("default-decoration")
+        header.add_css_class("clip-header")
+        header.set_show_title_buttons(False)
+
+        bar_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        bar_box.set_hexpand(True)
+        bar_box.set_valign(Gtk.Align.CENTER)
+
+        self.search_entry = Gtk.SearchEntry()
+        self.search_entry.set_placeholder_text("搜索剪贴板…")
+        self.search_entry.set_hexpand(True)
+        self.search_entry.connect("search-changed", lambda _e: self._render_list())
+        bar_box.append(self.search_entry)
+
+        self.clear_btn = Gtk.Button.new_from_icon_name("edit-clear-all-symbolic")
+        self.clear_btn.add_css_class("flat")
+        self.clear_btn.add_css_class("image-button")
+        self.clear_btn.add_css_class("clip-clear-btn")
+        self.clear_btn.set_valign(Gtk.Align.CENTER)
+        self.clear_btn.set_tooltip_text("清空未固定项")
+        self.clear_btn.set_focusable(False)
+        self.clear_btn.connect("clicked", self._on_clear_unpinned)
+        bar_box.append(self.clear_btn)
+
+        header.set_title_widget(bar_box)
+        self.set_titlebar(header)
+
+    def _build_body(self) -> None:
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        self.set_child(root)
+
+        # Native elementary menu_separator below headerbar
+        sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+        root.append(sep)
+
+        self.stack = Gtk.Stack()
+        self.stack.set_vexpand(True)
+        self.stack.set_vhomogeneous(False)
+        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.stack.set_transition_duration(90)
+        root.append(self.stack)
+
+        self.scrolled = Gtk.ScrolledWindow()
+        self.scrolled.add_css_class("clip-scroll")
+        self.scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.scrolled.set_vexpand(True)
+        self.scrolled.set_propagate_natural_height(True)
+        self.scrolled.set_min_content_height(min(200, self._max_list_h))
+        self.scrolled.set_max_content_height(self._max_list_h)
+
+        self.listbox = Gtk.ListBox()
+        self.listbox.add_css_class("clip-list")
+        self.listbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.listbox.set_activate_on_single_click(True)
+        self.listbox.set_header_func(self._update_row_header)
+        self.listbox.connect("row-activated", self._on_row_activated)
+        self.scrolled.set_child(self.listbox)
+        self.stack.add_named(self.scrolled, "list")
+
+        empty_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        empty_box.add_css_class("clip-empty-box")
+        empty_box.set_valign(Gtk.Align.CENTER)
+        empty_box.set_halign(Gtk.Align.CENTER)
+
+        empty_icon = Gtk.Image.new_from_icon_name("edit-paste-symbolic")
+        empty_icon.set_pixel_size(32)
+        empty_icon.add_css_class("clip-empty-icon")
+        empty_box.append(empty_icon)
+
+        self.empty_title = Gtk.Label(label="剪贴板为空")
+        self.empty_title.add_css_class("clip-empty-title")
+        empty_box.append(self.empty_title)
+
+        self.empty_subtitle = Gtk.Label(label="复制文本或截图后将自动出现在这里")
+        self.empty_subtitle.add_css_class("clip-empty-subtitle")
+        self.empty_subtitle.set_wrap(True)
+        self.empty_subtitle.set_justify(Gtk.Justification.CENTER)
+        empty_box.append(self.empty_subtitle)
+        self.stack.add_named(empty_box, "empty")
+
+        footer_sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+        root.append(footer_sep)
+
+        footer = Gtk.Label(label="Enter 粘贴 · Shift+Enter 仅复制 · Ctrl+P 置顶 · Esc 关闭")
+        footer.add_css_class("clip-footer")
+        footer.set_halign(Gtk.Align.CENTER)
+        footer.set_single_line_mode(True)
+        footer.set_ellipsize(Pango.EllipsizeMode.END)
+        root.append(footer)
+
+    def _make_section_header(self, title: str, with_top_sep: bool = False) -> Gtk.Widget:
+        lbl = Gtk.Label(label=title)
+        lbl.add_css_class("h4")
+        lbl.add_css_class("clip-section-header")
+        lbl.set_xalign(0.0)
+        if not with_top_sep:
+            return lbl
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        top_sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+        top_sep.add_css_class("clip-row-sep")
+        box.append(top_sep)
+        box.append(lbl)
+        return box
+
+    def _update_row_header(
+        self,
+        row: Gtk.ListBoxRow,
+        before: Gtk.ListBoxRow | None,
+    ) -> None:
+        if not isinstance(row, ClipboardRow):
+            row.set_header(None)
+            return
+
+        is_pinned = bool(row.item.get("pinned"))
+        prev_pinned = bool(before.item.get("pinned")) if isinstance(before, ClipboardRow) else None
+
+        if self._has_pinned_section:
+            if before is None and is_pinned:
+                row.set_header(self._make_section_header("已固定", with_top_sep=False))
+                return
+            if not is_pinned and prev_pinned:
+                row.set_header(self._make_section_header("最近", with_top_sep=True))
+                return
+
+        if before is not None:
+            sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+            sep.add_css_class("clip-row-sep")
+            row.set_header(sep)
+        else:
+            row.set_header(None)
+
+    def _setup_keyboard(self) -> None:
+        key_ctrl = Gtk.EventControllerKey()
+        key_ctrl.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        key_ctrl.connect("key-pressed", self._on_key_pressed)
+        self.add_controller(key_ctrl)
+
+    def _setup_focus_dismiss(self) -> None:
+        motion_ctrl = Gtk.EventControllerMotion()
+        motion_ctrl.connect("enter", self._on_pointer_enter)
+        motion_ctrl.connect("leave", self._on_pointer_leave)
+        self.add_controller(motion_ctrl)
+
+        if self.keep_open:
+            return
+        self.connect("notify::is-active", self._on_active_changed)
+
+    def _on_pointer_enter(self, _ctrl: Gtk.EventControllerMotion, _x: float, _y: float) -> None:
+        self._pointer_inside = True
+        if self._dismiss_source_id is not None:
+            GLib.source_remove(self._dismiss_source_id)
+            self._dismiss_source_id = None
+
+    def _on_pointer_leave(self, _ctrl: Gtk.EventControllerMotion) -> None:
+        self._pointer_inside = False
+
+    def _cancel_focus_timers(self) -> None:
+        if self._arm_source_id is not None:
+            GLib.source_remove(self._arm_source_id)
+            self._arm_source_id = None
+        if self._dismiss_source_id is not None:
+            GLib.source_remove(self._dismiss_source_id)
+            self._dismiss_source_id = None
+
+    def _on_active_changed(self, _win: Gtk.Window, _pspec: Any) -> None:
+        if self.keep_open or self._closing:
+            return
+
+        if self.is_active():
+            if self._dismiss_source_id is not None:
+                GLib.source_remove(self._dismiss_source_id)
+                self._dismiss_source_id = None
+
+            if not self._ever_activated:
+                self._ever_activated = True
+                self._activated_at = time.monotonic()
+
+            if not self._auto_dismiss_armed and self._arm_source_id is None:
+                self._arm_source_id = GLib.timeout_add(
+                    FOCUS_ARM_STABLE_MS, self._arm_auto_dismiss
+                )
+            return
+
+        # Lost active state: if we haven't stayed stably active for 600ms yet
+        # (e.g. Gala Super-key release bounce during initial map), cancel arming
+        # and wait until the window settles as active again.
+        if not self._auto_dismiss_armed:
+            if self._arm_source_id is not None:
+                GLib.source_remove(self._arm_source_id)
+                self._arm_source_id = None
+            return
+
+        # Armed: verify focus stays lost (and pointer isn't inside) after 250ms.
+        if self._dismiss_source_id is None:
+            self._dismiss_source_id = GLib.timeout_add(
+                FOCUS_DISMISS_VERIFY_MS, self._check_dismiss
+            )
+
+    def _arm_auto_dismiss(self) -> bool:
+        self._arm_source_id = None
+        if not self._closing and self.is_active():
+            self._auto_dismiss_armed = True
+        return GLib.SOURCE_REMOVE
+
+    def _check_dismiss(self) -> bool:
+        self._dismiss_source_id = None
+        if not self._closing and not self.is_active() and not self._pointer_inside:
+            self.close_popup()
+        return GLib.SOURCE_REMOVE
+
+    def close_popup(self) -> None:
+        if self._closing:
+            return
+        self._closing = True
+        self._cancel_focus_timers()
+        self._reset_clear_confirm()
+        self.set_visible(False)
+        self.close()
+
+    def _on_key_pressed(
+        self,
+        _ctrl: Gtk.EventControllerKey,
+        keyval: int,
+        _keycode: int,
+        state: Gdk.ModifierType,
+    ) -> bool:
+        if keyval == Gdk.KEY_Escape:
+            self.close_popup()
+            return True
+
+        if keyval in (Gdk.KEY_Down, Gdk.KEY_KP_Down):
+            self._move_selection(1)
+            return True
+
+        if keyval in (Gdk.KEY_Up, Gdk.KEY_KP_Up):
+            self._move_selection(-1)
+            return True
+
+        ctrl_pressed = bool(state & Gdk.ModifierType.CONTROL_MASK)
+        alt_pressed = bool(state & Gdk.ModifierType.ALT_MASK)
+        shift_pressed = bool(state & Gdk.ModifierType.SHIFT_MASK)
+
+        if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+            row = self.listbox.get_selected_row()
+            if isinstance(row, ClipboardRow):
+                self._select_and_copy(row.item, auto_paste=(False if shift_pressed else None))
+            return True
+
+        if ctrl_pressed and keyval in (Gdk.KEY_f, Gdk.KEY_F):
+            self.search_entry.grab_focus()
+            return True
+
+        if ctrl_pressed and keyval in (Gdk.KEY_p, Gdk.KEY_P):
+            row = self.listbox.get_selected_row()
+            if isinstance(row, ClipboardRow):
+                self._on_toggle_pin(row.item)
+            return True
+
+        if alt_pressed and not ctrl_pressed:
+            digit_idx: int | None = None
+            if Gdk.KEY_1 <= keyval <= Gdk.KEY_9:
+                digit_idx = keyval - Gdk.KEY_1
+            elif Gdk.KEY_KP_1 <= keyval <= Gdk.KEY_KP_9:
+                digit_idx = keyval - Gdk.KEY_KP_1
+            if digit_idx is not None:
+                if 0 <= digit_idx < len(self.filtered_items):
+                    self._select_and_copy(
+                        self.filtered_items[digit_idx],
+                        auto_paste=(False if shift_pressed else None),
+                    )
+                return True
+
+        if keyval == Gdk.KEY_Delete and (
+            not self.search_entry.has_focus() or not self.search_entry.get_text()
+        ):
+            row = self.listbox.get_selected_row()
+            if isinstance(row, ClipboardRow):
+                self._on_delete_item(row.item)
+                return True
+
+        # Seamless type-to-search when typing printable text outside search_entry
+        if not ctrl_pressed and not alt_pressed and not self.search_entry.has_focus():
+            uni = Gdk.keyval_to_unicode(keyval)
+            if uni and chr(uni).isprintable() and keyval != Gdk.KEY_space:
+                self.search_entry.grab_focus()
+                return False
+
+        return False
+
+    def _move_selection(self, delta: int) -> None:
+        count = len(self.filtered_items)
+        if count == 0:
+            return
+        cur = self.listbox.get_selected_row()
+        cur_idx = cur.get_index() if cur is not None else -1
+        if cur_idx < 0:
+            new_idx = 0 if delta > 0 else count - 1
+        else:
+            new_idx = max(0, min(count - 1, cur_idx + delta))
+
+        target = self.listbox.get_row_at_index(new_idx)
+        if target is not None:
+            self.listbox.select_row(target)
+            self._scroll_row_into_view(target)
+
+    def _scroll_row_into_view(self, row: Gtk.ListBoxRow) -> None:
+        vadj = self.scrolled.get_vadjustment()
+        if vadj is None:
+            return
+        ok, rect = row.compute_bounds(self.listbox)
+        if not ok:
+            return
+        top = rect.origin.y
+        bottom = top + rect.size.height
+        page_top = vadj.get_value()
+        page_bottom = page_top + vadj.get_page_size()
+        if top < page_top + 4:
+            vadj.set_value(max(0.0, top - 4))
+        elif bottom > page_bottom - 4:
+            vadj.set_value(
+                min(vadj.get_upper() - vadj.get_page_size(), bottom - vadj.get_page_size() + 4)
+            )
+
+    def reload_items(self) -> None:
+        self.items = load_history()
+        self._render_list()
+
+    def _render_list(self, preserve_index: int | None = None) -> None:
+        query = self.search_entry.get_text().strip().lower()
+
+        pinned: list[dict[str, Any]] = []
+        recent: list[dict[str, Any]] = []
+        for it in self.items:
+            if query:
+                if it.get("type") == "image":
+                    meta = f"image png 图片 截图 {it.get('width', '')}x{it.get('height', '')}".lower()
+                    if query not in meta:
+                        continue
+                else:
+                    if query not in str(it.get("text", "")).lower():
+                        continue
+            if it.get("pinned"):
+                pinned.append(it)
+            else:
+                recent.append(it)
+
+        ordered = pinned + recent
+        self.filtered_items = ordered
+        self._has_pinned_section = bool(pinned)
+
+        has_unpinned = any(not it.get("pinned") for it in self.items)
+        self.clear_btn.set_sensitive(has_unpinned)
+        if not has_unpinned:
+            self._reset_clear_confirm()
+
+        # Rebuild listbox rows cleanly
+        while True:
+            child = self.listbox.get_first_child()
+            if child is None:
+                break
+            self.listbox.remove(child)
+
+        if not ordered:
+            if not self.items:
+                self.empty_title.set_label("剪贴板为空")
+                self.empty_subtitle.set_label("复制文本或截图后将自动出现在这里")
+            else:
+                self.empty_title.set_label("没有匹配的记录")
+                self.empty_subtitle.set_label("尝试更换搜索关键词")
+            self.stack.set_visible_child_name("empty")
+            return
+
+        for item in ordered:
+            row = ClipboardRow(
+                item=item,
+                on_toggle_pin=self._on_toggle_pin,
+                on_delete=self._on_delete_item,
+                on_pin_to_screen=self._on_pin_to_screen,
+                thumb_max_w=self._thumb_max_w,
+                thumb_max_h=self._thumb_max_h,
+            )
+            self.listbox.append(row)
+
+        self.listbox.invalidate_headers()
+        self.stack.set_visible_child_name("list")
+
+        sel_idx = 0 if preserve_index is None else max(0, min(preserve_index, len(ordered) - 1))
+        first_row = self.listbox.get_row_at_index(sel_idx)
+        if first_row is not None:
+            self.listbox.select_row(first_row)
+
+    def _on_row_activated(self, _lb: Gtk.ListBox, row: Gtk.ListBoxRow) -> None:
+        if isinstance(row, ClipboardRow):
+            self._select_and_copy(row.item)
+
+    def _select_and_copy(self, item: dict[str, Any], auto_paste: bool | None = None) -> None:
+        copied = copy_item_to_clipboard(item)
+        # Bump selected item to top in storage while preserving its pinned flag
+        item_hash = item.get("hash")
+        item_type = item.get("type")
+        updated = [
+            it
+            for it in self.items
+            if not (it.get("hash") == item_hash and it.get("type") == item_type)
+        ]
+        bumped = dict(item)
+        bumped["timestamp"] = time.time()
+        updated.insert(0, bumped)
+        with contextlib.suppress(Exception):
+            save_history(updated)
+
+        do_paste = self.auto_paste_enabled if auto_paste is None else (auto_paste and self.auto_paste_enabled)
+        # Hide & close immediately so Gala Wayland restores focus to the
+        # previously active input field before the virtual keyboard taps Ctrl+V.
+        self.close_popup()
+        if copied and do_paste:
+            schedule_uinput_paste()
+
+    def _on_pin_to_screen(self, item: dict[str, Any]) -> None:
+        img_path = item.get("image_path", "")
+        if not img_path or not Path(img_path).is_file():
+            return
+        pin_bin = str(Path.home() / ".local" / "bin" / "pantheon-pin")
+        if not os.access(pin_bin, os.X_OK):
+            pin_bin = "pantheon-pin"
+        with contextlib.suppress(Exception):
+            subprocess.Popen(
+                [pin_bin, img_path],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+                close_fds=True,
+            )
+        if not self.keep_open:
+            self.close_popup()
+
+    def _on_toggle_pin(self, item: dict[str, Any]) -> None:
+        cur_row = self.listbox.get_selected_row()
+        cur_idx = cur_row.get_index() if cur_row is not None else 0
+        target_hash = item.get("hash")
+        target_type = item.get("type")
+        for it in self.items:
+            if it.get("hash") == target_hash and it.get("type") == target_type:
+                it["pinned"] = not bool(it.get("pinned", False))
+                break
+        save_history(self.items)
+        self._render_list(preserve_index=cur_idx)
+
+    def _on_delete_item(self, item: dict[str, Any]) -> None:
+        cur_row = self.listbox.get_selected_row()
+        cur_idx = cur_row.get_index() if cur_row is not None else 0
+        target_hash = item.get("hash")
+        target_type = item.get("type")
+        self.items = [
+            it
+            for it in self.items
+            if not (it.get("hash") == target_hash and it.get("type") == target_type)
+        ]
+        save_history(self.items)
+        self._render_list(preserve_index=cur_idx)
+
+    def _reset_clear_confirm(self) -> bool:
+        if self._clear_confirm_source_id is not None:
+            GLib.source_remove(self._clear_confirm_source_id)
+            self._clear_confirm_source_id = None
+        if self._clear_confirm_armed:
+            self._clear_confirm_armed = False
+            self.clear_btn.remove_css_class("confirm-clear")
+            self.clear_btn.set_tooltip_text("清空未固定项")
+        return GLib.SOURCE_REMOVE
+
+    def _on_clear_unpinned(self, _btn: Gtk.Button) -> None:
+        if not self._clear_confirm_armed:
+            self._clear_confirm_armed = True
+            self.clear_btn.add_css_class("confirm-clear")
+            self.clear_btn.set_tooltip_text("再次点击确认清空未固定记录")
+            self._clear_confirm_source_id = GLib.timeout_add(
+                3000, self._reset_clear_confirm
+            )
+            return
+        self._reset_clear_confirm()
+        self.items = [it for it in self.items if it.get("pinned")]
+        save_history(self.items)
+        self._render_list(preserve_index=0)
+
+
+class PantheonClipApp(Gtk.Application):
+    def __init__(self, keep_open: bool = False, no_paste: bool = False) -> None:
+        super().__init__(
+            application_id="io.elementary.pantheon.clip",
+            flags=Gio.ApplicationFlags.DEFAULT_FLAGS,
+        )
+        self.keep_open = keep_open
+        self.no_paste = no_paste
+        self.win: ClipboardPopupWindow | None = None
+        self._css_loaded = False
+        self._prefer_dark = False
+        self._opened_at: float = 0.0
+        self._toggle_closing: bool = False
+        self._theme_watchers: list[Gio.Settings] = []
+
+    def _apply_color_scheme(self) -> None:
+        self._prefer_dark = detect_prefer_dark()
+        settings = Gtk.Settings.get_default()
+        if settings is not None:
+            if settings.find_property("gtk-interface-color-scheme") is not None:
+                scheme = (
+                    Gtk.InterfaceColorScheme.DARK
+                    if self._prefer_dark
+                    else Gtk.InterfaceColorScheme.LIGHT
+                )
+                settings.set_property("gtk-interface-color-scheme", scheme)
+            else:
+                settings.set_property("gtk-application-prefer-dark-theme", self._prefer_dark)
+        if self.win is not None:
+            if self._prefer_dark:
+                self.win.add_css_class("clip-dark")
+            else:
+                self.win.remove_css_class("clip-dark")
+
+    def _setup_theme_watchers(self) -> None:
+        if self._theme_watchers:
+            return
+        src = Gio.SettingsSchemaSource.get_default()
+        if src is None:
+            return
+        for schema_id in (
+            "org.gnome.desktop.interface",
+            "io.elementary.settings-daemon.prefers-color-scheme",
+        ):
+            schema = src.lookup(schema_id, True)
+            if schema is not None and schema.has_key("color-scheme"):
+                with contextlib.suppress(Exception):
+                    gs = Gio.Settings.new(schema_id)
+                    gs.connect("changed::color-scheme", lambda _s, _k: self._apply_color_scheme())
+                    self._theme_watchers.append(gs)
+
+    def _load_theme_and_css(self) -> None:
+        if self._css_loaded:
+            self._apply_color_scheme()
+            return
+        self._css_loaded = True
+
+        self._apply_color_scheme()
+        self._setup_theme_watchers()
+
+        display = Gdk.Display.get_default()
+        if display is not None:
+            provider = Gtk.CssProvider()
+            provider.load_from_string(APP_CSS)
+            Gtk.StyleContext.add_provider_for_display(
+                display,
+                provider,
+                Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+            )
+
+    def _finish_toggle_close_hold(self) -> bool:
+        self._toggle_closing = False
+        self.release()
+        return GLib.SOURCE_REMOVE
+
+    def do_activate(self) -> None:
+        # Ignore duplicate activation while finishing a debounced toggle-close
+        if self._toggle_closing:
+            return
+
+        # Single-instance Win+V toggle with 550ms debounce so dual-daemon
+        # shortcut triggers (gsd-media-keys + io.elementary.settings-daemon)
+        # or held Win+V key-repeat NEVER immediately close a freshly opened popup.
+        if self.win is not None and self.win.is_visible():
+            elapsed = time.monotonic() - self._opened_at
+            if elapsed < TOGGLE_OPEN_DEBOUNCE_SEC:
+                self.win.present()
+                return
+
+            write_toggle_close_stamp()
+            self._toggle_closing = True
+            self.hold()
+            self.win.close_popup()
+            GLib.timeout_add(TOGGLE_CLOSE_HOLD_MS, self._finish_toggle_close_hold)
+            return
+
+        # Absorb twin launch arriving right after a toggle-close exited
+        if within_toggle_close_cooldown():
+            return
+        clear_toggle_close_stamp()
+
+        self._load_theme_and_css()
+        self._opened_at = time.monotonic()
+        self.win = ClipboardPopupWindow(
+            self,
+            prefer_dark=self._prefer_dark,
+            keep_open=self.keep_open,
+            no_paste=self.no_paste,
+        )
+        self.win.connect("close-request", self._on_win_closed)
+        self.win.present()
+
+    def _on_win_closed(self, _win: Gtk.Window) -> bool:
+        self.win = None
+        return False
+
+
+def main() -> int:
+    keep_open = "--keep-open" in sys.argv
+    no_paste = "--no-paste" in sys.argv
+    gtk_argv = [a for a in sys.argv if a not in ("--keep-open", "--no-paste")]
+    app = PantheonClipApp(keep_open=keep_open, no_paste=no_paste)
+    return app.run(gtk_argv)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

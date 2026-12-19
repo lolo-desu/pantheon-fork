@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- DARK SLATE-CHARCOAL DISPLAY SCREEN -->
+    <linearGradient id="go_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#3a424d"/>
+      <stop offset="0.5" stop-color="#202630"/>
+      <stop offset="1" stop-color="#12161c"/>
+    </linearGradient>
+    <radialGradient id="go_wave_ambient" gradientUnits="userSpaceOnUse" cx="76" cy="96" r="52">
+      <stop offset="0" stop-color="#9bdb4d" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#28bca3" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#12161c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- SUBTLE HORIZONTAL SCANLINE PATTERN -->
+    <pattern id="go_scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.2" fill="#000000" opacity="0.18"/>
+    </pattern>
+
+    <!-- WAVEFORM UNDERFILL & STROKE -->
+    <linearGradient id="go_wave_fill" gradientUnits="userSpaceOnUse" x1="64" y1="77" x2="64" y2="118">
+      <stop offset="0" stop-color="#9bdb4d" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#43d6b5" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#28bca3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="go_wave_stroke" gradientUnits="userSpaceOnUse" x1="12" y1="94" x2="116" y2="94">
+      <stop offset="0" stop-color="#68b723"/>
+      <stop offset="0.45" stop-color="#9bdb4d"/>
+      <stop offset="0.82" stop-color="#b9f56c"/>
+      <stop offset="1" stop-color="#43d6b5"/>
+    </linearGradient>
+
+    <!-- FROSTED-GLASS HUD OVERLAY CARD -->
+    <linearGradient id="go_card_glass" gradientUnits="userSpaceOnUse" x1="21" y1="23.5" x2="85" y2="73.5">
+      <stop offset="0" stop-color="#dce8f5" stop-opacity="0.26"/>
+      <stop offset="0.45" stop-color="#a2b8cf" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#6e86a0" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="go_card_bevel" gradientUnits="userSpaceOnUse" x1="53" y1="24" x2="53" y2="73">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.15" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="0.85" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.26"/>
+    </linearGradient>
+
+    <!-- TELEMETRY BAR GRADIENTS -->
+    <linearGradient id="go_bar_blue" gradientUnits="userSpaceOnUse" x1="33" y1="42" x2="77" y2="42">
+      <stop offset="0" stop-color="#3689e6"/>
+      <stop offset="1" stop-color="#64baff"/>
+    </linearGradient>
+    <linearGradient id="go_bar_banana" gradientUnits="userSpaceOnUse" x1="33" y1="53" x2="77" y2="53">
+      <stop offset="0" stop-color="#f9c440"/>
+      <stop offset="1" stop-color="#ffe16b"/>
+    </linearGradient>
+    <linearGradient id="go_bar_mint" gradientUnits="userSpaceOnUse" x1="33" y1="64" x2="77" y2="64">
+      <stop offset="0" stop-color="#28bca3"/>
+      <stop offset="1" stop-color="#43d6b5"/>
+    </linearGradient>
+
+    <!-- GLOW & DROP SHADOW FILTERS -->
+    <filter id="go_wave_glow" x="-15%" y="-40%" width="130%" height="180%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="go_card_sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3.2" stdDeviation="2.8" flood-color="#05080d" flood-opacity="0.68"/>
+    </filter>
+
+    <clipPath id="go_card_clip">
+      <rect x="21" y="23.5" width="64" height="50" rx="7" ry="7"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. DARK MONITOR DISPLAY, LIVE FRAMETIME WAVEFORM & FROSTED HUD OVERLAY CARD -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Dark Slate-Charcoal display base -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#go_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#go_wave_ambient)"/>
+
+    <!-- Subtle technical monitor grid -->
+    <g stroke="#7d90a3" stroke-width="0.8" opacity="0.11">
+      <line x1="12.5" y1="32.5" x2="115.5" y2="32.5"/>
+      <line x1="12.5" y1="49.5" x2="115.5" y2="49.5"/>
+      <line x1="12.5" y1="66.5" x2="115.5" y2="66.5"/>
+      <line x1="12.5" y1="83.5" x2="115.5" y2="83.5"/>
+      <line x1="12.5" y1="100.5" x2="115.5" y2="100.5"/>
+      <line x1="29.5" y1="15.5" x2="29.5" y2="118.5"/>
+      <line x1="46.5" y1="15.5" x2="46.5" y2="118.5"/>
+      <line x1="63.5" y1="15.5" x2="63.5" y2="118.5"/>
+      <line x1="80.5" y1="15.5" x2="80.5" y2="118.5"/>
+      <line x1="97.5" y1="15.5" x2="97.5" y2="118.5"/>
+    </g>
+    <!-- Subtle horizontal scanline texture -->
+    <rect x="12.5" y="15.5" width="103" height="103" fill="url(#go_scanlines)" opacity="0.55"/>
+
+    <!-- Minimal upper-right monitor live indicator pills -->
+    <g opacity="0.65">
+      <circle cx="94" cy="28.5" r="2.1" fill="#9bdb4d"/>
+      <rect x="98.5" y="27.1" width="9.5" height="2.8" rx="1.4" fill="#9eb0c2" opacity="0.55"/>
+      <rect x="92" y="34.5" width="16" height="2.2" rx="1.1" fill="#667885" opacity="0.45"/>
+    </g>
+
+    <!-- Faint secondary Blueberry baseline telemetry wave -->
+    <path d="M 12,104 L 28,103 L 38,98 L 52,102 L 66,96 L 80,101 L 96,94 L 116,97"
+          fill="none" stroke="#64baff" stroke-width="1.4" stroke-linejoin="round" opacity="0.28"/>
+
+    <!-- Glowing elementary Mint-Lime live frametime waveform trace -->
+    <!-- Area under-fill -->
+    <path d="M 12,99 L 25,98 L 32,90 L 39,96 L 49,95 L 57,85 L 64,95 L 76,94 L 85,78 L 93,93 L 103,89 L 116,91 L 116,119 L 12,119 Z"
+          fill="url(#go_wave_fill)"/>
+    <!-- Soft neon glow halo -->
+    <path d="M 12,99 L 25,98 L 32,90 L 39,96 L 49,95 L 57,85 L 64,95 L 76,94 L 85,78 L 93,93 L 103,89 L 116,91"
+          fill="none" stroke="#9bdb4d" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.42" filter="url(#go_wave_glow)"/>
+    <!-- Crisp main frametime waveform trace -->
+    <path d="M 12,99 L 25,98 L 32,90 L 39,96 L 49,95 L 57,85 L 64,95 L 76,94 L 85,78 L 93,93 L 103,89 L 116,91"
+          fill="none" stroke="url(#go_wave_stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bright specular crest highlight dot on primary spike -->
+    <circle cx="85" cy="78" r="4.8" fill="#9bdb4d" opacity="0.32" filter="url(#go_wave_glow)"/>
+    <circle cx="85" cy="78" r="2.4" fill="#e6ffb8"/>
+
+    <!-- Subtle glossy diagonal monitor glass sheen -->
+    <path d="M 62,15.5 L 115.5,15.5 L 115.5,68 Z" fill="#ffffff" opacity="0.035"/>
+
+    <!-- CRISP RAISED FROSTED-GLASS TRANSLUCENT HUD OVERLAY CARD (upper-left) -->
+    <g filter="url(#go_card_sh)">
+      <!-- Frosted dark-cool glass body -->
+      <rect x="21" y="23.5" width="64" height="50" rx="7" ry="7" fill="#1b2430" fill-opacity="0.80"/>
+      <rect x="21" y="23.5" width="64" height="50" rx="7" ry="7" fill="url(#go_card_glass)"/>
+      <!-- Frosted diagonal glass highlight sweep -->
+      <path d="M 21,23.5 L 63,23.5 L 39,73.5 L 21,73.5 Z" fill="#ffffff" opacity="0.07" clip-path="url(#go_card_clip)"/>
+
+      <!-- Sleek HUD card header strip -->
+      <g clip-path="url(#go_card_clip)">
+        <rect x="21" y="23.5" width="64" height="11.5" fill="#ffffff" opacity="0.07"/>
+        <line x1="21" y1="35" x2="85" y2="35" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8"/>
+      </g>
+      <!-- Header status dots + minimal pill title -->
+      <circle cx="27.5" cy="29.3" r="2.0" fill="#9bdb4d"/>
+      <rect x="32.5" y="27.8" width="22" height="3.0" rx="1.5" fill="#e6eff8" opacity="0.72"/>
+      <rect x="68" y="27.8" width="11" height="3.0" rx="1.5" fill="#9bdb4d" opacity="0.55"/>
+
+      <!-- 3 COLORFUL TELEMETRY PROGRESS BARS (Blueberry, Banana, Mint) -->
+      <!-- Row 1: Blueberry -->
+      <rect x="26" y="40.2" width="4.4" height="5.6" rx="1.6" fill="#64baff"/>
+      <rect x="33.5" y="40.2" width="45.5" height="5.6" rx="2.8" fill="#0c1118" fill-opacity="0.72"/>
+      <rect x="34.1" y="40.8" width="37.5" height="4.4" rx="2.2" fill="url(#go_bar_blue)"/>
+      <rect x="35.3" y="41.4" width="35.1" height="1.2" rx="0.6" fill="#cde8ff" opacity="0.72"/>
+
+      <!-- Row 2: Banana -->
+      <rect x="26" y="50.7" width="4.4" height="5.6" rx="1.6" fill="#ffe16b"/>
+      <rect x="33.5" y="50.7" width="45.5" height="5.6" rx="2.8" fill="#0c1118" fill-opacity="0.72"/>
+      <rect x="34.1" y="51.3" width="27.5" height="4.4" rx="2.2" fill="url(#go_bar_banana)"/>
+      <rect x="35.3" y="51.9" width="25.1" height="1.2" rx="0.6" fill="#fff7cc" opacity="0.78"/>
+
+      <!-- Row 3: Mint -->
+      <rect x="26" y="61.2" width="4.4" height="5.6" rx="1.6" fill="#43d6b5"/>
+      <rect x="33.5" y="61.2" width="45.5" height="5.6" rx="2.8" fill="#0c1118" fill-opacity="0.72"/>
+      <rect x="34.1" y="61.8" width="41.5" height="4.4" rx="2.2" fill="url(#go_bar_mint)"/>
+      <rect x="35.3" y="62.4" width="39.1" height="1.2" rx="0.6" fill="#c7fff0" opacity="0.75"/>
+
+      <!-- Crisp 1px frosted glass bevel & dark hairline rim -->
+      <rect x="21.8" y="24.3" width="62.4" height="48.4" rx="6.2" ry="6.2"
+            fill="none" stroke="url(#go_card_bevel)" stroke-width="1"/>
+      <rect x="21.2" y="23.7" width="63.6" height="49.6" rx="6.8" ry="6.8"
+            fill="none" stroke="#080c12" stroke-opacity="0.55" stroke-width="0.9"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.30"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.60" stroke-width="1"/>
+</svg>

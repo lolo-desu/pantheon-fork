@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- ICON-SPECIFIC GRADIENTS & FILTERS -->
+    <linearGradient id="obsidian_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#383e45"/>
+      <stop offset="0.45" stop-color="#1f2328"/>
+      <stop offset="1" stop-color="#121518"/>
+    </linearGradient>
+    <radialGradient id="screen_vignette" gradientUnits="userSpaceOnUse" cx="64" cy="36" r="76">
+      <stop offset="0" stop-color="#4e5864" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#0b0d10" stop-opacity="0.35"/>
+    </radialGradient>
+
+    <!-- LED Bar Gradients -->
+    <linearGradient id="led_lime" gradientUnits="userSpaceOnUse" x1="0" y1="26.4" x2="0" y2="31.6">
+      <stop offset="0" stop-color="#c3f277"/>
+      <stop offset="0.4" stop-color="#9bdb4d"/>
+      <stop offset="1" stop-color="#5ca818"/>
+    </linearGradient>
+    <linearGradient id="led_blue" gradientUnits="userSpaceOnUse" x1="0" y1="37.4" x2="0" y2="42.6">
+      <stop offset="0" stop-color="#99d4ff"/>
+      <stop offset="0.4" stop-color="#64baff"/>
+      <stop offset="1" stop-color="#2a78d4"/>
+    </linearGradient>
+    <linearGradient id="led_orange" gradientUnits="userSpaceOnUse" x1="0" y1="48.4" x2="0" y2="53.6">
+      <stop offset="0" stop-color="#ffc38a"/>
+      <stop offset="0.4" stop-color="#ffa154"/>
+      <stop offset="1" stop-color="#e3621a"/>
+    </linearGradient>
+    <linearGradient id="led_red" gradientUnits="userSpaceOnUse" x1="0" y1="59.4" x2="0" y2="64.6">
+      <stop offset="0" stop-color="#ff8a8a"/>
+      <stop offset="0.4" stop-color="#ed5353"/>
+      <stop offset="1" stop-color="#b81d25"/>
+    </linearGradient>
+
+    <!-- Table Header & Active Row Gradients -->
+    <linearGradient id="htop_header" gradientUnits="userSpaceOnUse" x1="64" y1="73.5" x2="64" y2="81">
+      <stop offset="0" stop-color="#43d6b5"/>
+      <stop offset="0.55" stop-color="#28bca3"/>
+      <stop offset="1" stop-color="#199680"/>
+    </linearGradient>
+    <linearGradient id="htop_active_row" gradientUnits="userSpaceOnUse" x1="64" y1="83.5" x2="64" y2="90.5">
+      <stop offset="0" stop-color="#4aa3f5" stop-opacity="0.90"/>
+      <stop offset="1" stop-color="#2673cc" stop-opacity="0.90"/>
+    </linearGradient>
+
+    <!-- Soft LED Glow Filter -->
+    <filter id="led_bloom" x="-15%" y="-80%" width="130%" height="260%">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE: DEEP CHARCOAL-OBSIDIAN TERMINAL MONITOR -->
+  <g clip-path="url(#p8_tile_clip)">
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#obsidian_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#screen_vignette)"/>
+
+    <!-- Subtle Diagonal Smoked-Glass Sheen -->
+    <path d="M 12.5,15.5 L 92,15.5 L 12.5,82 Z" fill="#ffffff" opacity="0.035"/>
+
+    <!-- UPPER HALF: 4 CRISP RECESSED CPU / RAM METER SLOTS -->
+    <!-- Geometric Cyan Channel Labels: 1, 2, 3, M (No <text> elements) -->
+    <g fill="none" stroke="#64baff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <!-- "1" -->
+      <path d="M 23.8,27.3 L 25.3,26.1 L 25.3,31.6 M 23.6,31.6 L 27.0,31.6"/>
+      <!-- "2" -->
+      <path d="M 23.4,38.1 C 23.5,37.0 26.8,37.0 26.9,38.3 C 27.0,39.7 23.4,41.3 23.4,42.5 L 27.1,42.5"/>
+      <!-- "3" -->
+      <path d="M 23.4,48.9 C 24.4,48.1 26.8,48.2 26.8,49.5 C 26.8,50.4 25.8,50.8 24.6,50.8 C 26.0,50.8 27.0,51.3 27.0,52.3 C 27.0,53.5 24.5,53.8 23.4,53.0"/>
+      <!-- "M" (RAM) -->
+      <path d="M 22.8,64.5 L 22.8,59.3 L 25.2,62.3 L 27.6,59.3 L 27.6,64.5" stroke="#8fd4ff"/>
+    </g>
+
+    <!-- Slot 1: CPU 1 (Lime — 8/10 lit) -->
+    <g>
+      <rect x="31.5" y="25.0" width="75.5" height="8.0" rx="2.3" fill="#090b0e" stroke="#000000" stroke-opacity="0.85" stroke-width="1"/>
+      <line x1="33.5" y1="33.4" x2="105.0" y2="33.4" stroke="#ffffff" stroke-opacity="0.11" stroke-width="0.9"/>
+      <!-- Soft LED Glow Aura -->
+      <rect x="34.5" y="27.2" width="56.0" height="3.6" rx="1.5" fill="#9bdb4d" opacity="0.34" filter="url(#led_bloom)"/>
+      <!-- 8 Lit Lime LED Segments -->
+      <g fill="url(#led_lime)">
+        <rect x="34.0" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="41.2" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="48.4" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="55.6" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="62.8" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="70.0" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="77.2" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="84.4" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+      <!-- Tiny Specular Glints on Lit Lime LEDs -->
+      <g fill="#ffffff" opacity="0.58">
+        <rect x="34.8" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="42.0" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="49.2" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="56.4" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="63.6" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="70.8" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="78.0" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="85.2" y="27.0" width="3.9" height="1.0" rx="0.5"/>
+      </g>
+      <!-- 2 Unlit Matrix Segments -->
+      <g fill="#191e24">
+        <rect x="91.6" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="98.8" y="26.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+    </g>
+
+    <!-- Slot 2: CPU 2 (Blueberry — 6/10 lit) -->
+    <g>
+      <rect x="31.5" y="36.0" width="75.5" height="8.0" rx="2.3" fill="#090b0e" stroke="#000000" stroke-opacity="0.85" stroke-width="1"/>
+      <line x1="33.5" y1="44.4" x2="105.0" y2="44.4" stroke="#ffffff" stroke-opacity="0.11" stroke-width="0.9"/>
+      <rect x="34.5" y="38.2" width="41.5" height="3.6" rx="1.5" fill="#64baff" opacity="0.36" filter="url(#led_bloom)"/>
+      <!-- 6 Lit Blueberry LED Segments -->
+      <g fill="url(#led_blue)">
+        <rect x="34.0" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="41.2" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="48.4" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="55.6" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="62.8" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="70.0" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+      <g fill="#ffffff" opacity="0.60">
+        <rect x="34.8" y="38.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="42.0" y="38.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="49.2" y="38.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="56.4" y="38.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="63.6" y="38.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="70.8" y="38.0" width="3.9" height="1.0" rx="0.5"/>
+      </g>
+      <g fill="#191e24">
+        <rect x="77.2" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="84.4" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="91.6" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="98.8" y="37.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+    </g>
+
+    <!-- Slot 3: CPU 3 (Orange — 9/10 lit) -->
+    <g>
+      <rect x="31.5" y="47.0" width="75.5" height="8.0" rx="2.3" fill="#090b0e" stroke="#000000" stroke-opacity="0.85" stroke-width="1"/>
+      <line x1="33.5" y1="55.4" x2="105.0" y2="55.4" stroke="#ffffff" stroke-opacity="0.11" stroke-width="0.9"/>
+      <rect x="34.5" y="49.2" width="63.0" height="3.6" rx="1.5" fill="#ffa154" opacity="0.34" filter="url(#led_bloom)"/>
+      <!-- 9 Lit Orange LED Segments -->
+      <g fill="url(#led_orange)">
+        <rect x="34.0" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="41.2" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="48.4" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="55.6" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="62.8" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="70.0" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="77.2" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="84.4" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="91.6" y="48.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+      <g fill="#ffffff" opacity="0.56">
+        <rect x="34.8" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="42.0" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="49.2" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="56.4" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="63.6" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="70.8" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="78.0" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="85.2" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="92.4" y="49.0" width="3.9" height="1.0" rx="0.5"/>
+      </g>
+      <rect x="98.8" y="48.5" width="5.5" height="5.0" rx="1.0" fill="#191e24"/>
+    </g>
+
+    <!-- Slot 4: RAM (Strawberry — 5/10 lit) -->
+    <g>
+      <rect x="31.5" y="58.0" width="75.5" height="8.0" rx="2.3" fill="#090b0e" stroke="#000000" stroke-opacity="0.85" stroke-width="1"/>
+      <line x1="33.5" y1="66.4" x2="105.0" y2="66.4" stroke="#ffffff" stroke-opacity="0.11" stroke-width="0.9"/>
+      <rect x="34.5" y="60.2" width="34.0" height="3.6" rx="1.5" fill="#ed5353" opacity="0.38" filter="url(#led_bloom)"/>
+      <!-- 5 Lit Strawberry LED Segments -->
+      <g fill="url(#led_red)">
+        <rect x="34.0" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="41.2" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="48.4" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="55.6" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="62.8" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+      <g fill="#ffffff" opacity="0.52">
+        <rect x="34.8" y="60.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="42.0" y="60.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="49.2" y="60.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="56.4" y="60.0" width="3.9" height="1.0" rx="0.5"/>
+        <rect x="63.6" y="60.0" width="3.9" height="1.0" rx="0.5"/>
+      </g>
+      <g fill="#191e24">
+        <rect x="70.0" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="77.2" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="84.4" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="91.6" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+        <rect x="98.8" y="59.5" width="5.5" height="5.0" rx="1.0"/>
+      </g>
+    </g>
+
+    <!-- Subtle Recessed Divider Groove -->
+    <line x1="21" y1="69.6" x2="107" y2="69.6" stroke="#080a0d" stroke-width="1"/>
+    <line x1="21" y1="70.6" x2="107" y2="70.6" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- LOWER HALF: STYLIZED MONOSPACE TABLE HEADER + PROCESS ROWS -->
+    <!-- Mint-Emerald Table Header Bar -->
+    <g>
+      <rect x="21" y="73.5" width="86" height="7.5" rx="1.8" fill="url(#htop_header)" stroke="#093d33" stroke-opacity="0.6" stroke-width="0.7"/>
+      <line x1="22.5" y1="74.3" x2="105.5" y2="74.3" stroke="#ffffff" stroke-opacity="0.38" stroke-width="0.8"/>
+      <!-- Monospace Header Column Glyphs (PID, CPU%, MEM%, COMMAND) -->
+      <g fill="#0c2620" opacity="0.85">
+        <rect x="24.5" y="76.0" width="10.5" height="2.6" rx="0.8"/>
+        <rect x="39.5" y="76.0" width="11.0" height="2.6" rx="0.8"/>
+        <rect x="55.0" y="76.0" width="11.0" height="2.6" rx="0.8"/>
+        <rect x="71.0" y="76.0" width="24.0" height="2.6" rx="0.8"/>
+      </g>
+    </g>
+
+    <!-- Process Row 1 (Active Selected Row — Blueberry Highlight) -->
+    <g>
+      <rect x="21" y="83.5" width="86" height="6.8" rx="1.5" fill="url(#htop_active_row)"/>
+      <line x1="22.2" y1="84.2" x2="105.8" y2="84.2" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.7"/>
+      <rect x="24.5" y="85.6" width="9.5" height="2.5" rx="0.8" fill="#d9efff"/>
+      <rect x="39.5" y="85.6" width="10.0" height="2.5" rx="0.8" fill="#ffffff"/>
+      <rect x="55.0" y="85.6" width="8.5" height="2.5" rx="0.8" fill="#e6f5ff"/>
+      <rect x="71.0" y="85.6" width="28.0" height="2.5" rx="0.8" fill="#ffffff"/>
+    </g>
+
+    <!-- Process Row 2 -->
+    <g>
+      <rect x="24.5" y="93.0" width="9.0" height="2.4" rx="0.8" fill="#778594"/>
+      <rect x="39.5" y="93.0" width="9.5" height="2.4" rx="0.8" fill="#9bdb4d"/>
+      <rect x="55.0" y="93.0" width="7.5" height="2.4" rx="0.8" fill="#64baff"/>
+      <rect x="71.0" y="93.0" width="21.0" height="2.4" rx="0.8" fill="#c9d3dc"/>
+      <rect x="94.5" y="93.0" width="9.0" height="2.4" rx="0.8" fill="#5e6b78"/>
+    </g>
+
+    <!-- Process Row 3 -->
+    <g>
+      <rect x="24.5" y="99.6" width="10.0" height="2.4" rx="0.8" fill="#6b7885"/>
+      <rect x="39.5" y="99.6" width="8.0" height="2.4" rx="0.8" fill="#ffa154"/>
+      <rect x="55.0" y="99.6" width="9.0" height="2.4" rx="0.8" fill="#8998a6"/>
+      <rect x="71.0" y="99.6" width="25.5" height="2.4" rx="0.8" fill="#b4bfc9"/>
+    </g>
+
+    <!-- Process Row 4 -->
+    <g>
+      <rect x="24.5" y="106.2" width="8.5" height="2.4" rx="0.8" fill="#5d6a76"/>
+      <rect x="39.5" y="106.2" width="7.0" height="2.4" rx="0.8" fill="#ed5353"/>
+      <rect x="55.0" y="106.2" width="6.5" height="2.4" rx="0.8" fill="#74828f"/>
+      <rect x="71.0" y="106.2" width="16.5" height="2.4" rx="0.8" fill="#96a3b0"/>
+      <!-- Crisp Terminal Cursor Accent -->
+      <rect x="90.0" y="105.6" width="3.8" height="3.6" rx="0.6" fill="#9bdb4d" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.30"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.60" stroke-width="1"/>
+</svg>

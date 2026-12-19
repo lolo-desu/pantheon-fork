@@ -1,0 +1,27 @@
+/*
+ * Unified 10px window corner radius for GTK3 CSD & mutter-x11-frames SSD
+ * Matches gala-rounded-corners (radius=10px) and GTK4/libadwaita.
+ */
+
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.popup):not(.tooltip) decoration {
+    border-radius: 10px;
+}
+
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.popup):not(.tooltip) .titlebar,
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-bottom):not(.tiled-left):not(.tiled-right):not(.popup):not(.tooltip) headerbar,
+.ssd headerbar {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+window.maximized decoration,
+window.maximized .titlebar,
+window.maximized headerbar,
+window.fullscreen decoration,
+window.tiled decoration,
+window.tiled-left decoration,
+window.tiled-right decoration,
+window.tiled-top decoration,
+window.tiled-bottom decoration {
+    border-radius: 0;
+}

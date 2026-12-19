@@ -1,0 +1,78 @@
+# Dutch translations for extra package.
+# Copyright (C) 2019 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2019.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-02-07 11:05+0000\n"
+"PO-Revision-Date: 2024-08-16 14:16+0000\n"
+"Last-Translator: DutchVipperloid <svenroelof@e.email>\n"
+"Language-Team: Dutch <https://l10n.elementary.io/projects/wingpanel/"
+"wingpanel-extra/nl/>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.6.2\n"
+
+#: data/wingpanel.desktop.in:3 data/wingpanel.metainfo.xml.in:8
+msgid "Wingpanel"
+msgstr "Vleugelpaneel"
+
+#: data/wingpanel.desktop.in:4 data/wingpanel.metainfo.xml.in:9
+msgid "Top panel that holds indicators and the applications menu"
+msgstr "Bovenste paneel met de indicatoren en het applicatiemenu"
+
+#: data/wingpanel.metainfo.xml.in:11
+msgid ""
+"The extensible top panel for Pantheon. Wingpanel is an empty container that "
+"accepts indicators as extensions, including the applications menu."
+msgstr ""
+"Het uitbreidbare toppaneel voor Pantheon. Wingpanel is een lege container "
+"die indicatoren accepteert als uitbreidingen, inclusief het applicaties menu."
+
+#: data/wingpanel.metainfo.xml.in:33
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/wingpanel.metainfo.xml.in:41 data/wingpanel.metainfo.xml.in:50
+#: data/wingpanel.metainfo.xml.in:63 data/wingpanel.metainfo.xml.in:80
+#: data/wingpanel.metainfo.xml.in:92
+msgid "Improvements:"
+msgstr "Verbeteringen:"
+
+#: data/wingpanel.metainfo.xml.in:43 data/wingpanel.metainfo.xml.in:53
+#: data/wingpanel.metainfo.xml.in:65 data/wingpanel.metainfo.xml.in:82
+#: data/wingpanel.metainfo.xml.in:96
+msgid "Updated translations"
+msgstr "Bijgewerkte vertalingen"
+
+#: data/wingpanel.metainfo.xml.in:52
+msgid "Fix incorrect scale factor in some sessions"
+msgstr ""
+
+#: data/wingpanel.metainfo.xml.in:94
+msgid "Always use elementary visual resources"
+msgstr "Gebruik altijd elementary visuele hulpbronnen"
+
+#: data/wingpanel.metainfo.xml.in:95
+msgid "Esc to close popovers"
+msgstr "Esc om popovers te sluiten"
+
+#~ msgid "Fallback to maximized style if window manager is unavailable"
+#~ msgstr ""
+#~ "Val terug op gemaximaliseerde stijl als de window manager niet "
+#~ "beschikbaar is"
+
+#~ msgid "Listen to smooth scroll events"
+#~ msgstr "Luister naar vloeiend scrollen gebeurtenissen"
+
+#~ msgid "Fix startup delay on the greeter"
+#~ msgstr "Fix opstartvertraging op de greeter"
+
+#~ msgid "io.elementary.wingpanel"
+#~ msgstr "io.elementary.wingpanel"

@@ -1,0 +1,120 @@
+# Dutch translations for extra package.
+# Copyright (C) 2019 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2019.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:25+0000\n"
+"PO-Revision-Date: 2026-12-11 20:05+0000\n"
+"Last-Translator: Automatic translation add-on <noreply-addon-"
+"autotranslate@weblate.org>\n"
+"Language-Team: Dutch <https://l10n.elementaryos.org/projects/wingpanel/"
+"indicator-sound-extra/nl/>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.5\n"
+
+#: data/sound.metainfo.xml.in:11
+msgid "Sound Indicator"
+msgstr "Geluid indicator"
+
+#: data/sound.metainfo.xml.in:12
+msgid ""
+"Adjust speaker and microphone volume or see Now Playing information and "
+"media controls"
+msgstr ""
+"Pas het volume van de speakers en microfoon aan, zie informatie over het "
+"huidige nummer en bedien media"
+
+#: data/sound.metainfo.xml.in:28
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/sound.metainfo.xml.in:36
+msgid "Minor updates:"
+msgstr "Kleine updates:"
+
+#: data/sound.metainfo.xml.in:38 data/sound.metainfo.xml.in:52
+#: data/sound.metainfo.xml.in:65 data/sound.metainfo.xml.in:77
+#: data/sound.metainfo.xml.in:89 data/sound.metainfo.xml.in:106
+#: data/sound.metainfo.xml.in:123 data/sound.metainfo.xml.in:133
+#: data/sound.metainfo.xml.in:149
+msgid "Updated translations"
+msgstr "Bijgewerkte vertalingen"
+
+#: data/sound.metainfo.xml.in:50 data/sound.metainfo.xml.in:62
+#: data/sound.metainfo.xml.in:75 data/sound.metainfo.xml.in:87
+#: data/sound.metainfo.xml.in:102 data/sound.metainfo.xml.in:117
+#: data/sound.metainfo.xml.in:130 data/sound.metainfo.xml.in:144
+msgid "Minor updates"
+msgstr "Kleine updates"
+
+#: data/sound.metainfo.xml.in:64
+msgid "Use a toggle button for muting devices instead of a switch"
+msgstr ""
+"Gebruik een schakelknop om apparaten te dempen in plaats van een schakelaar"
+
+#: data/sound.metainfo.xml.in:104
+msgid "Use circle buttons for playback controls"
+msgstr "Gebruik ronde knoppen voor de afspeelbediening"
+
+#: data/sound.metainfo.xml.in:105
+msgid "Middle-clicking the microphone indicator no longer mutes monitors"
+msgstr ""
+"Met de middelste muisknop klikken op de microfoonindicator dempt niet langer "
+"de monitors"
+
+#: data/sound.metainfo.xml.in:119
+msgid "Use device form factor when available to assign more accurate icons"
+msgstr "Gebruik apparaat vormfactor om accuratere iconen toe te wijzen"
+
+#: data/sound.metainfo.xml.in:120
+msgid "Provide a fallback device icon when none is available"
+msgstr ""
+"Geef alternatief pictogram op voor het apparaat als er geen beschikbaar is"
+
+#: data/sound.metainfo.xml.in:121
+msgid "Fix missing switch animations"
+msgstr "Herstel ontbrekende schakelanimaties"
+
+#: data/sound.metainfo.xml.in:122
+msgid "Use the volume step value from GNOME Settings Daemon"
+msgstr "Gebruik de volumestapwaarde van de GNOME-instellingendaemon"
+
+#: data/sound.metainfo.xml.in:132
+msgid "Show more specific icons for different types of devices"
+msgstr "Toon meer specifieke pictogrammen voor verschillende typen apparaten"
+
+#: data/sound.metainfo.xml.in:140
+msgid "New features"
+msgstr "Nieuwe functies"
+
+#: data/sound.metainfo.xml.in:142
+msgid "select specific input and output devices"
+msgstr "Selecteer specifieke invoer- en uitvoerapparaten"
+
+#: data/sound.metainfo.xml.in:146
+msgid "Hide temporary audio players when they stop"
+msgstr "Verberg tijdelijke audiospelers als ze stoppen"
+
+#: data/sound.metainfo.xml.in:147
+msgid "Add a tooltip on hover"
+msgstr "Voeg een tooltip toe als de muis er overheen gaat"
+
+#: data/sound.metainfo.xml.in:148
+msgid "Minor visual improvements"
+msgstr "Kleine visuele verbeteringen"
+
+#~ msgid "Correctly show \"Unknown Artist\" when artist info isn't available"
+#~ msgstr ""
+#~ "Toon “onbekende artiest” als er geen informatie beschikbaar is over de "
+#~ "artiest"
+
+#~ msgid "Performance improvements"
+#~ msgstr "Prestatieverbeteringen"

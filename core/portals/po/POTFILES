@@ -1,0 +1,14 @@
+src/XdgDesktopPortalPantheon.vala
+src/ExternalWindow.vala
+src/Access/Portal.vala
+src/Access/Dialog.vala
+src/Account/Dialog.vala
+src/Account/Portal.vala
+src/AppChooser/Portal.vala
+src/AppChooser/Dialog.vala
+src/AppChooser/AppButton.vala
+src/Background/NotificationRequest.vala
+src/Background/Portal.vala
+src/ScreenCast/Dialog.vala
+src/ScreenCast/MonitorTracker/Interface.vala
+src/Screenshot/SetupDialog.vala

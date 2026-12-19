@@ -1,0 +1,86 @@
+# Turkish translations for extra package.
+# Copyright (C) 2020 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2020.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-05 17:49+0000\n"
+"PO-Revision-Date: 2024-09-21 10:16+0000\n"
+"Last-Translator: Sinan Decron <sinanveyasinan@gmail.com>\n"
+"Language-Team: Turkish <https://l10n.elementary.io/projects/desktop/"
+"notifications-extra/tr/>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.6.2\n"
+
+#: data/notifications.metainfo.xml.in:10
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#: data/notifications.metainfo.xml.in:11
+msgid "Notification bubbles and sounds for the desktop"
+msgstr ""
+"Güvenli olmayan yapıştırma iletişim kutularında metnin ayrıntılarını göster"
+
+#: data/notifications.metainfo.xml.in:13
+msgid "A notification server for Pantheon"
+msgstr "Pantheon için bir bildirim sunucusu"
+
+#: data/notifications.metainfo.xml.in:30
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/notifications.metainfo.xml.in:38 data/notifications.metainfo.xml.in:50
+#: data/notifications.metainfo.xml.in:63 data/notifications.metainfo.xml.in:78
+#: data/notifications.metainfo.xml.in:92 data/notifications.metainfo.xml.in:101
+msgid "Minor Updates:"
+msgstr "Küçük güncellemeler:"
+
+#: data/notifications.metainfo.xml.in:40 data/notifications.metainfo.xml.in:52
+#: data/notifications.metainfo.xml.in:65 data/notifications.metainfo.xml.in:80
+#: data/notifications.metainfo.xml.in:94 data/notifications.metainfo.xml.in:104
+msgid "Updated translations"
+msgstr "Çeviriler güncellendi"
+
+#: data/notifications.metainfo.xml.in:62
+msgid "Block GSD \"Automatic Suspend\" notifications"
+msgstr "GSD \"Otomatik Askıya Alma\" bildirimlerini engelle"
+
+#: data/notifications.metainfo.xml.in:77
+msgid ""
+"Increase sound and brightness notifications width to match other "
+"notifications"
+msgstr ""
+"Diğer bildirimlerle eşleşmesi için ses ve parlaklık bildirimlerinin "
+"genişliğini arttır"
+
+#: data/notifications.metainfo.xml.in:103
+msgid "Fix missing icon when set from icon name"
+msgstr "Simge adından ayarlandığında eksik simgeyi düzelt"
+
+#~ msgid "Performance improvements"
+#~ msgstr "Performans iyileştirmeleri"
+
+#~ msgid "Complete rewrite:"
+#~ msgstr "Tamamen yeniden yazıldı:"
+
+#~ msgid "Support the dark style"
+#~ msgstr "Koyu renk tema desteği eklendi"
+
+#~ msgid "Action buttons"
+#~ msgstr "Eylem düğmeleri eklendi"
+
+#~ msgid "Optional badge icons"
+#~ msgstr "İsteğe bağlı rozet simgeleri eklendi"
+
+#~ msgid "Automatically badge images with app icons"
+#~ msgstr "Uygulama simgeleriyle görüntüleri otomatik olarak rozetleyin"
+
+#~ msgid "Swipe away to dismiss"
+#~ msgstr "Kapatmak için kaydırma hareketleri eklendi"

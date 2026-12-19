@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.48"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- SLEEK METALLIC BLUE-CYAN TILE BASE (NETEASE UU REMOTE) -->
+    <linearGradient id="uuyc_bg" gradientUnits="userSpaceOnUse" x1="20" y1="15.5" x2="108" y2="118.5">
+      <stop offset="0" stop-color="#30b8ff"/>
+      <stop offset="0.28" stop-color="#1a7cf5"/>
+      <stop offset="0.72" stop-color="#0f4cc4"/>
+      <stop offset="1" stop-color="#0a2d82"/>
+    </linearGradient>
+    <radialGradient id="uuyc_top_sheen" gradientUnits="userSpaceOnUse" cx="56" cy="24" r="68">
+      <stop offset="0" stop-color="#c4f4ff" stop-opacity="0.42"/>
+      <stop offset="0.5" stop-color="#48c8ff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0a2d82" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="uuyc_aura" gradientUnits="userSpaceOnUse" cx="64" cy="66" r="42">
+      <stop offset="0" stop-color="#7ef2ff" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#22a6ff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0a2d82" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="uuyc_wing_fill" gradientUnits="userSpaceOnUse" x1="64" y1="36" x2="64" y2="96">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e4f7ff"/>
+      <stop offset="1" stop-color="#a8e2ff"/>
+    </linearGradient>
+    <linearGradient id="uuyc_accent_fill" gradientUnits="userSpaceOnUse" x1="36" y1="42" x2="92" y2="92">
+      <stop offset="0" stop-color="#7efbff"/>
+      <stop offset="1" stop-color="#24c8ff"/>
+    </linearGradient>
+    <filter id="uuyc_shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="#04194a" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+
+  <!-- 1. PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & UU REMOTE BUTTERFLY EMBLEM -->
+  <g clip-path="url(#p8_tile_clip)">
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#uuyc_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#uuyc_top_sheen)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#uuyc_aura)"/>
+
+    <!-- Subtle Metallic Diagonal Glint -->
+    <path d="M 12.5,38 L 96,15.5 L 115.5,15.5 L 115.5,34 L 12.5,64 Z" fill="#ffffff" opacity="0.06"/>
+    <!-- Subtle Remote Signal Arcs -->
+    <circle cx="64" cy="67" r="37" fill="none" stroke="#a6ecff" stroke-opacity="0.14" stroke-width="1.2"/>
+    <circle cx="64" cy="67" r="47" fill="none" stroke="#a6ecff" stroke-opacity="0.08" stroke-width="1.0"/>
+
+    <!-- Sculpted Twin UU Butterfly Emblem -->
+    <g filter="url(#uuyc_shadow)">
+      <!-- Left Sweeping Butterfly Wing / U-loop -->
+      <path fill="url(#uuyc_wing_fill)"
+            d="M 30.5,43.5 C 30.5,39.2 35.2,37.2 39.2,40.0 L 58.6,53.8 C 61.5,55.9 62.6,58.6 62.6,62.4 V 74.8 C 62.6,85.2 54.4,92.8 44.4,92.8 C 35.4,92.8 29.2,86.4 29.2,77.0 V 47.0 C 29.2,45.2 29.6,44.2 30.5,43.5 Z
+               M 39.2,52.8 V 75.8 C 39.2,79.8 41.8,82.6 45.4,82.6 C 49.4,82.6 52.6,79.2 52.6,74.8 V 63.6 C 52.6,61.8 51.8,60.6 50.2,59.4 L 39.2,52.8 Z"
+            fill-rule="evenodd"/>
+      <!-- Right Sweeping Butterfly Wing / U-loop -->
+      <path fill="url(#uuyc_wing_fill)"
+            d="M 97.5,43.5 C 97.5,39.2 92.8,37.2 88.8,40.0 L 69.4,53.8 C 66.5,55.9 65.4,58.6 65.4,62.4 V 74.8 C 65.4,85.2 73.6,92.8 83.6,92.8 C 92.6,92.8 98.8,86.4 98.8,77.0 V 47.0 C 98.8,45.2 98.4,44.2 97.5,43.5 Z
+               M 88.8,52.8 V 75.8 C 88.8,79.8 86.2,82.6 82.6,82.6 C 78.6,82.6 75.4,79.2 75.4,74.8 V 63.6 C 75.4,61.8 76.2,60.6 77.8,59.4 L 88.8,52.8 Z"
+            fill-rule="evenodd"/>
+      <!-- Luminous Cyan Core Link (Remote Bridge Diamond) -->
+      <path fill="url(#uuyc_accent_fill)"
+            d="M 64,59.5 L 69.5,67.0 L 64,74.5 L 58.5,67.0 Z"/>
+    </g>
+  </g>
+
+  <!-- 3. NATIVE 1PX INNER BEVEL & CRISP OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.56"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#06215a" stroke-opacity="0.62" stroke-width="1"/>
+</svg>

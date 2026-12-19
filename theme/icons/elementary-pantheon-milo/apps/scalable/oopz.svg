@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.44"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.60"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- SATIN OBSIDIAN-CHARCOAL TILE BASE (FAITHFUL TO OOPZ #121212/#202020 PALETTE) -->
+    <linearGradient id="oopz_tile_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#31343a"/>
+      <stop offset="0.24" stop-color="#222529"/>
+      <stop offset="0.68" stop-color="#15171a"/>
+      <stop offset="1" stop-color="#0d0e10"/>
+    </linearGradient>
+    <!-- SUBTLE COOL-NEUTRAL TOP STUDIO SHEEN -->
+    <radialGradient id="oopz_top_sheen" gradientUnits="userSpaceOnUse" cx="64" cy="20" r="64">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.11"/>
+      <stop offset="0.52" stop-color="#d8e4ec" stop-opacity="0.035"/>
+      <stop offset="1" stop-color="#0d0e10" stop-opacity="0"/>
+    </radialGradient>
+    <!-- SOFT STUDIO BACKLIGHT BEHIND WORDMARK -->
+    <radialGradient id="oopz_word_aura" gradientUnits="userSpaceOnUse" cx="60" cy="66" r="46">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.065"/>
+      <stop offset="0.6" stop-color="#a8b4c0" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#0d0e10" stop-opacity="0"/>
+    </radialGradient>
+    <!-- PRECISION LOCALIZED NEON-LIME LED BACKLIGHT BEHIND SIGNATURE DOT -->
+    <radialGradient id="oopz_dot_aura" gradientUnits="userSpaceOnUse" cx="101.7" cy="72.4" r="17">
+      <stop offset="0" stop-color="#89ff2d" stop-opacity="0.28"/>
+      <stop offset="0.38" stop-color="#68de0c" stop-opacity="0.10"/>
+      <stop offset="0.72" stop-color="#48b800" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#0d0e10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- EXACT OFFICIAL OOPZ WORDMARK PATHS (FROM staticcdn.oopz.cn/images/logo_da.svg, 306x109 local space) -->
+    <path id="oopz_g_o1" fill-rule="evenodd" clip-rule="evenodd"
+          d="M0 40.8152C0 32.1338 2.73098 24.0933 7.37683 17.5137H28.0598C19.6976 21.8935 13.9881 30.6844 13.9881 40.8152C13.9881 55.3184 25.6895 67.0755 40.1239 67.0755C54.5583 67.0755 66.2596 55.3184 66.2596 40.8152C66.2596 30.6844 60.5502 21.8935 52.188 17.5137H72.8709C77.5168 24.0933 80.2478 32.1338 80.2478 40.8152C80.2478 63.0806 62.2837 81.1304 40.1239 81.1304C17.9641 81.1304 0 63.0806 0 40.8152ZM50.799 16.8381V1.94249C47.4 1.00223 43.8203 0.5 40.1239 0.5C36.4275 0.5 32.8478 1.00223 29.4487 1.94249V16.8381C32.7081 15.3709 36.3212 14.5548 40.1239 14.5548C43.9266 14.5548 47.5397 15.3709 50.799 16.8381Z"/>
+    <path id="oopz_g_o2" fill-rule="evenodd" clip-rule="evenodd"
+          d="M99.1257 49.3217C99.1257 60.3523 108.025 69.2944 119.004 69.2944C129.982 69.2944 138.881 60.3523 138.881 49.3217C138.881 38.2911 129.982 29.3491 119.004 29.3491C108.025 29.3491 99.1257 38.2911 99.1257 49.3217ZM119.004 17.5134C101.52 17.5134 87.3462 31.7545 87.3462 49.3217C87.3462 66.889 101.52 81.13 119.004 81.13C136.487 81.13 150.661 66.889 150.661 49.3217C150.661 31.7545 136.487 17.5134 119.004 17.5134Z"/>
+    <path id="oopz_g_p"
+          d="M189.417 68.5547C199.988 68.5547 208.558 59.9438 208.558 49.3217C208.558 38.6997 199.988 30.0888 189.417 30.0888C178.845 30.0888 170.275 38.6997 170.275 50.0615V108.5H157.759V50.0615C157.759 31.0148 171.933 17.5134 189.417 17.5134C206.901 17.5134 221.074 31.7545 221.074 49.3217C221.074 66.889 206.901 81.13 189.417 81.13V68.5547Z"/>
+    <path id="oopz_g_z1" fill-rule="evenodd" clip-rule="evenodd"
+          d="M276.352 29.519H231.293V18.7292H276.352C286.203 18.7292 291.134 30.6984 284.165 37.6939L265.39 56.5401L257.801 48.907L276.575 30.0608C276.637 29.999 276.659 29.9596 276.665 29.9478C276.671 29.9345 276.675 29.9246 276.677 29.913C276.682 29.8841 276.683 29.8109 276.644 29.7149C276.604 29.619 276.551 29.5685 276.528 29.5516C276.518 29.5448 276.509 29.54 276.495 29.5354C276.482 29.5314 276.439 29.519 276.352 29.519Z"/>
+    <path id="oopz_g_z2" fill-rule="evenodd" clip-rule="evenodd"
+          d="M239.248 68.2943H284.307V79.084H239.248C229.397 79.084 224.467 67.1148 231.436 60.1193L250.21 41.2731L257.8 48.9062L239.025 67.7524C238.964 67.8143 238.942 67.8536 238.936 67.8655C238.929 67.8787 238.926 67.8886 238.924 67.9003C238.919 67.9291 238.917 68.0023 238.957 68.0983C238.996 68.1943 239.049 68.2447 239.073 68.2616C239.082 68.2684 239.091 68.2733 239.106 68.2778C239.118 68.2819 239.161 68.2943 239.248 68.2943Z"/>
+
+    <clipPath id="oopz_word_clip">
+      <use href="#oopz_g_o1"/>
+      <use href="#oopz_g_o2"/>
+      <use href="#oopz_g_p"/>
+      <use href="#oopz_g_z1"/>
+      <use href="#oopz_g_z2"/>
+    </clipPath>
+
+    <!-- PEARL-SATIN WHITE MATERIAL GRADIENT (IN LOCAL 0..109 WORDMARK COORDINATE SPACE) -->
+    <linearGradient id="oopz_word_fill" gradientUnits="userSpaceOnUse" x1="144" y1="0.5" x2="144" y2="108.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.46" stop-color="#f6f8fb"/>
+      <stop offset="0.80" stop-color="#e7ebf2"/>
+      <stop offset="1" stop-color="#d8dee8"/>
+    </linearGradient>
+    <!-- CRISP INSET TOP BEVEL SPECULAR (IN LOCAL 0..109 COORDINATE SPACE) -->
+    <linearGradient id="oopz_word_rim" gradientUnits="userSpaceOnUse" x1="144" y1="0.5" x2="144" y2="84.0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="0.52" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- LUMINOUS NEON-LIME STATUS DOT (FAITHFUL TO OOPZ #89FF2D -> #68DE0C) -->
+    <radialGradient id="oopz_dot_fill" gradientUnits="userSpaceOnUse" cx="101.2" cy="71.6" fx="101.0" fy="71.4" r="2.8">
+      <stop offset="0" stop-color="#c6ff7a"/>
+      <stop offset="0.32" stop-color="#89ff2d"/>
+      <stop offset="0.76" stop-color="#68de0c"/>
+      <stop offset="1" stop-color="#48a800"/>
+    </radialGradient>
+
+    <!-- TACTILE DROP SHADOWS -->
+    <filter id="oopz_word_shadow" x="-14%" y="-28%" width="128%" height="164%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.0" flood-color="#000000" flood-opacity="0.72"/>
+      <feDropShadow dx="0" dy="0.8" stdDeviation="0.5" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    <filter id="oopz_dot_shadow" x="-160%" y="-160%" width="420%" height="420%">
+      <feDropShadow dx="0" dy="1.3" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="2.1" flood-color="#80f524" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW (baseline y=118.0, alpha [91,49,21,13,4]) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & SEMI-SKEUOMORPHIC OOPZ ARTWORK (x=12.5, y=15.5, w=103, h=103, rx=10) -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Satin Obsidian-Charcoal Surface -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#oopz_tile_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#oopz_top_sheen)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#oopz_word_aura)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#oopz_dot_aura)"/>
+
+    <!-- Ultra-Subtle Acoustic / Voice-Wave Concentric Rings Centered on Headset 'o' -->
+    <circle cx="35.1" cy="64.0" r="26" fill="none" stroke="#ffffff" stroke-opacity="0.042" stroke-width="0.9"/>
+    <circle cx="35.1" cy="64.0" r="41" fill="none" stroke="#ffffff" stroke-opacity="0.028" stroke-width="0.9"/>
+    <circle cx="35.1" cy="64.0" r="56" fill="none" stroke="#89ff2d" stroke-opacity="0.022" stroke-width="0.9"/>
+
+    <!-- Sculpted Pearl-White OOPZ Wordmark (centered at x=64.0, optical y=66.2) -->
+    <g filter="url(#oopz_word_shadow)">
+      <g transform="translate(24.83, 53.56) scale(0.256)" fill="url(#oopz_word_fill)">
+        <use href="#oopz_g_o1"/>
+        <use href="#oopz_g_o2"/>
+        <use href="#oopz_g_p"/>
+        <use href="#oopz_g_z1"/>
+        <use href="#oopz_g_z2"/>
+      </g>
+    </g>
+
+    <!-- Clipped Internal Top Specular Bevel & Delicate Outer Contour -->
+    <g transform="translate(24.83, 53.56) scale(0.256)">
+      <g clip-path="url(#oopz_word_clip)">
+        <g fill="none" stroke="url(#oopz_word_rim)" stroke-width="3.2" transform="translate(0, 1.5)">
+          <use href="#oopz_g_o1"/>
+          <use href="#oopz_g_o2"/>
+          <use href="#oopz_g_p"/>
+          <use href="#oopz_g_z1"/>
+          <use href="#oopz_g_z2"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#000000" stroke-opacity="0.22" stroke-width="1.6">
+        <use href="#oopz_g_o1"/>
+        <use href="#oopz_g_o2"/>
+        <use href="#oopz_g_p"/>
+        <use href="#oopz_g_z1"/>
+        <use href="#oopz_g_z2"/>
+      </g>
+    </g>
+
+    <!-- Signature Luminous Neon-Lime Status Dot ('.') -->
+    <g filter="url(#oopz_dot_shadow)">
+      <circle cx="101.70" cy="72.42" r="1.85" fill="url(#oopz_dot_fill)"/>
+    </g>
+    <!-- Glossy Top-Left Specular Bead Highlight & Crisp Rim on Dot -->
+    <ellipse cx="101.18" cy="71.78" rx="0.62" ry="0.46" transform="rotate(-24 101.18 71.78)"
+             fill="#f2ffdc" opacity="0.82"/>
+    <circle cx="101.70" cy="72.42" r="1.85" fill="none" stroke="#1e4d00" stroke-opacity="0.42" stroke-width="0.45"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1.25" opacity="0.68"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#808a96" stroke-opacity="0.48" stroke-width="1"/>
+</svg>

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pantheon Plus
+Name[zh_CN]=Pantheon Plus 桌面增强
+GenericName=Desktop Enhancement Settings
+GenericName[zh_CN]=Pantheon 桌面增强设置
+Comment=Configure Pantheon Plus plugins, rounded corners, Wingpanel, Dock, input, and appearance
+Comment[zh_CN]=管理 Pantheon Plus 圆角插件、顶栏与 Dock 联动、输入法与外观增强
+Exec=pantheon-plus
+Icon=pantheon-plus
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=Pantheon;Gala;Wingpanel;Dock;Rounded Corners;Settings;桌面增强;圆角;顶栏;
+StartupNotify=true
+StartupWMClass=io.github.milo.pantheon-plus

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- TILE BACKGROUND & OPTICAL STUDIO GLOW -->
+    <linearGradient id="ls_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#28456e"/>
+      <stop offset="0.52" stop-color="#182c4d"/>
+      <stop offset="1" stop-color="#0d1930"/>
+    </linearGradient>
+    <radialGradient id="ls_glow" gradientUnits="userSpaceOnUse" cx="62" cy="64" r="54">
+      <stop offset="0" stop-color="#43d6b5" stop-opacity="0.24"/>
+      <stop offset="0.48" stop-color="#64baff" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#0d1930" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- BACK GHOSTED CYAN GLASS FRAME -->
+    <linearGradient id="ls_f1_fill" gradientUnits="userSpaceOnUse" x1="22" y1="34" x2="72" y2="78">
+      <stop offset="0" stop-color="#9adfff" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#3689e6" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#28bca3" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="ls_f1_stroke" gradientUnits="userSpaceOnUse" x1="22" y1="34" x2="72" y2="78">
+      <stop offset="0" stop-color="#bfe9ff" stop-opacity="0.80"/>
+      <stop offset="1" stop-color="#43d6b5" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- MIDDLE TRANSLUCENT GLOWING MINT-BLUE INTERPOLATED FRAME -->
+    <linearGradient id="ls_f2_fill" gradientUnits="userSpaceOnUse" x1="38" y1="44" x2="88" y2="88">
+      <stop offset="0" stop-color="#5cead0" stop-opacity="0.88"/>
+      <stop offset="0.5" stop-color="#28bca3" stop-opacity="0.80"/>
+      <stop offset="1" stop-color="#2773d6" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="ls_f2_sheen" gradientUnits="userSpaceOnUse" x1="38" y1="44" x2="74" y2="80">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.48"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ls_f2_bevel" gradientUnits="userSpaceOnUse" x1="63" y1="45" x2="63" y2="87">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="0.2" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#a8fff0" stop-opacity="0.40"/>
+    </linearGradient>
+
+    <!-- SPEED TRAIL GRADIENT -->
+    <linearGradient id="ls_trail" gradientUnits="userSpaceOnUse" x1="24" y1="56" x2="62" y2="56">
+      <stop offset="0" stop-color="#43d6b5" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#64f0d8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <!-- FRONT PEARL-WHITE BEVELED FRAME -->
+    <linearGradient id="ls_f3_fill" gradientUnits="userSpaceOnUse" x1="79" y1="54" x2="79" y2="98">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f0f5fa"/>
+      <stop offset="1" stop-color="#d2dde9"/>
+    </linearGradient>
+    <linearGradient id="ls_f3_well" gradientUnits="userSpaceOnUse" x1="79" y1="58" x2="79" y2="94">
+      <stop offset="0" stop-color="#e4ecf5"/>
+      <stop offset="0.3" stop-color="#f4f8fc"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="ls_chev" gradientUnits="userSpaceOnUse" x1="64" y1="65" x2="94" y2="87">
+      <stop offset="0" stop-color="#0d52bf"/>
+      <stop offset="0.55" stop-color="#287de3"/>
+      <stop offset="1" stop-color="#1cb59c"/>
+    </linearGradient>
+
+    <!-- SOFT DROP SHADOWS -->
+    <filter id="ls_sh_mid" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="2.2" flood-color="#041024" flood-opacity="0.50"/>
+    </filter>
+    <filter id="ls_sh_front" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2.8" stdDeviation="2.4" flood-color="#051329" flood-opacity="0.55"/>
+    </filter>
+    <filter id="ls_glow_mint" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+
+    <clipPath id="ls_f2_clip">
+      <rect x="38" y="44" width="50" height="44" rx="6" ry="6"/>
+    </clipPath>
+    <clipPath id="ls_f1_clip">
+      <rect x="22" y="34" width="50" height="44" rx="6" ry="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & SEMI-SKEUOMORPHIC OPTICAL ARTWORK -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Deep Blueberry-Slate optical studio tile -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#ls_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#ls_glow)"/>
+
+    <!-- Subtle optical viewfinder corner registration marks -->
+    <g stroke="#8cd5ff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.16">
+      <path d="M 21,29 L 21,24 L 26,24"/>
+      <path d="M 107,29 L 107,24 L 102,24"/>
+      <path d="M 21,105 L 21,110 L 26,110"/>
+      <path d="M 107,105 L 107,110 L 102,110"/>
+    </g>
+
+    <!-- Subtle optical ambient mint halo behind middle frame -->
+    <rect x="40" y="46" width="46" height="40" rx="6" fill="#43d6b5" opacity="0.24" filter="url(#ls_glow_mint)"/>
+
+    <!-- FRAME 1 (BACK): Ghosted cyan optical glass frame -->
+    <g>
+      <rect x="22" y="34" width="50" height="44" rx="6" ry="6" fill="url(#ls_f1_fill)"/>
+      <!-- Glass diagonal sheen -->
+      <path d="M 22,34 L 54,34 L 34,78 L 22,78 Z" fill="#ffffff" opacity="0.08" clip-path="url(#ls_f1_clip)"/>
+      <!-- Faint ghosted chevron inside back frame -->
+      <path d="M 39,48 L 48,56 L 39,64" fill="none" stroke="#a6e2ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.30"/>
+      <!-- Crisp glass outline -->
+      <rect x="22.6" y="34.6" width="48.8" height="42.8" rx="5.4" ry="5.4"
+            fill="none" stroke="url(#ls_f1_stroke)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Motion interpolation speed-trail beams bridging Frame 1 -> Frame 2 -->
+    <g opacity="0.65">
+      <rect x="28" y="48.5" width="18" height="2" rx="1" fill="url(#ls_trail)"/>
+      <rect x="25" y="55" width="22" height="2.4" rx="1.2" fill="url(#ls_trail)"/>
+      <rect x="30" y="62" width="16" height="2" rx="1" fill="url(#ls_trail)"/>
+    </g>
+
+    <!-- FRAME 2 (MIDDLE): Translucent glowing Mint-Blue interpolated frame -->
+    <g filter="url(#ls_sh_mid)">
+      <rect x="38" y="44" width="50" height="44" rx="6" ry="6" fill="url(#ls_f2_fill)"/>
+      <!-- Diagonal glass reflection band -->
+      <path d="M 38,44 L 74,44 L 52,88 L 38,88 Z" fill="url(#ls_f2_sheen)" clip-path="url(#ls_f2_clip)"/>
+      <!-- Speed-trail sheen streaks across interpolated frame -->
+      <g clip-path="url(#ls_f2_clip)" opacity="0.34">
+        <rect x="38" y="54.5" width="15" height="2" rx="1" fill="#ffffff"/>
+        <rect x="38" y="65" width="17" height="2.4" rx="1.2" fill="#ffffff"/>
+        <rect x="38" y="75.5" width="13" height="2" rx="1" fill="#ffffff"/>
+      </g>
+      <!-- Translucent interpolated chevron silhouette -->
+      <path d="M 48,57 L 58,66 L 48,75" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"/>
+      <!-- Inner 1px glossy glass bevel & subtle outer rim -->
+      <rect x="39" y="45" width="48" height="42" rx="5" ry="5" fill="none" stroke="url(#ls_f2_bevel)" stroke-width="1"/>
+      <rect x="38.5" y="44.5" width="49" height="43" rx="5.5" ry="5.5" fill="none" stroke="#083d42" stroke-opacity="0.45" stroke-width="1"/>
+    </g>
+
+    <!-- FRAME 3 (FRONT): Crisp pearl-white beveled ceramic frame with bold >> motion arrows -->
+    <g filter="url(#ls_sh_front)">
+      <rect x="54" y="54" width="50" height="44" rx="6" ry="6" fill="url(#ls_f3_fill)"/>
+      <!-- Subtle recessed optical viewport well -->
+      <rect x="57.5" y="57.5" width="43" height="37" rx="3.5" ry="3.5" fill="url(#ls_f3_well)" stroke="#c1cfde" stroke-width="0.8"/>
+      <!-- Top glossy rim on pearl frame -->
+      <rect x="55" y="55" width="48" height="42" rx="5" ry="5" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.90"/>
+      <rect x="54.5" y="54.5" width="49" height="43" rx="5.5" ry="5.5" fill="none" stroke="#0d1930" stroke-opacity="0.42" stroke-width="1"/>
+
+      <!-- Bold geometric double-chevron >> motion arrows -->
+      <!-- Subtle cast shadow inside recessed well -->
+      <g transform="translate(0,1.2)" opacity="0.22">
+        <path d="M 65.5,66.2 L 75.5,76 L 65.5,85.8" fill="none" stroke="#0b2247" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 79.5,66.2 L 89.5,76 L 79.5,85.8" fill="none" stroke="#0b2247" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Main sculpted gradient chevrons -->
+      <path d="M 65.5,66.2 L 75.5,76 L 65.5,85.8" fill="none" stroke="url(#ls_chev)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 79.5,66.2 L 89.5,76 L 79.5,85.8" fill="none" stroke="url(#ls_chev)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Crisp 1px top highlight on chevrons -->
+      <path d="M 65.5,65.6 L 75.0,75.0" fill="none" stroke="#a6e2ff" stroke-width="1.1" stroke-linecap="round" opacity="0.70"/>
+      <path d="M 79.5,65.6 L 89.0,75.0" fill="none" stroke="#9ef7e5" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.35"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.60" stroke-width="1"/>
+</svg>

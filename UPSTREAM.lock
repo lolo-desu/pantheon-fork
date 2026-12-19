@@ -1,10 +1,10 @@
 # Upstream elementary OS component baselines for pantheon-fork
-# Format: <local-path> <repo-url> <tag> <commit-sha>
-core/gala                  https://github.com/elementary/gala.git                  8.6.2 038ca7adcbfdbc2a95ff9deefd63a3050cb10181
-core/wingpanel             https://github.com/elementary/wingpanel.git             8.0.4 cb055fd0749034965f05c17d40fff80a9e5b9c25
-core/dock                  https://github.com/elementary/dock.git                  8.3.3 8b45a68a122947ad3a6427bf6e159ec2acf04ad0
-core/notifications         https://github.com/elementary/notifications.git         8.1.2 0fbd2fb200dfac6489df8af1ca5b174abfe831cd
-core/portals               https://github.com/elementary/portals.git               8.2.0 ac3464d7d1834aded91342bdabb3a24f99c7d980
-core/pantheon-agent-polkit https://github.com/elementary/pantheon-agent-polkit.git 8.1.0 ed4d4c72d7757c8c8371b565ae86c3968a038e02
-core/panel-datetime        https://github.com/elementary/panel-datetime.git        2.4.2 f5fad6090a599f97cbf31335f1a4c654faf23780
-core/panel-sound           https://github.com/elementary/panel-sound.git           8.0.3 8114866d425043e7e77ffc942edfb76493550c15
+# Format: <local-path> <repo-url> <ref> <commit-sha>
+core/gala                  https://github.com/elementary/gala.git                  8.6.2+mutter51 038ca7adcbfdbc2a95ff9deefd63a3050cb10181
+core/wingpanel             https://github.com/elementary/wingpanel.git             8.0.4+mutter51 cb055fd0749034965f05c17d40fff80a9e5b9c25
+core/dock                  https://github.com/elementary/dock.git                  8.3.3          8b45a68a122947ad3a6427bf6e159ec2acf04ad0
+core/notifications         https://github.com/elementary/notifications.git         8.1.2          0fbd2fb200dfac6489df8af1ca5b174abfe831cd
+core/portals               https://github.com/elementary/portals.git               8.2.0          ac3464d7d1834aded91342bdabb3a24f99c7d980
+core/pantheon-agent-polkit https://github.com/elementary/pantheon-agent-polkit.git 8.1.0          ed4d4c72d7757c8c8371b565ae86c3968a038e02
+core/panel-datetime        https://github.com/elementary/panel-datetime.git        main-gtk4      330132f7e6e0089f93db838b0cbf320926a78294
+core/panel-sound           https://github.com/elementary/panel-sound.git           main-gtk4      8cedd76b05b79408efbb58510f78b2d9e4ba5599

@@ -1,0 +1,880 @@
+# Polish translation for gala
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the gala package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gala\n"
+"Report-Msgid-Bugs-To: https://github.com/elementary/gala/issues\n"
+"POT-Creation-Date: 2026-09-04 15:01+0000\n"
+"PO-Revision-Date: 2025-07-07 19:55+0000\n"
+"Last-Translator: Marcin Serwin <marcin@serwin.dev>\n"
+"Language-Team: Polish <https://l10n.elementaryos.org/projects/desktop/gala/"
+"pl/>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.11.4\n"
+"X-Launchpad-Export-Date: 2017-04-20 06:29+0000\n"
+
+#: daemon/OSK/Window/Keyboard/KeyButton.vala:16
+#, fuzzy
+#| msgctxt "program"
+#| msgid "Unknown"
+msgid "Unknown Key"
+msgstr "Nieznane"
+
+#: daemon/DBus.vala:31 daemon-gtk3/BackgroundMenu.vala:11
+msgid "Change Wallpaper…"
+msgstr "Zmień tapetę…"
+
+#: daemon/DBus.vala:35 daemon-gtk3/BackgroundMenu.vala:16
+msgid "Display Settings…"
+msgstr "Ustawienia ekranu…"
+
+#: daemon/DBus.vala:41 daemon-gtk3/BackgroundMenu.vala:22
+msgid "System Settings…"
+msgstr "Ustawienia systemu…"
+
+#: daemon/DBus.vala:152 daemon-gtk3/BackgroundMenu.vala:47
+msgid "Failed to open System Settings"
+msgstr "Nie udało się otworzyć Ustawień Systemowych"
+
+#: daemon/DBus.vala:153 daemon-gtk3/BackgroundMenu.vala:48
+msgid "A handler for the “settings://” URI scheme must be installed."
+msgstr "Odnośnik dla schematu URI \"settings://\" musi zostać zainstalowany."
+
+#: data/gala-multitaskingview.desktop.in:3
+#: data/gala-multitaskingview.desktop.in:5
+msgid "Multitasking View"
+msgstr "Widok wielozadaniowy"
+
+#: data/gala-multitaskingview.desktop.in:4
+msgid "View all open windows and workspaces"
+msgstr "Pokaż wszystkie otwarte okna i obszary robocze"
+
+#: data/gala-other.desktop.in:3
+msgid "Other"
+msgstr "Inne"
+
+#: data/gala-other.desktop.in:4
+msgid "Fallback desktop file for notifications from outdated applications."
+msgstr "Rezerwowy plik pulpitu dla powiadomień z nieaktualnych programów."
+
+#: data/gala.metainfo.xml.in:11
+#, fuzzy
+#| msgid "Multitasking &amp; Window Management"
+msgid "Multitasking & Window Management"
+msgstr "Wielozadaniowość &amp; Zarządzanie oknem"
+
+#: data/gala.metainfo.xml.in:12
+#, fuzzy
+#| msgid "A window &amp; compositing manager for Pantheon"
+msgid "A window & compositing manager for Pantheon"
+msgstr "Menadżer okien i kompozytor dla Pantheon"
+
+#: data/gala.metainfo.xml.in:14
+#, fuzzy
+#| msgid ""
+#| "A window &amp; compositing manager based on libmutter and designed by "
+#| "elementary for use with Pantheon."
+msgid ""
+"A window & compositing manager based on libmutter and designed by elementary "
+"for use with Pantheon."
+msgstr ""
+"Menedżer okien i kompozytor oparty na libmutter i zaprojektowany przez "
+"elementary do użytku z Pantheon."
+
+#: data/gala.metainfo.xml.in:24
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/gala.metainfo.xml.in:32 data/gala.metainfo.xml.in:45
+#: data/gala.metainfo.xml.in:63 data/gala.metainfo.xml.in:76
+#: data/gala.metainfo.xml.in:94 data/gala.metainfo.xml.in:108
+#: data/gala.metainfo.xml.in:128 data/gala.metainfo.xml.in:152
+#: data/gala.metainfo.xml.in:187 data/gala.metainfo.xml.in:199
+#: data/gala.metainfo.xml.in:214 data/gala.metainfo.xml.in:240
+#: data/gala.metainfo.xml.in:252 data/gala.metainfo.xml.in:266
+#: data/gala.metainfo.xml.in:299 data/gala.metainfo.xml.in:330
+#: data/gala.metainfo.xml.in:343 data/gala.metainfo.xml.in:358
+#: data/gala.metainfo.xml.in:375 data/gala.metainfo.xml.in:391
+#: data/gala.metainfo.xml.in:432 data/gala.metainfo.xml.in:457
+#: data/gala.metainfo.xml.in:473
+msgid "Improvements:"
+msgstr "Ulepszenia:"
+
+#: data/gala.metainfo.xml.in:34
+#, fuzzy
+#| msgid "Fixed crash when using tiling shortcuts"
+msgid "Fixed a frequent crash when using the classic session"
+msgstr "Naprawiono crash podczas korzystania ze skrótów kafelkowania"
+
+#: data/gala.metainfo.xml.in:35 data/gala.metainfo.xml.in:52
+#: data/gala.metainfo.xml.in:66 data/gala.metainfo.xml.in:78
+#: data/gala.metainfo.xml.in:96 data/gala.metainfo.xml.in:110
+#: data/gala.metainfo.xml.in:130 data/gala.metainfo.xml.in:154
+#: data/gala.metainfo.xml.in:189 data/gala.metainfo.xml.in:201
+#: data/gala.metainfo.xml.in:216 data/gala.metainfo.xml.in:242
+#: data/gala.metainfo.xml.in:254 data/gala.metainfo.xml.in:268
+#: data/gala.metainfo.xml.in:301 data/gala.metainfo.xml.in:332
+#: data/gala.metainfo.xml.in:345 data/gala.metainfo.xml.in:360
+#: data/gala.metainfo.xml.in:379 data/gala.metainfo.xml.in:395
+#: data/gala.metainfo.xml.in:438 data/gala.metainfo.xml.in:460
+#: data/gala.metainfo.xml.in:475
+msgid "Updated translations"
+msgstr "Zaktualizowano tłumaczenia"
+
+#: data/gala.metainfo.xml.in:47
+msgid "Show transient windows over their parents in the multitasking view"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:48
+msgid "Added a brand new on screen keyboard for the secure session"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:49
+#, fuzzy
+#| msgid "Add Take Screenshot to window context menu"
+msgid "Screenshotting a window now includes open menus"
+msgstr "Dodaj Uchwyć zrzut ekranu do menu kontekstowego"
+
+#: data/gala.metainfo.xml.in:50
+msgid ""
+"On touchscreens swiping up from the bottom will now open the multitasking "
+"view"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:51
+msgid ""
+"Fixed various edge cases that could lead to glitches with minimize and "
+"maximize animations"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:65
+msgid "Fixed a frequent crash with multi monitor setups"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:111 data/gala.metainfo.xml.in:131
+#: data/gala.metainfo.xml.in:155
+msgid "Improved HiDPI support"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:132
+msgid "Improve Reduced Motion behavior"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:156
+#, fuzzy
+#| msgid "Improved shadows performance"
+msgid "Improved render performance"
+msgstr "Poprawiona wydajność cieni"
+
+#: data/gala.metainfo.xml.in:157
+msgid "Reveal dock and panel in sync when starting"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:158
+#, fuzzy
+#| msgid "Duration of the workspace switch animation"
+msgid "Improved workspace switch dock animation"
+msgstr "Czas trwania animacji zmiany obszaru roboczego"
+
+#: data/gala.metainfo.xml.in:159
+msgid "Picture-in-Picture windows now have rounded corners"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:269
+msgid "Window state is now saved on sleep and shutdown"
+msgstr "Stan okna jest teraz zapisywany przy usypianiu i wyłączaniu"
+
+#: data/gala.metainfo.xml.in:270
+msgid "Remove scaling effect from menus"
+msgstr "Usuń efekt skalowania z menu"
+
+#: data/gala.metainfo.xml.in:271
+msgid "Swipe up to close windows in Multitasking View"
+msgstr "Przeciągnij w górę aby zamknąć okna w widoku wielozadaniowym"
+
+#: data/gala.metainfo.xml.in:302
+msgid "Fixed rare crash when a dock window was killed"
+msgstr "Naprawiono rzadki crash gdy okno doku jest zabite"
+
+#: data/gala.metainfo.xml.in:303
+msgid "Added interactive screenshot shortcut"
+msgstr "Dodano interaktywny skrót do zrzutów ekranu"
+
+#: data/gala.metainfo.xml.in:304
+msgid "Fixed crash when using tiling shortcuts"
+msgstr "Naprawiono crash podczas korzystania ze skrótów kafelkowania"
+
+#: data/gala.metainfo.xml.in:333
+msgid "Improved shadows performance"
+msgstr "Poprawiona wydajność cieni"
+
+#: data/gala.metainfo.xml.in:377
+msgid "Fix a potential crash when moving windows between workspaces"
+msgstr ""
+"Naprawiono potencjalny crash podczas przenoszenia okien między obszarami "
+"roboczymi"
+
+#: data/gala.metainfo.xml.in:378
+msgid "Fix notification animation when entering multitasking view"
+msgstr ""
+"Naprawiono animację powiadomienia podczas wchodzenia do widoku "
+"wielozadaniowego"
+
+#: data/gala.metainfo.xml.in:393
+msgid "Improve keyboard navigation in Multitasking View"
+msgstr "Poprawiono nawigację przy użyciu klawiatury w widoku wielozadaniowym"
+
+#: data/gala.metainfo.xml.in:394
+msgid "Change panel color at the same time as wallpaper transition"
+msgstr "Koloru panelu jest zmieniany w tym samym czasie co tapeta"
+
+#: data/gala.metainfo.xml.in:434
+msgid ""
+"Changing the wallpaper or going to sleep respects the \"Reduce Motion\" "
+"option"
+msgstr ""
+"Zmienianie tła oraz usypianie komputera respektuje opcję \"Zmniejsz ruch\""
+
+#: data/gala.metainfo.xml.in:435
+msgid "Use appropriate drag-and-drop pointers when moving windows"
+msgstr ""
+"Użycie poprawnych wskaźników przeciągnij-i-upuść przy przenoszeniu okien"
+
+#: data/gala.metainfo.xml.in:436
+msgid "Fix the issue when gestures in the multitasking view might stop working"
+msgstr ""
+"Naprawiono problem z gestami które czasami przestają działać w widoku "
+"wielozadaniowym"
+
+#: data/gala.metainfo.xml.in:437
+msgid "Improve dynamic workspaces behaviour with multiple monitors"
+msgstr ""
+"Poprawa dynamicznego zachowania obszarów roboczych przy kilku monitorach"
+
+#: data/gala.metainfo.xml.in:459
+msgid "Improve handling of move-to-workspace shortcut"
+msgstr "Poprawiona obsługa skrótu „przenieś do obszaru”"
+
+#: lib/AppSystem/App.vala:51
+msgctxt "program"
+msgid "Unknown"
+msgstr "Nieznane"
+
+#: src/Dialogs/CloseDialog.vala:23
+#, c-format
+msgid "“%s” is not responding"
+msgstr "„%s” nie odpowiada"
+
+#: src/Dialogs/CloseDialog.vala:25
+msgid "Application is not responding"
+msgstr "Aplikacja nie odpowiada"
+
+#: src/Dialogs/CloseDialog.vala:28
+msgid ""
+"You may choose to wait a short while for the application to continue, or "
+"force it to quit entirely."
+msgstr ""
+"Możesz poczekać przez chwilę aż aplikacja znów zacznie działać lub zmusić ją "
+"do zamknięcia."
+
+#: src/Dialogs/CloseDialog.vala:29
+msgid "Force Quit"
+msgstr "Wymuś zamknięcie"
+
+#: src/Dialogs/CloseDialog.vala:30
+msgid "Wait"
+msgstr "Czekaj"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:23
+#, c-format
+msgid "“%s” wants to inhibit system shortcuts"
+msgstr "„%s” chce przechwytywać skróty systemowe"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:25
+msgid "An application wants to inhibit system shortcuts"
+msgstr "Aplikacja chce przechwytywać skróty systemowe"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:28
+msgid "All system shortcuts will be redirected to the application."
+msgstr "Wszystkie skróty systemowe zostaną przekierowane do tej aplikacji."
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:29
+msgid "Allow"
+msgstr "Zezwól"
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:30
+msgid "Deny"
+msgstr "Odmów"
+
+#: src/Misc/DesktopIntegration.vala:213
+msgid "Window has already focus"
+msgstr "Okno ma już fokus"
+
+#. / TRANSLATORS: %s represents a timestamp here
+#: src/Misc/ScreenshotManager.vala:103
+#, c-format
+msgid "Screenshot from %s"
+msgstr "Zrzut ekranu z %s"
+
+#. / TRANSLATORS: %s represents a name of file manager
+#: src/Misc/ScreenshotManager.vala:168
+#, c-format
+msgid "Show in %s"
+msgstr "Pokaż w %s"
+
+#: src/Misc/ScreenshotManager.vala:175 src/Misc/ScreenshotManager.vala:616
+msgid "Screenshot taken"
+msgstr "Zrzut ekranu wykonany"
+
+#: src/Misc/ScreenshotManager.vala:176
+msgid "Screenshot is saved to clipboard"
+msgstr "Zrzut ekranu zapisany do schowka"
+
+#: src/Misc/ScreenshotManager.vala:176
+msgid "Screenshot saved to screenshots folder"
+msgstr "Zrzut ekranu zapisany do folderu ze zrzutami ekranu"
+
+#: src/Misc/ScreenshotManager.vala:531
+msgid "Screenshots"
+msgstr "Zrzuty ekranu"
+
+#: src/Misc/WindowMenuManager.vala:91
+msgid "Take Screenshot"
+msgstr "Zrób zrzut ekranu"
+
+#: src/Misc/WindowMenuManager.vala:97
+msgid "Always on Top"
+msgstr "Zawsze na wierzchu"
+
+#: src/Misc/WindowMenuManager.vala:99
+#, fuzzy
+#| msgid "Always on Visible Workspace"
+msgid "Show on all Workspaces"
+msgstr "Zawsze na aktywnym obszarze roboczym"
+
+#: src/Misc/WindowMenuManager.vala:101
+msgid "Move to Workspace Left"
+msgstr "Przesuń do lewej części obszaru roboczego"
+
+#: src/Misc/WindowMenuManager.vala:103
+msgid "Move to Workspace Right"
+msgstr "Przesuń do prawej części obszaru roboczego"
+
+#: src/Misc/WindowMenuManager.vala:115
+msgid "Move"
+msgstr "Przenieś"
+
+#: src/Misc/WindowMenuManager.vala:121
+msgid "Resize"
+msgstr "Zmień rozmiar"
+
+#: src/Misc/WindowMenuManager.vala:127
+msgid "Maximize"
+msgstr "Zmaksymalizuj"
+
+#: src/Misc/WindowMenuManager.vala:131
+msgid "Untile"
+msgstr "Odsąsiaduj"
+
+#: src/Misc/WindowMenuManager.vala:131
+msgid "Unmaximize"
+msgstr "Cofnij maksymalizację"
+
+#: src/Misc/WindowMenuManager.vala:142
+msgid "Minimize"
+msgstr "Zminimalizuj"
+
+#: src/Misc/WindowMenuManager.vala:148
+msgid "Close"
+msgstr "Zamknij"
+
+#: src/Widgets/WindowSwitcher/WindowSwitcher.vala:57
+msgid "Window switcher"
+msgstr "Przełącznik okien"
+
+#: src/WindowManager.vala:1302
+#, c-format
+msgid "Changes will automatically revert after %i second."
+msgid_plural "Changes will automatically revert after %i seconds."
+msgstr[0] "Zmiany zostaną automatycznie wycofane po %i sekundzie."
+msgstr[1] "Zmiany zostaną automatycznie wycofane po %i sekundach."
+msgstr[2] "Zmiany zostaną automatycznie wycofane po %i sekundach."
+
+#: src/WindowManager.vala:1309
+msgid "Keep new display settings?"
+msgstr "Zachować nowe ustawienia ekranu?"
+
+#: src/WindowManager.vala:1313
+msgid "Keep Settings"
+msgstr "Zachowaj ustawienia"
+
+#: src/WindowManager.vala:1314
+msgid "Use Previous Settings"
+msgstr "Użyj poprzednich ustawień"
+
+#~ msgid "Hide"
+#~ msgstr "Ukryj"
+
+#~ msgid ""
+#~ "Set the keyboard layout correctly at startup so that the indicator "
+#~ "matches the selected layout"
+#~ msgstr ""
+#~ "Ustawienie poprawnego układu klawiatury na początku by indykator "
+#~ "wskazywał wybrany układ"
+
+#~ msgid ""
+#~ "Correctly set the active workspace highlight when entering Multitasking "
+#~ "View and animate 1:1 with multitouch gestures"
+#~ msgstr ""
+#~ "Poprawne ustawienie podświetlenia aktywnego obszaru roboczego przy "
+#~ "wchodzeniu w Widok wielozadaniowy i dokładne odwzorowaniu gestów "
+#~ "wielodotykowych"
+
+#~ msgid "Scale rounded corners per-display"
+#~ msgstr "Skalowanie zaokrąglonych narożników per monitor"
+
+#~ msgid "Support fractional scaling"
+#~ msgstr "Wsparcie dla skalowania ułamkowego"
+
+#~ msgid "Performance improvements"
+#~ msgstr "Poprawa wydajności"
+
+#~ msgid "Remove texture from Multitasking View"
+#~ msgstr "Usuń teksturę z widoku wielozadaniowego"
+
+#~ msgid "Avoid accidentally selecting windows in the window switcher"
+#~ msgstr "Zapobieganie przypadkowego wybierania okien w przełączniku okien"
+
+#~ msgid "Reload animated wallpapers when timezone changes"
+#~ msgstr "Przeładuj animowane tapety przy zmianie strefy czasowej"
+
+#~ msgid "Fix awkward two-finger scroll in multitasking view"
+#~ msgstr ""
+#~ "Naprawiono nieintuicyjne przesuwanie dwoma palcami w widoku wielu zadań"
+
+#~ msgid "Improve multitasking view animation performance"
+#~ msgstr "Poprawiono wydajność animacji w widoku wielu zadań"
+
+#~ msgid "Fixes:"
+#~ msgstr "Poprawki:"
+
+#~ msgid "Fix regressions for OS 7"
+#~ msgstr "Naprawiono regresję w OS 7"
+
+#~ msgid "Use access portal for force quit"
+#~ msgstr "Użyj portalu dostępu dla wymuszonego zamknięcia"
+
+#, fuzzy
+#~| msgid "Avoid accidentally selecting windows in the window switcher"
+#~ msgid "Prevent window titles from being wider than the window switcher"
+#~ msgstr "Zapobieganie przypadkowego wybierania okien w przełączniku okien"
+
+#, fuzzy
+#~| msgid "Properly update accent color in the window switcher"
+#~ msgid "Correctly set the scale of app icons in the window switcher"
+#~ msgstr ""
+#~ "Kolor akcentu w przełączniku okien jest teraz poprawnie aktualizowany"
+
+#~ msgid "Prevent potential crashes"
+#~ msgstr "Zapobiegnięto potencjalnym błędom krytycznym"
+
+#~ msgid "Resize workspaces when displays change"
+#~ msgstr ""
+#~ "Rozmiar obszarów roboczych zmienia się teraz przy zmianie wyświetlacza"
+
+#~ msgid "Handle windows with no title"
+#~ msgstr "Poprawna obsługa okien bez tytułu"
+
+#~ msgid "Use access portal for display settings confirmation"
+#~ msgstr "Użyj portalu dostępu dla potwierdzenia ustawień wyświetlacza"
+
+#~ msgid "Allow closing multitasking view with Super"
+#~ msgstr ""
+#~ "Dodano możliwość zamykania okien w widoku wielu zadań przy użyciu Super"
+
+#~ msgid "Fix shadow clipping on server-side decorated windows"
+#~ msgstr "Naprawiono ucinanie cienia dla okien dekorowanych przez serwer"
+
+#~ msgid "Support for high-resolution scroll events"
+#~ msgstr "Wsparcie dla rolek myszy o wysokiej rozdzielczości"
+
+#~ msgid "Redesigned Alt + Tab switcher"
+#~ msgstr "Przeprojektowano przełącznik Alt + Tab"
+
+#~ msgid "Dim the parents of modal dialogs"
+#~ msgstr "Wygaś okna nadrzędne okien dialogowych"
+
+#~ msgid "Dialogs fall down on parents instead of shooting out"
+#~ msgstr "Okna dialogowe spadają na okna nadrzędne zamiast wystrzeliwać"
+
+#~ msgid "preferences-desktop-workspaces"
+#~ msgstr "ustawienia-pulpit-obszary robocze"
+
+#~ msgid "applications-other"
+#~ msgstr "applications-other"
+
+#~ msgid "New features:"
+#~ msgstr "Nowe funkcje:"
+
+#~ msgid "Stash the picture-in-picture window by pushing it off screen"
+#~ msgstr "Schowaj okno picture-in-picture przez wypychanie je poza ekran"
+
+#~ msgid "Fix a potential crash while changing wallpapers"
+#~ msgstr "Naprawiono potencjalny crash podczas zmiany tapety"
+
+#~ msgid ""
+#~ "Include window decorations in screenshots for server-side decorated "
+#~ "windows"
+#~ msgstr ""
+#~ "Włącz dekoracje okien w zrzutach ekranu dla okien dekorowanych przez "
+#~ "serwer"
+
+#~ msgid "Add multitouch gestures"
+#~ msgstr "Dodano gesty wielodotykowe"
+
+#~ msgid "Close the Alt + Tab switcher by pressing Esc without releasing Alt"
+#~ msgstr "Zamknij podgląd Alt + Tab naciskając Esc bez puszczania Alt"
+
+#~ msgid "Increase maximum zoom level and provide feedback when unable to zoom"
+#~ msgstr ""
+#~ "Zwiększ maksymalne przybliżenie i zgłoś, jeżeli przybliżenie będzie "
+#~ "niemożliwe"
+
+#~ msgid "Show a context menu when secondary clicking the background"
+#~ msgstr ""
+#~ "Wyświetl menu kontekstowe, klikając w tło drugorzędnym przyciskiem myszy"
+
+#~ msgid "New Dwell Click and Locate Pointer animations"
+#~ msgstr "Nowe animacje dla trwałego kliknięcia i zlokalizowania wskaźnika"
+
+#~ msgid "Always play shutter sound when taking screenshots"
+#~ msgstr "Zawsze odtwarzaj dźwięk migawki podczas robienia zrzutów ekranu"
+
+#~ msgid "Minor visual improvements"
+#~ msgstr "Drobne wizualne poprawki"
+
+#~ msgid "HiDPI fixes"
+#~ msgstr "Poprawki HiDPI"
+
+#~ msgid ""
+#~ "Fix “Always on Visible Workspace” windows disappearing when changing "
+#~ "workspaces"
+#~ msgstr ""
+#~ "Napraw okna z \"Zawsze w widocznym obszarze roboczym\" znikające podczas "
+#~ "zmieniania obszaru roboczego"
+
+#~ msgid ""
+#~ "Fix windows on non-primary displays disappearing when changing workspaces"
+#~ msgstr ""
+#~ "Napraw znikające okna na drugorzędnych monitorach podczas zmieniania "
+#~ "obszarów roboczych"
+
+#~ msgid ""
+#~ "Fix crash when changing workspaces while a transient window is opening"
+#~ msgstr ""
+#~ "Napraw awarię przy zmienianiu obszarów roboczych podczas otwierania okna "
+#~ "przejściowego"
+
+#~ msgid "Don't show Gala Background Services in the dock"
+#~ msgstr "Nie pokazuj usług w tle Gala w doku"
+
+#~ msgid "Fixes for media key handling"
+#~ msgstr "Poprawki dla obsługi klawiszy mediów"
+
+#~ msgid "Show keyboard shortcuts in HeaderBar menus"
+#~ msgstr "Pokaż skróty klawiszowe w menu HeaderBar"
+
+#~ msgid "Fix animations for moving and maximizing tiled windows"
+#~ msgstr ""
+#~ "Napraw animacje po przemieszczeniu i zmaksymalizowaniu sąsiadujących okien"
+
+#~ msgid "multitasking-view"
+#~ msgstr "multitasking-view"
+
+#~ msgid "Does the display look OK?"
+#~ msgstr "Czy wyświetlany obraz wygląda poprawnie?"
+
+#~ msgid "Keep This Configuration"
+#~ msgstr "Zachowaj tę konfigurację"
+
+#~ msgid "Restore Previous Configuration"
+#~ msgstr "Przywróć poprzednie ustawienia"
+
+#~ msgid "Action for the top left corner"
+#~ msgstr "Działanie lewego górnego rogu"
+
+#~ msgid "Algorithm for window overview layout"
+#~ msgstr "Algorytm dla wyglądu listy okien"
+
+#~ msgid "Choose the algorithm used for exposing the windows."
+#~ msgstr "Wybierz algorytm używany dla ekspozycji okien."
+
+#~ msgid "Action for the top right corner"
+#~ msgstr "Działanie prawego górnego rogu"
+
+#~ msgid "Action for the bottom left corner"
+#~ msgstr "Działanie lewego dolnego rogu"
+
+#~ msgid "Action for the bottom right corner"
+#~ msgstr "Działanie prawego lewego rogu"
+
+#~ msgid ""
+#~ "The command that will be executed for the hot corner action 'custom-"
+#~ "command' or multiple"
+#~ msgstr ""
+#~ "Polecenie lub polecenia, które zostaną wykonane dla działania \"polecenie-"
+#~ "własne\" gorących narożników"
+
+#~ msgid ""
+#~ "If you just put a single command, it will be used for every hot corner "
+#~ "assigned to 'custom-command'. If you instead use the pattern 'hotcorner-"
+#~ "topleft:command;;hotcorner-bottomright:command' the specific commands "
+#~ "will be used per hotcorner. Possible identifiers are 'hotcorner-[topleft; "
+#~ "topright; bottomleft; bottomright]' followed by a ':' and then the "
+#~ "command. ';;' is used as delimiter between command defintions."
+#~ msgstr ""
+#~ "Jeśli umieścisz jedno polecenie, będzie ono użyte dla każdego gorącego "
+#~ "narożnika oraz przypisane do 'polecenie-własne'. Jeśli zamiast tego "
+#~ "użyjesz wzorca 'hotcorner-topleft:polecenie;;hotcorner-"
+#~ "bottomright:polecenie' konkretne polecenia zostaną użyte na każdy gorący "
+#~ "narożnik. Możliwe identyfikatory to 'hotcorner-[topleft; topright; "
+#~ "bottomleft; bottomright]' poprzedzone ':', następnie polecenie. ';;' jest "
+#~ "używane jako separator pomiędzy definicjami poleceń."
+
+#~ msgid "Enable edge tiling when dropping windows on screen edges"
+#~ msgstr "Włącz kafelkowanie ekranu przy upuszczaniu okien na rogi ekranu"
+
+#~ msgid ""
+#~ "If enabled, dropping windows on vertical screen edges maximizes them "
+#~ "vertically and resizes them horizontally to cover half of the available "
+#~ "area. Dropping windows on the top screen edge maximizes them completely."
+#~ msgstr ""
+#~ "Jeśli włączone, upuszczanie okien na pionowych krawędziach ekranu "
+#~ "maksymalizuje je w pionie i rozciąga je w poziomie do połowy dostępnego "
+#~ "obszaru. Upuszczanie okien na górnej krawędzi ekranu powoduje ich "
+#~ "całkowitą maksymalizację."
+
+#~ msgid "Panel main menu action"
+#~ msgstr "Działanie głównego menu panelu"
+
+#~ msgid ""
+#~ "Sets the command to run when the panel-main-menu keybinding is pressed."
+#~ msgstr ""
+#~ "Ustawia polecenie do uruchomienia, gdy wciśnięta jest kombinacja klawiszy "
+#~ "głównego menu panelu."
+
+#~ msgid "Enable dynamic workspace instead of static ones"
+#~ msgstr "Włącz dynamiczne obszary robocze zamiast statycznych"
+
+#~ msgid ""
+#~ "Use a dynamically increasing or decreasing number, as needed, of "
+#~ "workspaces instead of a static, fixed number."
+#~ msgstr ""
+#~ "Używaj dynamicznie zwiększającej lub zmniejszającej się w miarę potrzeb "
+#~ "liczby obszarów roboczych, zamiast ustalonej ich liczby."
+
+#~ msgid "Names that are recognized as dock windows for the window switcher"
+#~ msgstr "Nazwy, które są rozpoznawane, jako dok okna dla przełącznika okien"
+
+#~ msgid ""
+#~ "When launching the window-switcher, Gala iterates over this list and "
+#~ "attempts to find a window matching the names. If it does, it will hide "
+#~ "this window and fade it back in, once the the switcher is closed."
+#~ msgstr ""
+#~ "Po uruchomieniu przełącznika okien, Gala wykonuje powtórzenie tej listy i "
+#~ "próbuje dopasować okna do nazw. Następnie odnalezione okno zostaje "
+#~ "ukryte; pojawia się ponownie wraz z zamknięciem przełącznika."
+
+#, fuzzy
+#~ msgid "Automatically move maximized windows to a new workspace"
+#~ msgstr "Pokaż wszystkie otwarte okna i obszary robocze"
+
+#~ msgid "Shortcut to move to first workspace"
+#~ msgstr "Skrót do przeniesienia na pierwszą przestrzeń roboczą"
+
+#~ msgid "Shortcut to move to last workspace"
+#~ msgstr "Skrót do przeniesienia na ostatnią przestrzeń roboczą"
+
+#~ msgid "Shortcut to move the current window to first workspace"
+#~ msgstr ""
+#~ "Skrót do przeniesienia bieżacego okna na pierwszą przestrzeń roboczą"
+
+#~ msgid "Shortcut to move the current window to last workspace"
+#~ msgstr ""
+#~ "Skrót do przeniesienia bieżacego okna na ostatnią przestrzeń roboczą"
+
+#~ msgid "Zoom in"
+#~ msgstr "Powiększenie"
+
+#~ msgid "Zoom out"
+#~ msgstr "Pomniejszenie"
+
+#~ msgid "Shortcut to open the window overview"
+#~ msgstr "Skrót do otwierania podglądu okna"
+
+#~ msgid "Shortcut to open the window overview for all windows"
+#~ msgstr "Skrót do otwierania podglądu okna dla wszystich okien"
+
+#~ msgid "Cycle to the next workspace to the right or to back to the first"
+#~ msgstr ""
+#~ "Przejdź do następnego obszaru roboczego po prawej lub wróć do pierwszego"
+
+#~ msgid "Cycle to next keyboard layout"
+#~ msgstr "Przełącz do nastęnego układu klawiatury"
+
+#~ msgid "DEPRECATED: This key is deprecated and ignored."
+#~ msgstr "PRZESTARZAŁE: Ten klucz jest przestarzały i ignorowany."
+
+#~ msgid "Cycle to previous keyboard layout"
+#~ msgstr "Przełącz do poprzedniego układu klawiatury"
+
+#~ msgid "The shortcut to enable picture-in-picture window"
+#~ msgstr "Skrót do włączenia okna obrazu-w-obrazie"
+
+#~ msgid "The shortcut to show the selection area to choose a window."
+#~ msgstr "Skrót do wyświetlenia obszaru zaznaczenia do wyboru okna."
+
+#~ msgid "Attach modal dialogs"
+#~ msgstr "Dołącz modalne okna dialogowe"
+
+#~ msgid ""
+#~ "When true, instead of having independent titlebars, modal dialogs appear "
+#~ "attached to the titlebar of the parent window and are moved together with "
+#~ "the parent window."
+#~ msgstr ""
+#~ "Jeśli prawda, zamiast niezależnych pasków tytułowych, okna dialogowe "
+#~ "przyłączą się do paska tytułu nadrzędnego okna oraz będą przesuwane wraz "
+#~ "z oknem nadrzędnym."
+
+#~ msgid "Arrangement of buttons on the titlebar"
+#~ msgstr "Rozmieszczenie przycisków na pasku tytułowym"
+
+#~ msgid ""
+#~ "Arrangement of buttons on the titlebar. The value should be a string, "
+#~ "such as \"menu:minimize,maximize,spacer,close\"; the colon separates the "
+#~ "left corner of the window from the right corner, and the button names are "
+#~ "comma-separated. Duplicate buttons are not allowed. Unknown button names "
+#~ "are silently ignored so that buttons can be added in future metacity "
+#~ "versions without breaking older versions. A special spacer tag can be "
+#~ "used to insert some space between two adjacent buttons."
+#~ msgstr ""
+#~ "Rozmieszczenie przycisków na pasku tytułowym. Wartość powinna być ciągiem "
+#~ "w postaci \"menu:minimize,maximize,close\". Dwukropek rozdziela lewy róg "
+#~ "okna od prawego, zaś nazwy przycisków są rozdzielone przecinkami. Nie "
+#~ "można używać dwóch takich samych przycisków. Nieznane nazwy przycisków są "
+#~ "ignorowane, aby w przyszłych wersjach programu mogły zostać dodane nowe "
+#~ "przyciski nie powodując konfliktów. Aby rozdzielić dwa sąsiadujące ze "
+#~ "sobą przyciski, można użyć specjalnego znacznika rozdzielenia."
+
+#~ msgid "Background-image used in the workspace-switcher"
+#~ msgstr "Tło pulpitu użyte w przełączniku obszarów roboczych"
+
+#~ msgid "Enable Animations"
+#~ msgstr "Włącz animacje"
+
+#~ msgid ""
+#~ "Whether animations should be displayed. Note: This is a global key, it "
+#~ "changes the behaviour of the window manager, the panel etc."
+#~ msgstr ""
+#~ "Określa, czy wyświetlać animacje. Uwaga: to jest globalny klucz, zmienia "
+#~ "on zachowanie menedżera plików, panelu itp."
+
+#, fuzzy
+#~ msgid "Duration of the open animation"
+#~ msgstr "Czas trwania zamykania animacji"
+
+#~ msgid "Duration of the snap animation as used by maximize/unmaximize"
+#~ msgstr "Czas trwania animacji minimalizacji/maksymalizacji okna"
+
+#~ msgid "Duration of the close animation"
+#~ msgstr "Czas trwania zamykania animacji"
+
+#~ msgid "Duration of the minimize animation"
+#~ msgstr "Czas trwania animacji minimalizacji"
+
+#~ msgid "Duration of the menu mapping animation"
+#~ msgstr "Czas trwania animacji mapowania menu"
+
+#~ msgid "Defines the shadow of normal focused windows"
+#~ msgstr "Określa cień zwykłego aktywnego okna"
+
+#~ msgid ""
+#~ "The first value is the radius of the blur of the shadow, the second one "
+#~ "the top fade (which is usually just -1), the third and fourth the x- and "
+#~ "y-offset and the last the opacity. So [blur-radius, top-fade, x-offset, y-"
+#~ "offset, opacity]."
+#~ msgstr ""
+#~ "Pierwsza wartość to promień rozmycia cienia, druga to współczynnik "
+#~ "blaknięcia (którym jest zwykle po prostu -1), trzecia i czwarta to "
+#~ "przesunięcie na osi X i Y, a ostatnia - to przezroczystość. Tak więc "
+#~ "[blur-radius, top-fade, x-offset, y-offset, opacity]."
+
+#~ msgid "Defines the shadow of a normal unfocused window"
+#~ msgstr "Określa cień zwykłego nieaktywnego okna"
+
+#~ msgid "See normal-focused."
+#~ msgstr "Zobacz zwykłe aktywne okno."
+
+#~ msgid "Defines the shadow of a menu"
+#~ msgstr "Określa cień menu"
+
+#~ msgid "Defines the shadow of a focused dialog"
+#~ msgstr "Określa cień aktywnego okna dialogowego"
+
+#~ msgid "Defines the shadow of an unfocused dialog"
+#~ msgstr "Określa cień nieaktywnego okna dialogowego"
+
+#~ msgid "Disable all notifications"
+#~ msgstr "Wyłącz wszystkie powiadomienia"
+
+#~ msgid "Enable bubbles"
+#~ msgstr "Włącz bąbelki"
+
+#~ msgid "Enable sounds"
+#~ msgstr "Włącz dźwięki"
+
+#~ msgid "Show missed notifications in notification center"
+#~ msgstr "Pokaż pominięte powiadomienia w centrum powiadomień"
+
+#~ msgid "Corner radius"
+#~ msgstr "Promień narożnika"
+
+#~ msgid "Disable corner mask on fullscreen"
+#~ msgstr "Wyłącz maskę narożnika w trybie pełnoekranowym"
+
+#~ msgid ""
+#~ "If enabled, when an application is fullscreen (fills the monitor), the "
+#~ "corner masks will be disabled on that monitor."
+#~ msgstr ""
+#~ "Jeśli jest włączone, gdy program jest na pełnym ekranie (wypełnia "
+#~ "monitor), na tym monitorze zostaną wyłączone maski narożne."
+
+#~ msgid "Only show corner masks on primary monitor"
+#~ msgstr "Pokaż maski narożników tylko na głównym monitorze"
+
+#~ msgid "Cancel"
+#~ msgstr "Anuluj"
+
+#~ msgid "Are you sure you want to Shut Down?"
+#~ msgstr "Wyłączyć komputer?"
+
+#~ msgid "This will close any open app and turn off your device."
+#~ msgstr ""
+#~ "Wszystkie otwarte programy zostaną zakończone a urządzenie wyłączone."
+
+#~ msgid "Restart"
+#~ msgstr "Uruchom ponownie"
+
+#~ msgid "Log Out"
+#~ msgstr "Wyloguj"
+
+#~ msgid "Shut Down"
+#~ msgstr "Wyłącz"

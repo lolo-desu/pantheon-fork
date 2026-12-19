@@ -1,0 +1,389 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0
+ * SPDX-FileCopyrightText: 2023-2025 elementary, Inc. (https://elementary.io)
+ */
+
+dock {
+    background: alpha(@bg_color, 0.8);
+    box-shadow:
+        inset 0 -1px 0 0 alpha(@highlight_color, 0.4),
+        inset 0 1px 0 0 alpha(@highlight_color, 0.6),
+        inset 1px 0 0 0 alpha(@highlight_color, 0.14),
+        inset -1px 0 0 0 alpha(@highlight_color, 0.14),
+        0 0 0 1px @borders,
+        0 1px 3px alpha(black, 0.2),
+        0 3px 9px alpha(black, 0.3);
+    opacity: 0.6;
+
+    border-radius: 9px;
+    /* This is required to correctly get border-radius
+     * If the size on startup is < border-radius * 2, the blur radius will be set incorrectly
+     */
+    min-width: 18px;
+    min-height: 18px;
+}
+
+.reduce-transparency dock {
+    background: @bg_color;
+    opacity: 1;
+}
+
+dock-window:not(.reduce-transparency) separator.vertical {
+    border-right-color: alpha(@highlight_color, 0.15);
+}
+
+dock-window {
+    margin-top: 64px; /* Keep enough room so that icons don't clip when bouncing */
+}
+
+bottom-margin {
+    min-height: 9px;
+}
+
+launcher {
+    padding: 6px;
+    padding-bottom: 0px;
+}
+
+launcher.drag-placeholder .item-bin,
+launcher.pull-placeholder .item-bin {
+    background: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+launcher.drag-placeholder .item-overlay,
+launcher.pull-placeholder .item-overlay {
+    filter: saturate(0.08) opacity(0.36);
+    transition: filter 120ms ease, opacity 120ms ease;
+}
+
+launcher progressbar {
+    margin-left: 6px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+}
+
+launcher progressbar trough {
+    background: #333;
+    border: none;
+    border-radius: 99px;
+    box-shadow: none;
+    min-height: 3px;
+    padding: 1px;
+}
+
+launcher progressbar progress {
+    background: white;
+    border: none;
+    border-radius: 99px;
+    box-shadow: none;
+    margin: 0;
+    min-height: 3px;
+    min-width: 0;
+}
+
+tooltip {
+    margin-bottom: 0.5em;
+}
+
+backgrounditem,
+icongroup {
+    padding: 6px;
+    padding-bottom: 0;
+}
+
+icongroup .icon-group-bin {
+    background: @bg_color;
+    box-shadow:
+        inset 0 -1px 0 0 alpha(@highlight_color, 0.18),
+        inset 0 1px 0 0 alpha(@highlight_color, 0.34),
+        inset 1px 0 0 0 alpha(@highlight_color, 0.08),
+        inset -1px 0 0 0 alpha(@highlight_color, 0.08),
+        0 0 0 1px alpha(@borders, 0.55),
+        0 1px 2px alpha(black, 0.14),
+        0 2px 5px alpha(black, 0.18);
+    border-radius: 6px;
+    border-spacing: 3px;
+    transition:
+        background 200ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 300ms cubic-bezier(0.4, 3, 0.2, 1);
+}
+
+icongroup.running .icon-group-bin {
+    background: shade(@bg_color, 1.08);
+    box-shadow:
+        inset 0 -1px 0 0 alpha(@highlight_color, 0.20),
+        inset 0 1px 0 0 alpha(@highlight_color, 0.36),
+        inset 1px 0 0 0 alpha(@highlight_color, 0.08),
+        inset -1px 0 0 0 alpha(@highlight_color, 0.08),
+        0 0 0 1px alpha(@borders, 0.60),
+        0 4px 6px -1px alpha(@borders, 0.8),
+        0 3px 2px -1px alpha(@borders, 0.6);
+}
+
+icongroup:active .icon-group-bin,
+icongroup.running:active .icon-group-bin {
+    box-shadow:
+        inset 0 -1px 0 0 alpha(@highlight_color, 0.18),
+        inset 0 1px 0 0 alpha(@highlight_color, 0.34),
+        inset 1px 0 0 0 alpha(@highlight_color, 0.08),
+        inset -1px 0 0 0 alpha(@highlight_color, 0.08),
+        0 0 0 1px alpha(@borders, 0.55),
+        0 2px 4px alpha(@borders, 0.4),
+        0 2px 1px alpha(@borders, 0.3);
+    transform: scale(0.92);
+    transition:
+        box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+icongroup:drop(active) .icon-group-bin {
+    background: shade(@bg_color, 1.12);
+    box-shadow:
+        inset 0 -1px 0 0 alpha(@highlight_color, 0.22),
+        inset 0 1px 0 0 alpha(@highlight_color, 0.36),
+        inset 1px 0 0 0 alpha(@highlight_color, 0.08),
+        inset -1px 0 0 0 alpha(@highlight_color, 0.08),
+        0 0 0 1px alpha(@borders, 0.60),
+        0 1px 2px alpha(black, 0.16),
+        0 2px 6px alpha(black, 0.22);
+    transform: scale(1.1);
+    transition:
+        box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 300ms cubic-bezier(0.4, 3, 0.2, 1);
+}
+
+icongroup.workspace-drop-target .icon-group-bin {
+    background: shade(@bg_color, 1.14);
+    box-shadow:
+        inset 0 1px 0 0 alpha(@highlight_color, 0.55),
+        0 0 0 1px alpha(@highlight_color, 0.45),
+        0 2px 8px alpha(black, 0.22);
+    transform: scale(1.06);
+    transition:
+        background 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+icongroup .icon-group-bin flowbox {
+    transition: opacity 140ms ease;
+}
+
+icongroup.workspace-morphed .icon-group-bin flowbox {
+    opacity: 0;
+    transition: opacity 80ms ease;
+}
+
+icongroup .workspace-collapse-arrow {
+    color: alpha(@fg_color, 0.85);
+    opacity: 0;
+    transition: opacity 140ms ease;
+}
+
+icongroup.workspace-morphed .workspace-collapse-arrow {
+    opacity: 1;
+    transition: opacity 180ms ease;
+}
+
+.reduce-transparency icongroup bin,
+.reduce-transparency icongroup .icon-group-bin {
+    background: @bg_color;
+}
+
+icongroup .add-image {
+    color: @fg_color;
+    -gtk-icon-shadow: 0 1px 0 alpha(@highlight_color, 0.2);
+}
+
+backgrounditem header {
+    padding: 0.5em 1em;
+}
+
+/*Workaround for bug with headers in popover*/
+backgrounditem header .heading {
+    margin: 0;
+}
+
+backgrounditem .close-button {
+    padding: 0.125em;
+}
+
+.reduce-transparency .add-image {
+    color: @selected_fg_color;
+}
+
+.running-indicator {
+    color: @selected_fg_color;
+    -gtk-icon-size: 9px;
+}
+
+.running-indicator:disabled {
+    color: @fg_color;
+}
+
+popover.workspace-grid-popover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+popover.workspace-grid-popover > contents {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 20px 20px 16px 20px;
+    margin: 0;
+}
+
+.workspace-grid-card,
+.workspace-grid-arrow {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.workspace-grid-content {
+    padding: 12px;
+    transition: opacity 140ms ease;
+}
+
+.reduce-transparency .workspace-grid-card,
+.reduce-transparency .workspace-grid-arrow {
+    background: @bg_color;
+}
+
+popover.workspace-grid-popover.dragging-out .workspace-grid-card,
+popover.workspace-grid-popover.dragging-out .workspace-grid-arrow,
+popover.workspace-grid-popover.dragging-out .workspace-grid-content {
+    opacity: 0.52;
+}
+
+.workspace-grid-empty {
+    color: @fg_color;
+    opacity: 0.42;
+}
+
+.workspace-window-tile-wrap {
+    transition: opacity 120ms ease;
+}
+
+.workspace-window-tile-wrap.batch-dragging {
+    opacity: 0.35;
+}
+
+.workspace-tile-check {
+    opacity: 0;
+    transition: opacity 120ms ease;
+}
+
+.workspace-window-tile-wrap.selected .workspace-tile-check {
+    opacity: 1;
+}
+
+.workspace-window-tile {
+    min-width: 88px;
+    padding: 8px 6px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition:
+        background 120ms ease,
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+}
+
+.workspace-grid-flowbox flowboxchild {
+    padding: 0;
+    border-radius: 7px;
+    outline: none;
+    outline-width: 0;
+    box-shadow: none;
+}
+
+.workspace-grid-flowbox flowboxchild:focus,
+.workspace-grid-flowbox flowboxchild:focus-visible {
+    outline: none;
+    outline-width: 0;
+    box-shadow: none;
+}
+
+.workspace-window-tile:focus,
+.workspace-window-tile:focus-visible {
+    outline: none;
+    outline-width: 0;
+}
+
+.workspace-window-tile:hover {
+    background: alpha(@fg_color, 0.08);
+}
+
+.workspace-window-tile:active {
+    background: alpha(@fg_color, 0.14);
+}
+
+.workspace-window-tile.focused {
+    background: alpha(@fg_color, 0.11);
+    box-shadow: inset 0 1px 0 0 alpha(@highlight_color, 0.25);
+}
+
+.workspace-window-tile.focused:hover {
+    background: alpha(@fg_color, 0.15);
+}
+
+.workspace-window-tile.selected {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(70, 115, 158, 0.30),
+        rgba(55, 95, 135, 0.24)
+    );
+    border-color: rgba(70, 115, 158, 0.62);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.workspace-window-tile.selected:hover {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(79, 125, 168, 0.36),
+        rgba(63, 105, 147, 0.30)
+    );
+    border-color: rgba(88, 136, 180, 0.72);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.26),
+        0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.workspace-window-tile.selected:active {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(49, 86, 122, 0.38),
+        rgba(56, 96, 136, 0.32)
+    );
+    border-color: rgba(70, 115, 158, 0.75);
+}
+
+.workspace-window-tile.focused.selected {
+    background-image: linear-gradient(
+        to bottom,
+        rgba(70, 115, 158, 0.34),
+        rgba(55, 95, 135, 0.27)
+    );
+    border-color: rgba(79, 125, 168, 0.68);
+    box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.26),
+        0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.workspace-window-tile.hidden-window .workspace-window-label {
+    opacity: 0.78;
+}
+
+.workspace-window-label {
+    font-size: 0.85em;
+}

@@ -1,0 +1,124 @@
+# Hebrew translations for extra package.
+# Copyright (C) 2019 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2019.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:25+0000\n"
+"PO-Revision-Date: 2026-12-11 20:05+0000\n"
+"Last-Translator: Automatic translation add-on <noreply-addon-"
+"autotranslate@weblate.org>\n"
+"Language-Team: Hebrew <https://l10n.elementaryos.org/projects/wingpanel/"
+"indicator-sound-extra/he/>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Weblate 2026.5\n"
+
+#: data/sound.metainfo.xml.in:11
+msgid "Sound Indicator"
+msgstr "מחוון שמע"
+
+#: data/sound.metainfo.xml.in:12
+msgid ""
+"Adjust speaker and microphone volume or see Now Playing information and "
+"media controls"
+msgstr ""
+"כוונון עצמת הרמקולים והמיקרופון או הצגת הפרטים על מה שמתנגן לרבות האפשרות "
+"לפקד על המדיה"
+
+#: data/sound.metainfo.xml.in:28
+msgid "elementary, Inc."
+msgstr "elementary בע״מ"
+
+#: data/sound.metainfo.xml.in:36
+msgid "Minor updates:"
+msgstr "עדכונים משניים:"
+
+#: data/sound.metainfo.xml.in:38 data/sound.metainfo.xml.in:52
+#: data/sound.metainfo.xml.in:65 data/sound.metainfo.xml.in:77
+#: data/sound.metainfo.xml.in:89 data/sound.metainfo.xml.in:106
+#: data/sound.metainfo.xml.in:123 data/sound.metainfo.xml.in:133
+#: data/sound.metainfo.xml.in:149
+msgid "Updated translations"
+msgstr "תרגומים עודכנו"
+
+#: data/sound.metainfo.xml.in:50 data/sound.metainfo.xml.in:62
+#: data/sound.metainfo.xml.in:75 data/sound.metainfo.xml.in:87
+#: data/sound.metainfo.xml.in:102 data/sound.metainfo.xml.in:117
+#: data/sound.metainfo.xml.in:130 data/sound.metainfo.xml.in:144
+msgid "Minor updates"
+msgstr "עדכונים משניים"
+
+#: data/sound.metainfo.xml.in:64
+msgid "Use a toggle button for muting devices instead of a switch"
+msgstr "ייעשה שימוש בכפתור בורר להשתקת התקנים במקום מתג"
+
+#: data/sound.metainfo.xml.in:104
+msgid "Use circle buttons for playback controls"
+msgstr "להשתמש בכפתורי הבחירה כפקדי נגינה"
+
+#: data/sound.metainfo.xml.in:105
+msgid "Middle-clicking the microphone indicator no longer mutes monitors"
+msgstr "לחיצה אמצעית על מחוון המיקרופון לא משתיקה עוד את המסכים"
+
+#: data/sound.metainfo.xml.in:119
+msgid "Use device form factor when available to assign more accurate icons"
+msgstr ""
+"נעשה שימוש במתווה החיצוני של המוצר כשאפשר כדי להקצות סמלים מדויקים יותר"
+
+#: data/sound.metainfo.xml.in:120
+msgid "Provide a fallback device icon when none is available"
+msgstr "אספקת סמל התקן נסיגה כשאין שום סמל אחר זמין"
+
+#: data/sound.metainfo.xml.in:121
+msgid "Fix missing switch animations"
+msgstr "הנפשות החלפה חסרות תוקנות"
+
+#: data/sound.metainfo.xml.in:122
+msgid "Use the volume step value from GNOME Settings Daemon"
+msgstr "להשתמש בערך צעד של עוצמת השמע מסוכן ההגדרות של GNOME"
+
+#: data/sound.metainfo.xml.in:132
+msgid "Show more specific icons for different types of devices"
+msgstr "הצגת סמלים יותר מדויקים לסוגים שונים של התקנים"
+
+#: data/sound.metainfo.xml.in:140
+msgid "New features"
+msgstr "יכולות חדשות"
+
+#: data/sound.metainfo.xml.in:142
+msgid "select specific input and output devices"
+msgstr "בחירה בהתקני קלט ופלט מסוימים"
+
+#: data/sound.metainfo.xml.in:146
+msgid "Hide temporary audio players when they stop"
+msgstr "נגני שמע זמניים יוסתרו כשהם נעצרים"
+
+#: data/sound.metainfo.xml.in:147
+msgid "Add a tooltip on hover"
+msgstr "נוספה חלונית עצה בעת מעבר עם העכבר"
+
+#: data/sound.metainfo.xml.in:148
+msgid "Minor visual improvements"
+msgstr "שיפורים חזותיים קלים"
+
+#~ msgid "Fix duplicate default player"
+#~ msgstr "תיקון כפילות נגן בררת מחדל"
+
+#~ msgid "Fix opacity flash during icon animation"
+#~ msgstr "הבהוב האטימות במהלך הנפשת סמלים תוקן"
+
+#~ msgid "Update default music player when changed"
+#~ msgstr "עדכון בררת המחדל של נגן המוזיקה בעת החלפתו"
+
+#~ msgid "Correctly show \"Unknown Artist\" when artist info isn't available"
+#~ msgstr "הצגת „אמן לא ידוע” בצורה נכונה אם אין מידע על האמן"
+
+#~ msgid "Performance improvements"
+#~ msgstr "שיפורי ביצועים"

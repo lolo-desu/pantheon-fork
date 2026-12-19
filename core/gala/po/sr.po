@@ -1,0 +1,764 @@
+# Serbian translation for gala.
+# Copyright (c) 2013 Rosetta Contributors and Canonical Ltd 2013
+# This file is distributed under the same license as the gala package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2013.
+# Мирослав Николић <miroslavnikolic@rocketmail.com>, 2017.
+msgid ""
+msgstr ""
+"Project-Id-Version: gala\n"
+"Report-Msgid-Bugs-To: https://github.com/elementary/gala/issues\n"
+"POT-Creation-Date: 2026-09-04 15:01+0000\n"
+"PO-Revision-Date: 2021-03-11 08:40+0000\n"
+"Last-Translator: Мирослав Николић <miroslavnikolic@rocketmail.com>\n"
+"Language-Team: Serbian <https://l10n.elementary.io/projects/desktop/gala/sr/"
+">\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 4.4.2\n"
+"X-Launchpad-Export-Date: 2017-02-21 05:47+0000\n"
+
+#: daemon/OSK/Window/Keyboard/KeyButton.vala:16
+msgid "Unknown Key"
+msgstr ""
+
+#: daemon/DBus.vala:31 daemon-gtk3/BackgroundMenu.vala:11
+msgid "Change Wallpaper…"
+msgstr "Промена позадине…"
+
+#: daemon/DBus.vala:35 daemon-gtk3/BackgroundMenu.vala:16
+msgid "Display Settings…"
+msgstr "Поставке екрана…"
+
+#: daemon/DBus.vala:41 daemon-gtk3/BackgroundMenu.vala:22
+msgid "System Settings…"
+msgstr "Системска подешавања…"
+
+#: daemon/DBus.vala:152 daemon-gtk3/BackgroundMenu.vala:47
+#, fuzzy
+#| msgid "System Settings…"
+msgid "Failed to open System Settings"
+msgstr "Системска подешавања…"
+
+#: daemon/DBus.vala:153 daemon-gtk3/BackgroundMenu.vala:48
+msgid "A handler for the “settings://” URI scheme must be installed."
+msgstr ""
+
+#: data/gala-multitaskingview.desktop.in:3
+#: data/gala-multitaskingview.desktop.in:5
+msgid "Multitasking View"
+msgstr "Преглед покренутих задатака"
+
+#: data/gala-multitaskingview.desktop.in:4
+msgid "View all open windows and workspaces"
+msgstr "Прегледајте све отворене прозоре и радне просторе"
+
+#: data/gala-other.desktop.in:3
+msgid "Other"
+msgstr "Друго"
+
+#: data/gala-other.desktop.in:4
+msgid "Fallback desktop file for notifications from outdated applications."
+msgstr "Пребаците датотеку радне површи за обавештења из застарелих програма."
+
+#: data/gala.metainfo.xml.in:11
+#, fuzzy
+#| msgid "Multitasking &amp; Window Management"
+msgid "Multitasking & Window Management"
+msgstr "Управљање прозорима и са више задатака"
+
+#: data/gala.metainfo.xml.in:12
+#, fuzzy
+#| msgid "A window &amp; compositing manager for Pantheon"
+msgid "A window & compositing manager for Pantheon"
+msgstr "Композитни и управник прозора за Пантеона"
+
+#: data/gala.metainfo.xml.in:14
+#, fuzzy
+#| msgid ""
+#| "A window &amp; compositing manager based on libmutter and designed by "
+#| "elementary for use with Pantheon."
+msgid ""
+"A window & compositing manager based on libmutter and designed by elementary "
+"for use with Pantheon."
+msgstr ""
+"Композитни и управник прозора заснован на „libmutter“ и осмишљен "
+"елементаријем за коришћење са Пантеоном."
+
+#: data/gala.metainfo.xml.in:24
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/gala.metainfo.xml.in:32 data/gala.metainfo.xml.in:45
+#: data/gala.metainfo.xml.in:63 data/gala.metainfo.xml.in:76
+#: data/gala.metainfo.xml.in:94 data/gala.metainfo.xml.in:108
+#: data/gala.metainfo.xml.in:128 data/gala.metainfo.xml.in:152
+#: data/gala.metainfo.xml.in:187 data/gala.metainfo.xml.in:199
+#: data/gala.metainfo.xml.in:214 data/gala.metainfo.xml.in:240
+#: data/gala.metainfo.xml.in:252 data/gala.metainfo.xml.in:266
+#: data/gala.metainfo.xml.in:299 data/gala.metainfo.xml.in:330
+#: data/gala.metainfo.xml.in:343 data/gala.metainfo.xml.in:358
+#: data/gala.metainfo.xml.in:375 data/gala.metainfo.xml.in:391
+#: data/gala.metainfo.xml.in:432 data/gala.metainfo.xml.in:457
+#: data/gala.metainfo.xml.in:473
+msgid "Improvements:"
+msgstr "Побољшања:"
+
+#: data/gala.metainfo.xml.in:34
+#, fuzzy
+#| msgid "Fix potential crash when taking screenshots"
+msgid "Fixed a frequent crash when using the classic session"
+msgstr "Поправља могуће урушавање приликом прављења снимка екрана"
+
+#: data/gala.metainfo.xml.in:35 data/gala.metainfo.xml.in:52
+#: data/gala.metainfo.xml.in:66 data/gala.metainfo.xml.in:78
+#: data/gala.metainfo.xml.in:96 data/gala.metainfo.xml.in:110
+#: data/gala.metainfo.xml.in:130 data/gala.metainfo.xml.in:154
+#: data/gala.metainfo.xml.in:189 data/gala.metainfo.xml.in:201
+#: data/gala.metainfo.xml.in:216 data/gala.metainfo.xml.in:242
+#: data/gala.metainfo.xml.in:254 data/gala.metainfo.xml.in:268
+#: data/gala.metainfo.xml.in:301 data/gala.metainfo.xml.in:332
+#: data/gala.metainfo.xml.in:345 data/gala.metainfo.xml.in:360
+#: data/gala.metainfo.xml.in:379 data/gala.metainfo.xml.in:395
+#: data/gala.metainfo.xml.in:438 data/gala.metainfo.xml.in:460
+#: data/gala.metainfo.xml.in:475
+msgid "Updated translations"
+msgstr "Освежени преводи"
+
+#: data/gala.metainfo.xml.in:47
+msgid "Show transient windows over their parents in the multitasking view"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:48
+msgid "Added a brand new on screen keyboard for the secure session"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:49
+msgid "Screenshotting a window now includes open menus"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:50
+msgid ""
+"On touchscreens swiping up from the bottom will now open the multitasking "
+"view"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:51
+msgid ""
+"Fixed various edge cases that could lead to glitches with minimize and "
+"maximize animations"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:65
+msgid "Fixed a frequent crash with multi monitor setups"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:111 data/gala.metainfo.xml.in:131
+#: data/gala.metainfo.xml.in:155
+msgid "Improved HiDPI support"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:132
+msgid "Improve Reduced Motion behavior"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:156
+#, fuzzy
+#| msgid "Improve window shadows for legacy apps"
+msgid "Improved render performance"
+msgstr "Побољшава сенке прозора за старе програме"
+
+#: data/gala.metainfo.xml.in:157
+msgid "Reveal dock and panel in sync when starting"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:158
+#, fuzzy
+#| msgid "Duration of the workspace switch animation"
+msgid "Improved workspace switch dock animation"
+msgstr "Трајање анимације промене радног простора"
+
+#: data/gala.metainfo.xml.in:159
+msgid "Picture-in-Picture windows now have rounded corners"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:269
+msgid "Window state is now saved on sleep and shutdown"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:270
+msgid "Remove scaling effect from menus"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:271
+msgid "Swipe up to close windows in Multitasking View"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:302
+msgid "Fixed rare crash when a dock window was killed"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:303
+msgid "Added interactive screenshot shortcut"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:304
+#, fuzzy
+#| msgid "Fix potential crash when taking screenshots"
+msgid "Fixed crash when using tiling shortcuts"
+msgstr "Поправља могуће урушавање приликом прављења снимка екрана"
+
+#: data/gala.metainfo.xml.in:333
+#, fuzzy
+#| msgid "Improve window shadows for legacy apps"
+msgid "Improved shadows performance"
+msgstr "Побољшава сенке прозора за старе програме"
+
+#: data/gala.metainfo.xml.in:377
+#, fuzzy
+#| msgid "Fix potential crash when taking screenshots"
+msgid "Fix a potential crash when moving windows between workspaces"
+msgstr "Поправља могуће урушавање приликом прављења снимка екрана"
+
+#: data/gala.metainfo.xml.in:378
+#, fuzzy
+#| msgid "Fix notification position after changing DPI"
+msgid "Fix notification animation when entering multitasking view"
+msgstr "Поправља положај обавештења након промене ТПИ"
+
+#: data/gala.metainfo.xml.in:393
+#, fuzzy
+#| msgid "Multitasking View"
+msgid "Improve keyboard navigation in Multitasking View"
+msgstr "Преглед покренутих задатака"
+
+#: data/gala.metainfo.xml.in:394
+msgid "Change panel color at the same time as wallpaper transition"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:434
+msgid ""
+"Changing the wallpaper or going to sleep respects the \"Reduce Motion\" "
+"option"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:435
+msgid "Use appropriate drag-and-drop pointers when moving windows"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:436
+msgid "Fix the issue when gestures in the multitasking view might stop working"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:437
+msgid "Improve dynamic workspaces behaviour with multiple monitors"
+msgstr ""
+
+#: data/gala.metainfo.xml.in:459
+msgid "Improve handling of move-to-workspace shortcut"
+msgstr ""
+
+#: lib/AppSystem/App.vala:51
+msgctxt "program"
+msgid "Unknown"
+msgstr ""
+
+#: src/Dialogs/CloseDialog.vala:23
+#, c-format
+msgid "“%s” is not responding"
+msgstr ""
+
+#: src/Dialogs/CloseDialog.vala:25
+msgid "Application is not responding"
+msgstr ""
+
+#: src/Dialogs/CloseDialog.vala:28
+msgid ""
+"You may choose to wait a short while for the application to continue, or "
+"force it to quit entirely."
+msgstr ""
+
+#: src/Dialogs/CloseDialog.vala:29
+msgid "Force Quit"
+msgstr ""
+
+#: src/Dialogs/CloseDialog.vala:30
+msgid "Wait"
+msgstr ""
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:23
+#, c-format
+msgid "“%s” wants to inhibit system shortcuts"
+msgstr ""
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:25
+msgid "An application wants to inhibit system shortcuts"
+msgstr ""
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:28
+msgid "All system shortcuts will be redirected to the application."
+msgstr ""
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:29
+msgid "Allow"
+msgstr ""
+
+#: src/Dialogs/InhibitShortcutsDialog.vala:30
+msgid "Deny"
+msgstr ""
+
+#: src/Misc/DesktopIntegration.vala:213
+msgid "Window has already focus"
+msgstr ""
+
+#. / TRANSLATORS: %s represents a timestamp here
+#: src/Misc/ScreenshotManager.vala:103
+#, c-format
+msgid "Screenshot from %s"
+msgstr "Снимак екрана из „%s“"
+
+#. / TRANSLATORS: %s represents a name of file manager
+#: src/Misc/ScreenshotManager.vala:168
+#, c-format
+msgid "Show in %s"
+msgstr ""
+
+#: src/Misc/ScreenshotManager.vala:175 src/Misc/ScreenshotManager.vala:616
+#, fuzzy
+#| msgid "Screenshots"
+msgid "Screenshot taken"
+msgstr "Снимци екрана"
+
+#: src/Misc/ScreenshotManager.vala:176
+msgid "Screenshot is saved to clipboard"
+msgstr ""
+
+#: src/Misc/ScreenshotManager.vala:176
+msgid "Screenshot saved to screenshots folder"
+msgstr ""
+
+#: src/Misc/ScreenshotManager.vala:531
+msgid "Screenshots"
+msgstr "Снимци екрана"
+
+#: src/Misc/WindowMenuManager.vala:91
+msgid "Take Screenshot"
+msgstr "Направи снимак екрана"
+
+#: src/Misc/WindowMenuManager.vala:97
+msgid "Always on Top"
+msgstr "Увек на врху"
+
+#: src/Misc/WindowMenuManager.vala:99
+#, fuzzy
+#| msgid "Always on Visible Workspace"
+msgid "Show on all Workspaces"
+msgstr "Увек на видљивом радном простору"
+
+#: src/Misc/WindowMenuManager.vala:101
+msgid "Move to Workspace Left"
+msgstr "Премести на леви радни простор"
+
+#: src/Misc/WindowMenuManager.vala:103
+msgid "Move to Workspace Right"
+msgstr "Премести на десни радни простор"
+
+#: src/Misc/WindowMenuManager.vala:115
+msgid "Move"
+msgstr "Премести"
+
+#: src/Misc/WindowMenuManager.vala:121
+msgid "Resize"
+msgstr "Промени величину"
+
+#: src/Misc/WindowMenuManager.vala:127
+msgid "Maximize"
+msgstr "Увећај"
+
+#: src/Misc/WindowMenuManager.vala:131
+msgid "Untile"
+msgstr ""
+
+#: src/Misc/WindowMenuManager.vala:131
+msgid "Unmaximize"
+msgstr "Поништи увећање"
+
+#: src/Misc/WindowMenuManager.vala:142
+msgid "Minimize"
+msgstr "Умањи"
+
+#: src/Misc/WindowMenuManager.vala:148
+msgid "Close"
+msgstr "Затвори"
+
+#: src/Widgets/WindowSwitcher/WindowSwitcher.vala:57
+msgid "Window switcher"
+msgstr ""
+
+#: src/WindowManager.vala:1302
+#, c-format
+msgid "Changes will automatically revert after %i second."
+msgid_plural "Changes will automatically revert after %i seconds."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/WindowManager.vala:1309
+#, fuzzy
+#| msgid "Display Settings…"
+msgid "Keep new display settings?"
+msgstr "Поставке екрана…"
+
+#: src/WindowManager.vala:1313
+#, fuzzy
+#| msgid "System Settings…"
+msgid "Keep Settings"
+msgstr "Системска подешавања…"
+
+#: src/WindowManager.vala:1314
+msgid "Use Previous Settings"
+msgstr ""
+
+#~ msgid "Hide"
+#~ msgstr "Сакриј"
+
+#, fuzzy
+#~| msgid "Enable rounded corner mask"
+#~ msgid "Scale rounded corners per-display"
+#~ msgstr "Укључује заобљену маску ћошка"
+
+#, fuzzy
+#~ msgid "Avoid accidentally selecting windows in the window switcher"
+#~ msgstr ""
+#~ "Непрозирност прозора који се налазе у позадини у алт-таб-измењивачу."
+
+#, fuzzy
+#~ msgid "Prevent window titles from being wider than the window switcher"
+#~ msgstr ""
+#~ "Непрозирност прозора који се налазе у позадини у алт-таб-измењивачу."
+
+#, fuzzy
+#~ msgid "Correctly set the scale of app icons in the window switcher"
+#~ msgstr ""
+#~ "Непрозирност прозора који се налазе у позадини у алт-таб-измењивачу."
+
+#, fuzzy
+#~ msgid "Dim the parents of modal dialogs"
+#~ msgstr ""
+#~ "Прави родитељске прозоре који израђају модално прикачено прозорче које је "
+#~ "пригушено"
+
+#~ msgid "applications-other"
+#~ msgstr "applications-other"
+
+#, fuzzy
+#~| msgid "Fix potential crash when taking screenshots"
+#~ msgid "Fix a potential crash while changing wallpapers"
+#~ msgstr "Поправља могуће урушавање приликом прављења снимка екрана"
+
+#~ msgid "Close the Alt + Tab switcher by pressing Esc without releasing Alt"
+#~ msgstr ""
+#~ "Затвара Алт + Табулатор пребацивача притиском на Есц без отпуштања Алт-а"
+
+#~ msgid "Increase maximum zoom level and provide feedback when unable to zoom"
+#~ msgstr ""
+#~ "Повећава највећи ниво увеличања и обезбеђује повратни одговор када не "
+#~ "може да зумира"
+
+#~ msgid "Show a context menu when secondary clicking the background"
+#~ msgstr "Приказује приручни изборник приликом секундарног клика позадине"
+
+#, fuzzy
+#~| msgid "Fix potential crash when taking screenshots"
+#~ msgid "Always play shutter sound when taking screenshots"
+#~ msgstr "Поправља могуће урушавање приликом прављења снимка екрана"
+
+#~ msgid ""
+#~ "Fix “Always on Visible Workspace” windows disappearing when changing "
+#~ "workspaces"
+#~ msgstr ""
+#~ "Поправља нестајање прозора „Увек на видљивом радном прозору“ приликом "
+#~ "промене радних простора"
+
+#~ msgid ""
+#~ "Fix windows on non-primary displays disappearing when changing workspaces"
+#~ msgstr ""
+#~ "Поправља нестајање прозора на не-примарним екранима приликом промене "
+#~ "радних простора"
+
+#~ msgid ""
+#~ "Fix crash when changing workspaces while a transient window is opening"
+#~ msgstr ""
+#~ "Поправља урушавање приликом промене радних простора када је прелазни "
+#~ "прозор у отварању"
+
+#~ msgid "Don't show Gala Background Services in the dock"
+#~ msgstr "Не приказује услуге Гала позадине у луци"
+
+#~ msgid "Fixes for media key handling"
+#~ msgstr "Исправке за руковање тастером медија"
+
+#~ msgid "Show keyboard shortcuts in HeaderBar menus"
+#~ msgstr "Приказује пречице тастатуре у изборнику траке заглавља"
+
+#~ msgid "Fix animations for moving and maximizing tiled windows"
+#~ msgstr ""
+#~ "Поправља анимације за премештање и максимално увећање поплочамих прозора"
+
+#~ msgid "multitasking-view"
+#~ msgstr "multitasking-view"
+
+#~ msgid "Does the display look OK?"
+#~ msgstr "Да ли екран изгледа како треба?"
+
+#~ msgid "Keep This Configuration"
+#~ msgstr "Задржи ове поставке"
+
+#~ msgid "Restore Previous Configuration"
+#~ msgstr "Врати претходно подешавање"
+
+#~ msgid "Action for the top left corner"
+#~ msgstr "Радња горњег левог угла"
+
+#~ msgid "Algorithm for window overview layout"
+#~ msgstr "Правило распореда прегледа прозора"
+
+#, fuzzy
+#~ msgid "Choose the algorithm used for exposing the windows."
+#~ msgstr "Изаберите правило за излагање прозора прегледима"
+
+#~ msgid "Action for the top right corner"
+#~ msgstr "Радња горњег десног угала"
+
+#~ msgid "Action for the bottom left corner"
+#~ msgstr "Радња доњег левог угла"
+
+#~ msgid "Action for the bottom right corner"
+#~ msgstr "Радња доњег десног угла"
+
+#, fuzzy
+#~ msgid ""
+#~ "The command that will be executed for the hot corner action 'custom-"
+#~ "command' or multiple"
+#~ msgstr ""
+#~ "Наредба која ће бити извршена за радњу врућег угла „custom-command“ или "
+#~ "више"
+
+#, fuzzy
+#~ msgid ""
+#~ "If you just put a single command, it will be used for every hot corner "
+#~ "assigned to 'custom-command'. If you instead use the pattern 'hotcorner-"
+#~ "topleft:command;;hotcorner-bottomright:command' the specific commands "
+#~ "will be used per hotcorner. Possible identifiers are 'hotcorner-[topleft; "
+#~ "topright; bottomleft; bottomright]' followed by a ':' and then the "
+#~ "command. ';;' is used as delimiter between command defintions."
+#~ msgstr ""
+#~ "Ако унесете само једну наредбу, биће коришћена за сваки врући корнер "
+#~ "додељен произвољној наредби (custom-command). Али ако користите шаблон "
+#~ "„hotcorner-topleft:command;;hotcorner-bottomright:command“ нарочита "
+#~ "наредба биће коришћена за врући угао. Могући одредници су „hotcorner-"
+#~ "[topleft; topright; bottomleft; bottomright]“ за којима следи : а затим "
+#~ "наредба. „;;“ се користе као ограничавач између дефиниција наредби."
+
+#~ msgid "Enable edge tiling when dropping windows on screen edges"
+#~ msgstr "Укључује поплочавање ивице приликом пуштања прозора на ивице екрана"
+
+#~ msgid ""
+#~ "If enabled, dropping windows on vertical screen edges maximizes them "
+#~ "vertically and resizes them horizontally to cover half of the available "
+#~ "area. Dropping windows on the top screen edge maximizes them completely."
+#~ msgstr ""
+#~ "Ако је укључено, пуштање прозора на усправним ивицама екрана их повећава "
+#~ "усправно и мења им величину водоравно како би покрили половину "
+#~ "расположивог простора. Пуштање прозора на горњу ивицу екрана их повећава "
+#~ "у потпуности."
+
+#~ msgid "Panel main menu action"
+#~ msgstr "Радња главног изборника панела"
+
+#, fuzzy
+#~ msgid ""
+#~ "Sets the command to run when the panel-main-menu keybinding is pressed."
+#~ msgstr ""
+#~ "Подешава наредбу за извршавање када се притисне свеза тастера главног "
+#~ "изборника панела"
+
+#~ msgid "Enable dynamic workspace instead of static ones"
+#~ msgstr "Укључује динамички радни простор уместо статичког"
+
+#, fuzzy
+#~ msgid ""
+#~ "Use a dynamically increasing or decreasing number, as needed, of "
+#~ "workspaces instead of a static, fixed number."
+#~ msgstr ""
+#~ "Користи динамички повећаван или умањен број, по потрби, радних простора "
+#~ "уместо статичког, сталног броја"
+
+#~ msgid "Names that are recognized as dock windows for the window switcher"
+#~ msgstr "Називи који се препознају као прозори луке за измењивач прозора"
+
+#, fuzzy
+#~ msgid ""
+#~ "When launching the window-switcher, Gala iterates over this list and "
+#~ "attempts to find a window matching the names. If it does, it will hide "
+#~ "this window and fade it back in, once the the switcher is closed."
+#~ msgstr ""
+#~ "Приликом покретања измењивача прозора, гала се понавља у овом списку и "
+#~ "покушава да нађе прозор који одговара називу. Ако то ради, сакриће овај "
+#~ "прозор и полако ће га приказати назад, када се затвори измењивач."
+
+#, fuzzy
+#~ msgid "Automatically move maximized windows to a new workspace"
+#~ msgstr "Прегледајте све отворене прозоре и радне просторе"
+
+#~ msgid "Shortcut to move to first workspace"
+#~ msgstr "Пречица за прелазак на први радни простор"
+
+#~ msgid "Shortcut to move to last workspace"
+#~ msgstr "Пречица за прелазак на други радни простор"
+
+#~ msgid "Shortcut to move the current window to first workspace"
+#~ msgstr "Пречица за премештање текућег прозора на први радни простор"
+
+#~ msgid "Shortcut to move the current window to last workspace"
+#~ msgstr "Пречица за премештање текућег прозора на последњи радни простор"
+
+#~ msgid "Zoom in"
+#~ msgstr "Увећава"
+
+#~ msgid "Zoom out"
+#~ msgstr "Умањује"
+
+#~ msgid "Shortcut to open the window overview"
+#~ msgstr "Пречица за отварање претпрегледа прозора"
+
+#~ msgid "Shortcut to open the window overview for all windows"
+#~ msgstr "Пречица за отварање претпрегледа прозора за све прозоре"
+
+#~ msgid "Cycle to the next workspace to the right or to back to the first"
+#~ msgstr "Кружи до следећег радног простора на десно или се враћа на први"
+
+#~ msgid "Cycle to next keyboard layout"
+#~ msgstr "Кружи до следећег распореда тастатуре"
+
+#~ msgid "Cycle to previous keyboard layout"
+#~ msgstr "Кружи до претходног распореда тастатуре"
+
+#~ msgid "Attach modal dialogs"
+#~ msgstr "Прикачиње модалне прозорчиће"
+
+#~ msgid ""
+#~ "When true, instead of having independent titlebars, modal dialogs appear "
+#~ "attached to the titlebar of the parent window and are moved together with "
+#~ "the parent window."
+#~ msgstr ""
+#~ "Када је изабрано, уместо независних трака наслова, модални прозорчићи се "
+#~ "појављују прикачени на траку наслова родитељског прозора и премештају се "
+#~ "заједно са родитељским прозором."
+
+#~ msgid "Arrangement of buttons on the titlebar"
+#~ msgstr "Поредак дугмади на траци наслова"
+
+#~ msgid ""
+#~ "Arrangement of buttons on the titlebar. The value should be a string, "
+#~ "such as \"menu:minimize,maximize,spacer,close\"; the colon separates the "
+#~ "left corner of the window from the right corner, and the button names are "
+#~ "comma-separated. Duplicate buttons are not allowed. Unknown button names "
+#~ "are silently ignored so that buttons can be added in future metacity "
+#~ "versions without breaking older versions. A special spacer tag can be "
+#~ "used to insert some space between two adjacent buttons."
+#~ msgstr ""
+#~ "Распоред дугмића на траци наслова. Вредност треба да буде низ, као што је "
+#~ "„menu:minimize,maximize,spacer,close“; двотачка раздваја леви угао "
+#~ "прозора од десног угла, а називи дугмића су раздвојени зарезом. "
+#~ "Удвостручени дугмићи нису дозвољени. Непознати називи дугмића се ћутке "
+#~ "занемарују тако да дугмићи могу да се додају у наредним верзијама "
+#~ "метаситија без нарушавања старијих верзија. Посебна ознака размака може "
+#~ "да се користи за уметање размака између два суседна дугмета."
+
+#~ msgid "Background-image used in the workspace-switcher"
+#~ msgstr "Позадинска слика која се користи у измењивачу радних простора"
+
+#~ msgid "Enable Animations"
+#~ msgstr "Укључује анимације"
+
+#~ msgid ""
+#~ "Whether animations should be displayed. Note: This is a global key, it "
+#~ "changes the behaviour of the window manager, the panel etc."
+#~ msgstr ""
+#~ "Да ли ће приказивати анимације. Напомена: Ово је општи кључ који мења "
+#~ "понашање управника прозора, панела итд."
+
+#, fuzzy
+#~ msgid "Duration of the open animation"
+#~ msgstr "Трајање анимације затварања"
+
+#~ msgid "Duration of the snap animation as used by maximize/unmaximize"
+#~ msgstr "Трајање анимације снимка како је користе увећање/умањење"
+
+#~ msgid "Duration of the close animation"
+#~ msgstr "Трајање анимације затварања"
+
+#~ msgid "Duration of the minimize animation"
+#~ msgstr "Трајање анимације умањивања"
+
+#~ msgid "Duration of the menu mapping animation"
+#~ msgstr "Трајање анимације мапирања изборника"
+
+#~ msgid "Defines the shadow of normal focused windows"
+#~ msgstr "Дефинише сенку нормално фокусираних прозора"
+
+#, fuzzy
+#~ msgid ""
+#~ "The first value is the radius of the blur of the shadow, the second one "
+#~ "the top fade (which is usually just -1), the third and fourth the x- and "
+#~ "y-offset and the last the opacity. So [blur-radius, top-fade, x-offset, y-"
+#~ "offset, opacity]."
+#~ msgstr ""
+#~ "Прва вредност је полупречник замућења сенке, друга је ишчезавање врха "
+#~ "(која је обично само -1), трећа и четврта су водоравни и усправни померај "
+#~ "а последње је непрозирност. Тако да имамо [полипречник-замућења, "
+#~ "ишчезавање-врха, х-померај, y-померај, непрозирност]"
+
+#~ msgid "Defines the shadow of a normal unfocused window"
+#~ msgstr "Дефинише сенку нормалног нефокусираног прозора"
+
+#, fuzzy
+#~ msgid "See normal-focused."
+#~ msgstr "Видите „normal-focused“"
+
+#~ msgid "Defines the shadow of a menu"
+#~ msgstr "Дефинише сенку изборника"
+
+#~ msgid "Defines the shadow of a focused dialog"
+#~ msgstr "Дефинише сенку фокусираног прозорчића"
+
+#~ msgid "Defines the shadow of an unfocused dialog"
+#~ msgstr "Дефинише сенку одфокусираног прозорчића"
+
+#~ msgid "Disable all notifications"
+#~ msgstr "Искључује сва обавештења"
+
+#~ msgid "Enable bubbles"
+#~ msgstr "Укључује облачиће"
+
+#~ msgid "Enable sounds"
+#~ msgstr "Укључује звуке"
+
+#~ msgid "Show missed notifications in notification center"
+#~ msgstr "Приказује пропуштена обавештења у обавештајном центру"
+
+#~ msgid "Corner radius"
+#~ msgstr "Полупречник ћошка"
+
+#~ msgid "Disable corner mask on fullscreen"
+#~ msgstr "Искључује маску ћошка у пуном екрану"
+
+#~ msgid "Only show corner masks on primary monitor"
+#~ msgstr "Приказује само маске ћошкова на главном монитору"
+
+#~ msgid "Cancel"
+#~ msgstr "Откажи"

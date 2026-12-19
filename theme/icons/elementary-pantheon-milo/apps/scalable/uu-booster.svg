@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- SATIN MIDNIGHT-INDIGO TILE BASE (FAITHFUL TO NETEASE UU 6.x UI PALETTE) -->
+    <linearGradient id="uu_tile_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#30386e"/>
+      <stop offset="0.26" stop-color="#222854"/>
+      <stop offset="0.68" stop-color="#171c3d"/>
+      <stop offset="1" stop-color="#0f132b"/>
+    </linearGradient>
+    <!-- SUBTLE COOL TOP STUDIO SHEEN -->
+    <radialGradient id="uu_top_sheen" gradientUnits="userSpaceOnUse" cx="64" cy="22" r="64">
+      <stop offset="0" stop-color="#8efcf0" stop-opacity="0.12"/>
+      <stop offset="0.52" stop-color="#28d8c8" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#0f132b" stop-opacity="0"/>
+    </radialGradient>
+    <!-- LUMINOUS TURQUOISE-TEAL RADIANT BACKLIGHT BEHIND UU EMBLEM -->
+    <radialGradient id="uu_core_aura" gradientUnits="userSpaceOnUse" cx="64" cy="64" r="46">
+      <stop offset="0" stop-color="#1cf2dc" stop-opacity="0.30"/>
+      <stop offset="0.48" stop-color="#00c4b4" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#0d1b3a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- EXACT OFFICIAL NETEASE UU CONCENTRIC EMBLEM PATHS -->
+    <path id="uu_outer_path"
+          d="M 67.250,32.771 A 31.000,31.000 0 0,1 81.335,89.300 C 74.039,94.221 66.800,95.000 64.000,101.800 C 61.200,95.000 53.961,94.221 46.665,89.300 A 31.000,31.000 0 0,1 60.750,32.771 L 60.750,38.963 A 24.850,24.850 0 1,0 67.250,38.963 Z"/>
+    <path id="uu_inner_path"
+          d="M 67.250,45.185 A 18.700,18.700 0 1,1 60.750,45.185 L 60.750,51.478 A 12.550,12.550 0 1,0 67.250,51.478 Z"/>
+    <clipPath id="uu_emblem_clip">
+      <use href="#uu_outer_path"/>
+      <use href="#uu_inner_path"/>
+    </clipPath>
+
+    <!-- LUMINOUS NETEASE UU TURQUOISE-MINT -> CYAN-TEAL FILL -->
+    <linearGradient id="uu_emblem_fill" gradientUnits="userSpaceOnUse" x1="64" y1="32" x2="64" y2="102">
+      <stop offset="0" stop-color="#70fff0"/>
+      <stop offset="0.28" stop-color="#1ae6d2"/>
+      <stop offset="0.68" stop-color="#00cbb9"/>
+      <stop offset="1" stop-color="#00a69d"/>
+    </linearGradient>
+    <!-- VOLUMETRIC TOP-LEFT STUDIO GLOSS -->
+    <radialGradient id="uu_emblem_gloss" gradientUnits="userSpaceOnUse" cx="52" cy="40" fx="48" fy="36" r="46">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.48"/>
+      <stop offset="0.42" stop-color="#b6fff6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#00d2c4" stop-opacity="0"/>
+    </radialGradient>
+    <!-- LOWER VOLUMETRIC DEPTH SHADING -->
+    <radialGradient id="uu_emblem_depth" gradientUnits="userSpaceOnUse" cx="72" cy="96" r="42">
+      <stop offset="0" stop-color="#005d60" stop-opacity="0.34"/>
+      <stop offset="0.65" stop-color="#007f7c" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#007f7c" stop-opacity="0"/>
+    </radialGradient>
+    <!-- CRISP UPPER CATCH-LIGHT RIM -->
+    <linearGradient id="uu_emblem_rim" gradientUnits="userSpaceOnUse" x1="64" y1="32" x2="64" y2="88">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.86"/>
+      <stop offset="0.45" stop-color="#c4fff8" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#00d2c4" stop-opacity="0.04"/>
+    </linearGradient>
+
+    <!-- TACTILE DROP SHADOW + TURQUOISE AMBIENT GLOW -->
+    <filter id="uu_emblem_shadow" x="-22%" y="-22%" width="144%" height="148%">
+      <feDropShadow dx="0" dy="2.8" stdDeviation="2.4" flood-color="#050817" flood-opacity="0.68"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="#00e6d2" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW (baseline y=118.0, alpha [91,49,21,13,4]) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. TILE BASE & SEMI-SKEUOMORPHIC NETEASE UU ARTWORK (x=12.5, y=15.5, w=103, h=103, rx=10) -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Satin Midnight-Indigo Surface -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#uu_tile_bg)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#uu_top_sheen)"/>
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#uu_core_aura)"/>
+
+    <!-- Ultra-Subtle Optical Speed/Radar Rings -->
+    <circle cx="64" cy="63.6" r="41" fill="none" stroke="#3ef8e4" stroke-opacity="0.07" stroke-width="0.9"/>
+    <circle cx="64" cy="63.6" r="54" fill="none" stroke="#3ef8e4" stroke-opacity="0.045" stroke-width="0.9"/>
+
+    <!-- Sculpted Volumetric NetEase UU Concentric Emblem -->
+    <g filter="url(#uu_emblem_shadow)">
+      <use href="#uu_outer_path" fill="url(#uu_emblem_fill)"/>
+      <use href="#uu_inner_path" fill="url(#uu_emblem_fill)"/>
+    </g>
+
+    <!-- Clipped Internal Volumetric Gloss, Depth & Inset Top Specular Rim -->
+    <g clip-path="url(#uu_emblem_clip)">
+      <rect x="28" y="28" width="72" height="78" fill="url(#uu_emblem_gloss)"/>
+      <rect x="28" y="28" width="72" height="78" fill="url(#uu_emblem_depth)"/>
+      <use href="#uu_outer_path" fill="none" stroke="url(#uu_emblem_rim)" stroke-width="1.4" transform="translate(0, 0.7)"/>
+      <use href="#uu_inner_path" fill="none" stroke="url(#uu_emblem_rim)" stroke-width="1.3" transform="translate(0, 0.7)"/>
+    </g>
+
+    <!-- Razor-Crisp Outer Contour -->
+    <use href="#uu_outer_path" fill="none" stroke="#005456" stroke-opacity="0.32" stroke-width="0.65"/>
+    <use href="#uu_inner_path" fill="none" stroke="#005456" stroke-opacity="0.32" stroke-width="0.65"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.36"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.56" stroke-width="1"/>
+</svg>

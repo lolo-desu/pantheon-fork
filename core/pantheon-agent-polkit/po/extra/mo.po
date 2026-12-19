@@ -1,0 +1,61 @@
+# Moldavian translations for extra package.
+# Copyright (C) 2018 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2018.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-04 17:54+0000\n"
+"PO-Revision-Date: 2024-08-07 17:16+0000\n"
+"Last-Translator: anonymous <noreply@weblate.org>\n"
+"Language-Team: Moldovan <https://l10n.elementary.io/projects/desktop/polkit-"
+"agent-extra/mo/>\n"
+"Language: mo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.6.2\n"
+
+#: data/agent-polkit.desktop.in.in:2
+msgid "Authentication Dialog"
+msgstr "Dialogul de autentificare"
+
+#: data/agent-polkit.metainfo.xml.in:10
+msgid "Authentication Agent"
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:11
+msgid "Approve or deny access to administrative powers"
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:13
+msgid ""
+"The authentication agent appears whenever an application wants to request "
+"permission to use administrative powers."
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:35
+msgid "elementary, Inc."
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:44 data/agent-polkit.metainfo.xml.in:56
+#: data/agent-polkit.metainfo.xml.in:69 data/agent-polkit.metainfo.xml.in:78
+#: data/agent-polkit.metainfo.xml.in:86 data/agent-polkit.metainfo.xml.in:94
+#: data/agent-polkit.metainfo.xml.in:103 data/agent-polkit.metainfo.xml.in:111
+msgid "Updated translations"
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:68
+msgid "Always on top and centered"
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:77
+msgid "Update to the latest platform libraries"
+msgstr ""
+
+#: data/agent-polkit.metainfo.xml.in:102
+msgid "Fix a potential issue when ending the session"
+msgstr ""

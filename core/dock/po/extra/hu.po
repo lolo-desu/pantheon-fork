@@ -1,0 +1,71 @@
+# Hungarian translations for extra package.
+# Copyright (C) 2024 THE extra'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extra package.
+# Automatically generated, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: extra\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-25 16:31+0000\n"
+"PO-Revision-Date: 2025-06-26 09:55+0000\n"
+"Last-Translator: TomiOhl <ohlslager.tom@gmail.com>\n"
+"Language-Team: Hungarian <https://l10n.elementaryos.org/projects/desktop/"
+"dock-extra/hu/>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
+
+#: data/dock.metainfo.xml.in:11
+msgid "Dock"
+msgstr "Dokk"
+
+#: data/dock.metainfo.xml.in:12
+msgid "Launch apps and switch between them"
+msgstr "Alkalmazások megnyitása és váltás köztük"
+
+#: data/dock.metainfo.xml.in:21
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/dock.metainfo.xml.in:29 data/dock.metainfo.xml.in:40
+#: data/dock.metainfo.xml.in:53 data/dock.metainfo.xml.in:65
+#: data/dock.metainfo.xml.in:80 data/dock.metainfo.xml.in:86
+#: data/dock.metainfo.xml.in:92 data/dock.metainfo.xml.in:107
+#: data/dock.metainfo.xml.in:119
+msgid "Updated translations"
+msgstr "Frissített fordítások"
+
+#: data/dock.metainfo.xml.in:93
+msgid "Open context menus with long-press"
+msgstr "Menük megnyitása hosszú érintéssel"
+
+#: data/dock.metainfo.xml.in:94
+msgid "Cycle through windows when hovering over an app with drag-and-drop"
+msgstr "Ablakok váltogatása objektumok az alkalmazás fölé húzásakor"
+
+#: data/dock.metainfo.xml.in:95
+msgid "Improve memory usage"
+msgstr "Memóriahasználat javítása"
+
+#: data/dock.metainfo.xml.in:96
+msgid "Fix dock bounds when hide mode is 'Never'"
+msgstr "A Dokk határainak javítása 'Soha' elrejtési módot használva"
+
+#: data/dock.metainfo.xml.in:120
+msgid "Fixes a crash when dragging a file that's not a launcher to the dock"
+msgstr "Összeomlás javítva nem indítófájl dokkra húzásakor"
+
+#: data/dock.metainfo.xml.in:121
+msgid ""
+"Hide badges, progressbars, and running indicators while dragging a launcher"
+msgstr ""
+"Buborékok, előrehaladási jelzések és futásindikátorok elrejtése indítóikon "
+"húzásakor"
+
+#: data/dock.metainfo.xml.in:135
+msgid "Complete rewrite 🎉️"
+msgstr "Teljes újraírás 🎉️"

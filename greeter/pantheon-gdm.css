@@ -1,0 +1,399 @@
+/* ==========================================================================
+ * Pantheon 8 (elementary OS 8 / Granite 7 Dark) Theme Overlay for GDM 51
+ * - Pure CSS styling: preserves 100% of GNOME Shell actor tree and behavior.
+ * - Matches live desktop: IBM Plex Sans SC, 10px unified radius, elementary
+ *   Blueberry (#3689e6) default accent (dynamically substituted from active Pantheon
+ *   gtk-theme / accent-color by apply-pantheon-gdm.sh), 32px transparent Wingpanel top bar with crisp
+ *   dual-layer shadows, and semi-skeuomorphic frosted dark glass login card.
+ * ========================================================================== */
+
+stage {
+  font-family: "IBM Plex Sans", "IBM Plex Sans SC", "Noto Sans CJK SC", sans-serif;
+  -st-accent-color: #3689e6;
+  -st-accent-fg-color: #ffffff;
+}
+
+/* --- Full-bleed frosted wallpaper backdrop (embedded inside gresource) --- */
+#lockDialogGroup {
+  background-color: #1c1d20;
+  background-image: url("resource:///org/gnome/shell/theme/pantheon-gdm-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.screen-shield-background {
+  background-color: #1c1d20;
+  background-image: url("resource:///org/gnome/shell/theme/pantheon-gdm-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* --- Wingpanel-matched 32px transparent top bar with crisp drop-shadow --- */
+#panel.login-screen,
+#panel.unlock-screen {
+  height: 32px;
+  background-color: transparent;
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(0, 0, 0, 0.28);
+  background-gradient-end: rgba(0, 0, 0, 0.0);
+  box-shadow: none;
+  border: none;
+  font-family: "IBM Plex Sans", "IBM Plex Sans SC", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#panel.login-screen .panel-button,
+#panel.unlock-screen .panel-button {
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+  icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+  transition-duration: 140ms;
+}
+
+#panel.login-screen .panel-button:hover,
+#panel.login-screen .panel-button:focus,
+#panel.unlock-screen .panel-button:hover,
+#panel.unlock-screen .panel-button:focus {
+  box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.14);
+}
+
+#panel.login-screen .panel-button:active,
+#panel.login-screen .panel-button:checked,
+#panel.unlock-screen .panel-button:active,
+#panel.unlock-screen .panel-button:checked {
+  box-shadow: inset 0 0 0 100px rgba(255, 255, 255, 0.24);
+}
+
+#panel.login-screen .panel-button .system-status-icon,
+#panel.unlock-screen .panel-button .system-status-icon {
+  icon-size: 16px;
+  padding: 0 4px;
+  margin: 0 2px;
+  icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+}
+
+#panel.login-screen .panel-button.clock-display .clock,
+#panel.unlock-screen .panel-button.clock-display .clock {
+  border-radius: 6px;
+  padding: 0 10px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78);
+}
+
+/* --- Pantheon 8 dark popover menus (Power / Network / Clock / Session) --- */
+.popup-menu-content {
+  background-color: rgba(38, 38, 40, 0.96);
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 10px;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.56),
+    0 2px 6px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.popup-menu-item {
+  border-radius: 6px;
+  color: #f4f4f6;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:focus,
+.popup-menu-item:selected {
+  background-color: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+}
+
+.popup-menu-item:active {
+  background-color: rgba(54, 137, 230, 0.35);
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+.quick-toggle {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #f4f4f6;
+}
+
+.quick-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+.quick-toggle:checked {
+  background-color: #3689e6;
+  color: #ffffff;
+}
+
+.quick-toggle:checked:hover {
+  background-color: #4a98f0;
+}
+
+.slider {
+  -barlevel-active-background-color: #3689e6;
+  -barlevel-active-border-color: #3689e6;
+  -barlevel-background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* --- Login Dialog container --- */
+.login-dialog {
+  background-color: transparent;
+  border: none;
+  color: #fafafa;
+}
+
+/* --- Pantheon 8 frosted dark glass user list cards --- */
+.login-dialog-user-list-view {
+  width: 24em;
+}
+
+.login-dialog-user-list-view .login-dialog-user-list {
+  spacing: 12px;
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item {
+  color: #fafafa;
+  background-color: rgba(34, 34, 37, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.50),
+    0 2px 6px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  transition-duration: 150ms;
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover {
+  background-color: rgba(44, 44, 48, 0.86);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus {
+  color: #ffffff;
+  background-color: rgba(40, 44, 52, 0.88);
+  border: 1px solid rgba(54, 137, 230, 0.90);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.56),
+    0 2px 8px rgba(0, 0, 0, 0.38),
+    inset 0 0 0 1px rgba(54, 137, 230, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active {
+  background-color: rgba(54, 137, 230, 0.28);
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item .user-icon,
+.login-dialog .user-widget .user-icon,
+.unlock-dialog .user-widget .user-icon {
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:logged-in .user-icon {
+  border-color: #3689e6;
+}
+
+.login-dialog .user-widget .user-widget-label,
+.unlock-dialog .user-widget .user-widget-label {
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+/* --- Pantheon 8 frosted dark glass password prompt card --- */
+.login-dialog .login-dialog-prompt-layout,
+.unlock-dialog .login-dialog-prompt-layout {
+  background-color: rgba(32, 32, 35, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  padding: 24px 28px 20px 28px;
+  min-width: 24em;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.58),
+    0 3px 10px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+}
+
+.login-dialog .login-dialog-prompt-label,
+.unlock-dialog .login-dialog-prompt-label {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95em;
+  font-weight: 500;
+}
+
+/* --- Elementary inset password field with Blueberry focus ring --- */
+.login-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry {
+  background-color: rgba(16, 16, 19, 0.80);
+  color: #ffffff;
+  caret-color: #64baff;
+  selection-background-color: #3689e6;
+  selected-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 9px 12px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition-duration: 140ms;
+}
+
+.login-dialog .login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba(20, 20, 24, 0.86);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.login-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus {
+  background-color: rgba(16, 16, 20, 0.90);
+  border: 1px solid #3689e6;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(54, 137, 230, 0.45),
+    0 0 0 2px rgba(54, 137, 230, 0.28) !important;
+}
+
+/* --- Buttons (Not Listed / Cancel / Session Gear / Next / Auth List) --- */
+.login-dialog-not-listed-button {
+  color: rgba(255, 255, 255, 0.88);
+  background-color: rgba(32, 32, 35, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 4px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.login-dialog-not-listed-button:hover {
+  background-color: rgba(46, 46, 50, 0.84);
+  color: #ffffff;
+}
+
+.login-dialog-not-listed-button:focus {
+  border-color: #3689e6;
+  box-shadow: inset 0 0 0 1px rgba(54, 137, 230, 0.55) !important;
+}
+
+.login-dialog-button.cancel-button,
+.login-dialog-button.switch-user-button,
+.login-dialog-button.login-dialog-session-list-button,
+.login-dialog-button.login-dialog-auth-menu-button,
+.login-dialog-button.a11y-button {
+  color: #f4f4f6;
+  background-color: rgba(36, 36, 40, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.40),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.login-dialog-button.cancel-button:hover,
+.login-dialog-button.switch-user-button:hover,
+.login-dialog-button.login-dialog-session-list-button:hover,
+.login-dialog-button.login-dialog-auth-menu-button:hover,
+.login-dialog-button.a11y-button:hover {
+  background-color: rgba(50, 50, 56, 0.90);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.login-dialog-button.a11y-button:focus {
+  border-color: #3689e6;
+  box-shadow: inset 0 0 0 1px rgba(54, 137, 230, 0.65) !important;
+}
+
+.login-dialog-button.next-button {
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.login-dialog-button.next-button:hover,
+.login-dialog-button.next-button:focus {
+  color: #64baff;
+}
+
+.login-dialog .login-button,
+.unlock-dialog .login-button {
+  background-color: #3689e6;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(54, 137, 230, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.20);
+}
+
+.login-dialog .login-button:hover,
+.unlock-dialog .login-button:hover {
+  background-color: #4a98f0;
+}
+
+.login-dialog .login-button:active,
+.unlock-dialog .login-button:active {
+  background-color: #2874cc;
+}
+
+.login-dialog-message,
+.login-dialog-message-hint {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.login-dialog-message-warning {
+  color: #ffd166;
+}
+
+.login-dialog-message-error {
+  color: #ff7b72;
+}
+
+/* --- Lock screen giant clock typography (matches elementary Greeter) --- */
+.unlock-dialog-clock {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.60), 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.unlock-dialog-clock .unlock-dialog-clock-time {
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+.unlock-dialog-clock .unlock-dialog-clock-date {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.unlock-dialog-clock .unlock-dialog-clock-hint {
+  background-color: rgba(32, 32, 35, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* --- Modal dialogs (Shutdown / Reboot confirmation on GDM) --- */
+.modal-dialog {
+  background-color: rgba(36, 36, 39, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.modal-dialog .modal-dialog-linked-button {
+  border-radius: 8px;
+}

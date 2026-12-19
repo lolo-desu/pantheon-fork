@@ -1,0 +1,66 @@
+/* -------------------------------------------------------------------------
+ * GTK 4.24+ GtkSpinner indicator icon workaround (Bluetooth / Night Light / Mic)
+ *
+ * GTK 4.24 removed CSS -gtk-icon-source rendering on GtkSpinner.
+ * Render the embedded symbolic icons via background-image at unified ~14px
+ * visual glyph height and balanced horizontal width.
+ *
+ * NOTE: Applied conditionally by install.sh ONLY when GTK >= 4.24 so that
+ * older GTK 4.14–4.18 hosts (e.g. Debian/Ubuntu) do not double-draw icons.
+ * ------------------------------------------------------------------------- */
+spinner.bluetooth-icon {
+    animation: none;
+    min-width: 16px;
+    min-height: 24px;
+    opacity: 1;
+    background-image: -gtk-icontheme("indicator-bluetooth-active-symbolic");
+    background-size: 24px 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+spinner.bluetooth-icon.paired {
+    animation: none;
+    min-width: 24px;
+    background-image: -gtk-icontheme("indicator-bluetooth-paired-symbolic");
+}
+
+spinner.bluetooth-icon.disabled {
+    animation: none;
+    min-width: 23px;
+    background-image: -gtk-icontheme("indicator-bluetooth-disabled-symbolic");
+}
+
+spinner.night-light-icon {
+    animation: none;
+    min-width: 18px;
+    min-height: 24px;
+    opacity: 1;
+    background-image: -gtk-icontheme("indicator-night-light-symbolic");
+    background-size: 19px 19px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+spinner.night-light-icon.disabled {
+    animation: none;
+    background-image: -gtk-icontheme("indicator-night-light-disabled-symbolic");
+}
+
+spinner.mic-icon {
+    animation: none;
+    min-width: 18px;
+    min-height: 24px;
+    padding: 0;
+    margin-right: 4px;
+    opacity: 1;
+    background-image: -gtk-icontheme("indicator-microphone-symbolic");
+    background-size: 23px 23px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+spinner.mic-icon.disabled {
+    animation: none;
+    background-image: -gtk-icontheme("indicator-microphone-muted-symbolic");
+}

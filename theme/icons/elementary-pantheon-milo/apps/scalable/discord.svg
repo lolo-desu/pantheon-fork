@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- Pantheon 8 Dual-Layer Ground Contact Shadow -->
+    <radialGradient id="shadow-wide" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow-tight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#000000" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Lush Discord Blurple Tile Gradient -->
+    <linearGradient id="tile-bg" x1="0" y1="12.5" x2="0" y2="115.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#828ff8"/>
+      <stop offset="32%" stop-color="#6976f5"/>
+      <stop offset="64%" stop-color="#5865f2"/>
+      <stop offset="100%" stop-color="#4049c9"/>
+    </linearGradient>
+
+    <!-- Subtle Warm Top Radial Sheen -->
+    <radialGradient id="top-sheen" cx="64" cy="18" r="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff6ee" stop-opacity="0.24"/>
+      <stop offset="48%" stop-color="#f2f0ff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#5865f2" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp 1px Top-Lit Inner Bevel -->
+    <linearGradient id="inner-bevel" x1="0" y1="13.5" x2="0" y2="114.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.80"/>
+      <stop offset="8%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="92%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.34"/>
+    </linearGradient>
+
+    <!-- Tile Clip -->
+    <clipPath id="tile-clip">
+      <rect x="12.5" y="12.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- Clyde Pearl-White Material Gradient -->
+    <linearGradient id="clyde-fill" x1="0" y1="37" x2="0" y2="91" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#f1f4ff"/>
+      <stop offset="100%" stop-color="#dce2fa"/>
+    </linearGradient>
+
+    <!-- Clyde Top Edge Specular Highlight Stroke -->
+    <linearGradient id="clyde-edge-hi" x1="0" y1="37" x2="0" y2="91" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="85%" stop-color="#c9d2f7" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#b4c0f2" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <!-- Recessed Dark-Blurple Eye Gradient (darker top recess, lighter bottom) -->
+    <linearGradient id="eye-recess" x1="0" y1="60.5" x2="0" y2="74.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a329c"/>
+      <stop offset="34%" stop-color="#3a44c4"/>
+      <stop offset="100%" stop-color="#5a67f2"/>
+    </linearGradient>
+
+    <!-- Subtle Bottom Inner Rim Sheen for Eyes -->
+    <linearGradient id="eye-rim-sheen" x1="0" y1="60.5" x2="0" y2="74.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a2070" stop-opacity="0.50"/>
+      <stop offset="46%" stop-color="#4049c9" stop-opacity="0.05"/>
+      <stop offset="82%" stop-color="#ffffff" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- Clyde Soft Dark-Indigo Drop Shadow -->
+    <filter id="clyde-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#171b6b" flood-opacity="0.46"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#12165c" flood-opacity="0.28"/>
+    </filter>
+
+    <!-- Refined Authentic Refreshed Clyde Silhouette (soft tactile corners, exact symmetry around x=64) -->
+    <path id="clyde-shape" d="
+      M 88.25,42.35
+      C 84.15,40.35 79.60,38.92 74.85,38.05
+      C 74.22,37.94 73.78,38.22 73.48,38.78
+      C 72.92,39.78 72.38,40.96 71.95,41.98
+      C 66.68,41.18 61.32,41.18 56.05,41.98
+      C 55.62,40.96 55.08,39.78 54.52,38.78
+      C 54.22,38.22 53.78,37.94 53.15,38.05
+      C 48.40,38.92 43.85,40.35 39.75,42.35
+      C 39.20,42.62 38.76,43.02 38.44,43.52
+      C 30.25,56.10 28.05,68.45 29.18,80.65
+      C 29.26,81.48 29.66,82.18 30.32,82.68
+      C 35.65,86.58 40.82,88.95 45.88,90.52
+      C 46.56,90.73 47.20,90.48 47.62,89.90
+      C 48.86,88.20 49.94,86.38 50.88,84.48
+      C 48.86,83.72 46.92,82.80 45.08,81.72
+      C 45.58,81.36 46.06,80.98 46.52,80.58
+      C 57.15,85.48 70.85,85.48 81.48,80.58
+      C 81.94,80.98 82.42,81.36 82.92,81.72
+      C 81.08,82.80 79.14,83.72 77.12,84.48
+      C 78.06,86.38 79.14,88.20 80.38,89.90
+      C 80.80,90.48 81.44,90.73 82.12,90.52
+      C 87.18,88.95 92.35,86.58 97.68,82.68
+      C 98.34,82.18 98.74,81.48 98.82,80.65
+      C 100.12,66.48 96.52,54.22 89.56,43.52
+      C 89.24,43.02 88.80,42.62 88.25,42.35
+      Z
+    "/>
+
+    <clipPath id="clyde-clip">
+      <use href="#clyde-shape"/>
+    </clipPath>
+  
+    <!-- Verbatim Native Pantheon 8 Ground Shadow Defs (from io.elementary.music.svg) -->
+    <linearGradient id="p8_sh_bar_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_cap_stops">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p8_sh_floor_stops">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+  </defs>
+
+    <!-- Verbatim Native Pantheon 8 Tile Ground Shadow (baseline y=118.0) -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+  <g transform="translate(0, 3)">
+<!-- 1. Ground Contact Shadow -->
+<!-- 2. Pantheon Rounded-Square Tile -->
+  <rect x="12.5" y="12.5" width="103" height="103" rx="10" ry="10" fill="url(#tile-bg)"/>
+
+  <!-- Subtle Warm Top Sheen -->
+  <g clip-path="url(#tile-clip)">
+    <ellipse cx="64" cy="20" rx="64" ry="44" fill="url(#top-sheen)"/>
+  </g>
+
+  <!-- 3. Tactile Semi-Skeuomorphic Clyde Emblem -->
+  <g filter="url(#clyde-shadow)">
+    <!-- Pearl-White Clyde Body -->
+    <use href="#clyde-shape" fill="url(#clyde-fill)"/>
+  </g>
+
+  <!-- Subtle Inner Edge Highlight on Clyde -->
+  <g clip-path="url(#clyde-clip)">
+    <use href="#clyde-shape" fill="none" stroke="url(#clyde-edge-hi)" stroke-width="2"/>
+  </g>
+
+  <!-- Crisp Outer Hairline on Clyde for Tactile Definition -->
+  <use href="#clyde-shape" fill="none" stroke="#242c96" stroke-opacity="0.22" stroke-width="0.75"/>
+
+  <!-- Recessed Dark-Blurple Eyes with Tiny Bottom Inner Rim Sheen -->
+  <g>
+    <!-- Subtle bottom rim highlight under each eye cutout -->
+    <ellipse cx="52.4" cy="68.15" rx="5.65" ry="6.50" fill="none" stroke="#ffffff" stroke-opacity="0.90" stroke-width="1.15"/>
+    <ellipse cx="75.6" cy="68.15" rx="5.65" ry="6.50" fill="none" stroke="#ffffff" stroke-opacity="0.90" stroke-width="1.15"/>
+
+    <!-- Recessed eye wells -->
+    <ellipse cx="52.4" cy="67.4" rx="5.65" ry="6.50" fill="url(#eye-recess)"/>
+    <ellipse cx="75.6" cy="67.4" rx="5.65" ry="6.50" fill="url(#eye-recess)"/>
+
+    <!-- Inner recessed bevel rim -->
+    <ellipse cx="52.4" cy="67.4" rx="5.15" ry="6.00" fill="none" stroke="url(#eye-rim-sheen)" stroke-width="0.9"/>
+    <ellipse cx="75.6" cy="67.4" rx="5.15" ry="6.00" fill="none" stroke="url(#eye-rim-sheen)" stroke-width="0.9"/>
+  </g>
+
+  <!-- 4. Pantheon Crisp 1px Inner Bevel & Outer Hairline -->
+  </g>
+  <!-- Exact Native Pantheon 8 1px Inner Bevel & Outer Hairline -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.5"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#1c216e" stroke-opacity="0.5" stroke-width="1"/>
+
+  
+  
+</svg>

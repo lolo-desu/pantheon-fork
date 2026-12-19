@@ -1,0 +1,70 @@
+# French translation for pantheon-agent-polkit
+# Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016
+# This file is distributed under the same license as the pantheon-agent-polkit package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2016.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pantheon-agent-polkit\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-04 17:54+0000\n"
+"PO-Revision-Date: 2025-02-07 15:16+0000\n"
+"Last-Translator: Nathan <bonnemainsnathan@gmail.com>\n"
+"Language-Team: French <https://l10n.elementary.io/projects/desktop/polkit-"
+"agent-extra/fr/>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.9.2\n"
+"X-Launchpad-Export-Date: 2017-02-20 06:08+0000\n"
+
+#: data/agent-polkit.desktop.in.in:2
+msgid "Authentication Dialog"
+msgstr "Boîte de dialogue d'authentification"
+
+#: data/agent-polkit.metainfo.xml.in:10
+msgid "Authentication Agent"
+msgstr "Agent d'authentification"
+
+#: data/agent-polkit.metainfo.xml.in:11
+msgid "Approve or deny access to administrative powers"
+msgstr "Accordez ou refusez l'accès aux droits d'administrateur"
+
+#: data/agent-polkit.metainfo.xml.in:13
+msgid ""
+"The authentication agent appears whenever an application wants to request "
+"permission to use administrative powers."
+msgstr ""
+"L'agent d'authentification apparaît lorsqu'une application veut demander "
+"l'autorisation d'utiliser les droits d'administrateur."
+
+#: data/agent-polkit.metainfo.xml.in:35
+msgid "elementary, Inc."
+msgstr "elementary, Inc."
+
+#: data/agent-polkit.metainfo.xml.in:44 data/agent-polkit.metainfo.xml.in:56
+#: data/agent-polkit.metainfo.xml.in:69 data/agent-polkit.metainfo.xml.in:78
+#: data/agent-polkit.metainfo.xml.in:86 data/agent-polkit.metainfo.xml.in:94
+#: data/agent-polkit.metainfo.xml.in:103 data/agent-polkit.metainfo.xml.in:111
+msgid "Updated translations"
+msgstr "Mise à jour des traductions"
+
+#: data/agent-polkit.metainfo.xml.in:68
+msgid "Always on top and centered"
+msgstr "Toujours en haut et centré"
+
+#: data/agent-polkit.metainfo.xml.in:77
+msgid "Update to the latest platform libraries"
+msgstr "Mettre à jour vers les dernières bibliothèques de la plateforme"
+
+#: data/agent-polkit.metainfo.xml.in:102
+msgid "Fix a potential issue when ending the session"
+msgstr "Correction d'un problème potentiel à la fermeture de session"
+
+#~ msgid "PolicyKit Authentication Agent"
+#~ msgstr "Agent d'authentification PolicyKit"
+
+#~ msgid "dialog-password"
+#~ msgstr "dialog-password"

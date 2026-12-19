@@ -1,0 +1,85 @@
+# Maintainer: lolo-desu <https://github.com/lolo-desu/pantheon-fork>
+pkgname=pantheon-fork
+pkgver=8.6.2.r1
+pkgrel=1
+pkgdesc='Unified, directly forked Pantheon 8.x desktop environment (Gala, Wingpanel, Dock, Notifications, Portals, Polkit, Plugins & Apps)'
+arch=(x86_64 aarch64)
+url='https://github.com/lolo-desu/pantheon-fork'
+license=(GPL-3.0-or-later MIT)
+depends=(
+  at-spi2-core
+  cairo
+  dconf
+  gcr-4
+  gdk-pixbuf2
+  glib2
+  glibc
+  gnome-desktop-4
+  granite7
+  graphene
+  gtk4
+  json-glib
+  libadwaita
+  libgee
+  libibus
+  libnm
+  libnotify
+  libpulse
+  libxext
+  libxfixes
+  mutter
+  pango
+  polkit
+  sqlite
+  systemd-libs
+  wayland
+  xdg-desktop-portal
+)
+optdepends=(
+  'fcitx5: XWayland HiDPI input method scale addon'
+  'switchboard: Pantheon Plus settings panel'
+  'pop-launcher: Super+Space native launcher backend'
+  'satty: screenshot annotation tool'
+)
+makedepends=(
+  git
+  gcc
+  meson
+  ninja
+  pkgconf
+  python
+  vala
+  wayland-protocols
+)
+provides=(
+  gala
+  libgala.so
+  wingpanel
+  pantheon-dock
+  pantheon-notifications
+  xdg-desktop-portal-pantheon
+  pantheon-polkit-agent
+  wingpanel-indicator-datetime
+  wingpanel-indicator-sound
+)
+conflicts=(
+  gala
+  wingpanel
+  pantheon-dock
+  pantheon-notifications
+  xdg-desktop-portal-pantheon
+  pantheon-polkit-agent
+  wingpanel-indicator-datetime
+  wingpanel-indicator-sound
+)
+source=("${pkgname}::git+https://github.com/lolo-desu/pantheon-fork.git")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}"
+  ./scripts/build-all.sh --prefix=/usr --libdir=lib --build-dir="${srcdir}/build" --destdir="${srcdir}/stage"
+}
+
+package() {
+  cp -a "${srcdir}/stage/." "${pkgdir}/"
+}

@@ -1,0 +1,64 @@
+# Cleiton Floss <cleitonfloss@tutanota.de>, 2023.
+# NorwayFun <temuri.doghonadze@gmail.com>, 2023.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-20 22:03+0000\n"
+"PO-Revision-Date: 2023-03-12 21:00+0000\n"
+"Last-Translator: NorwayFun <temuri.doghonadze@gmail.com>\n"
+"Language-Team: Georgian <https://l10n.elementary.io/projects/wingpanel/"
+"wingpanel-indicator-sound/ka/>\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.14.2\n"
+"X-Launchpad-Export-Date: 2017-04-05 07:45+0000\n"
+
+#: src/Indicator.vala:393
+msgid "Sound Settings…"
+msgstr "ხმის პარამეტრები…"
+
+#: src/Indicator.vala:679
+#, c-format
+msgid "Volume: %.0f%%"
+msgstr "ხმის დონე: %.0f%%"
+
+#: src/Indicator.vala:682
+msgid "Middle-click to unmute"
+msgstr "შუა წკაპი დადუმების გასათიშად"
+
+#: src/Indicator.vala:682
+msgid "Middle-click to mute"
+msgstr "შუა წკაპი დადუმებისთვის"
+
+#: src/Widgets/PlayerRow.vala:16
+msgid "Not playing"
+msgstr "არ იკვრება"
+
+#: src/Widgets/PlayerRow.vala:30
+msgid "Music player"
+msgstr "მუსიკის დამკვრელი"
+
+#: src/Widgets/PlayerRow.vala:538
+msgid "Unknown Artist"
+msgstr "უცნობი შემსრულებელი"
+
+#: src/Widgets/Scale.vala:74
+msgid "Mute"
+msgstr ""
+
+#: src/Widgets/Scale.vala:76
+msgid "Unmute"
+msgstr ""
+
+#~ msgid "Indicator Sound"
+#~ msgstr "ინდიკატორის ხმა"
+
+#~ msgid "The sound indicator"
+#~ msgstr "ხმის ინდიკატორი"
+
+#~ msgid "by "
+#~ msgstr "-სგან "

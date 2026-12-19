@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+
+    <!-- KEYCAP SKIRT & FACET GRADIENTS -->
+    <linearGradient id="kc_skirt_base" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#e5e9ef"/>
+      <stop offset="0.55" stop-color="#d5dbe4"/>
+      <stop offset="1" stop-color="#bfc6d2"/>
+    </linearGradient>
+    <linearGradient id="kc_wall_top" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="23">
+      <stop offset="0" stop-color="#f2f5f8"/>
+      <stop offset="1" stop-color="#dde2ea"/>
+    </linearGradient>
+    <linearGradient id="kc_wall_left" gradientUnits="userSpaceOnUse" x1="12.5" y1="67" x2="22" y2="67">
+      <stop offset="0" stop-color="#e2e6ee"/>
+      <stop offset="1" stop-color="#cfd5df"/>
+    </linearGradient>
+    <linearGradient id="kc_wall_right" gradientUnits="userSpaceOnUse" x1="106" y1="67" x2="115.5" y2="67">
+      <stop offset="0" stop-color="#cbd2dc"/>
+      <stop offset="1" stop-color="#d8dee7"/>
+    </linearGradient>
+    <linearGradient id="kc_wall_bottom" gradientUnits="userSpaceOnUse" x1="64" y1="101" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#b4bcc9"/>
+      <stop offset="0.45" stop-color="#c3cad6"/>
+      <stop offset="0.88" stop-color="#ccd2dd"/>
+      <stop offset="1" stop-color="#bcc3d0"/>
+    </linearGradient>
+
+    <!-- KEYCAP TOP FACE DISHED PEARL-WHITE SURFACE -->
+    <linearGradient id="kc_face_base" gradientUnits="userSpaceOnUse" x1="64" y1="21" x2="64" y2="103">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.42" stop-color="#f8f9fc"/>
+      <stop offset="0.85" stop-color="#eef1f6"/>
+      <stop offset="1" stop-color="#e8ecf2"/>
+    </linearGradient>
+    <radialGradient id="kc_face_dish" gradientUnits="userSpaceOnUse" cx="64" cy="59" fx="64" fy="54" r="46">
+      <stop offset="0" stop-color="#e3e8f0" stop-opacity="0.55"/>
+      <stop offset="0.62" stop-color="#eef2f7" stop-opacity="0.22"/>
+      <stop offset="0.90" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.45"/>
+    </radialGradient>
+    <linearGradient id="kc_face_rim" gradientUnits="userSpaceOnUse" x1="64" y1="21" x2="64" y2="103">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.12" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="0.88" stop-color="#d4dce8" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- ELEMENTARY BLUEBERRY LEGEND GRADIENT -->
+    <linearGradient id="kc_wen_blue" gradientUnits="userSpaceOnUse" x1="59" y1="33" x2="59" y2="87">
+      <stop offset="0" stop-color="#4ba0f4"/>
+      <stop offset="0.45" stop-color="#3689e6"/>
+      <stop offset="1" stop-color="#0d52bf"/>
+    </linearGradient>
+    <linearGradient id="kc_sub_a" gradientUnits="userSpaceOnUse" x1="90" y1="79" x2="90" y2="95">
+      <stop offset="0" stop-color="#7c92ac"/>
+      <stop offset="1" stop-color="#586d87"/>
+    </linearGradient>
+
+    <!-- SOFT DROP SHADOW FOR RAISED KEYCAP FACE -->
+    <filter id="kc_face_shadow" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#1b2638" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. SCULPTED MECHANICAL KEYBOARD KEYCAP -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Outer keycap skirt base -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#kc_skirt_base)"/>
+
+    <!-- Chamfered sculpted skirt side facets -->
+    <polygon points="12.5,15.5 115.5,15.5 105,23 23,23" fill="url(#kc_wall_top)"/>
+    <polygon points="12.5,15.5 23,23 23,101 12.5,118.5" fill="url(#kc_wall_left)"/>
+    <polygon points="115.5,15.5 105,23 105,101 115.5,118.5" fill="url(#kc_wall_right)"/>
+    <polygon points="23,101 105,101 115.5,118.5 12.5,118.5" fill="url(#kc_wall_bottom)"/>
+
+    <!-- Crisp subtle diagonal skirt ridge catch-lights -->
+    <line x1="15.5" y1="18.5" x2="23.5" y2="23.5" stroke="#ffffff" stroke-opacity="0.50" stroke-width="1"/>
+    <line x1="112.5" y1="18.5" x2="104.5" y2="23.5" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1"/>
+    <line x1="15.5" y1="115.5" x2="24" y2="101.5" stroke="#8f9aad" stroke-opacity="0.20" stroke-width="1"/>
+    <line x1="112.5" y1="115.5" x2="104" y2="101.5" stroke="#8f9aad" stroke-opacity="0.20" stroke-width="1"/>
+
+    <!-- Soft ambient underside shadow cast onto bottom skirt -->
+    <rect x="20" y="100" width="88" height="6.5" rx="3" fill="#6f7b8e" opacity="0.24"/>
+
+    <!-- Raised slightly-inset dished luminous pearl-white keycap top face -->
+    <g filter="url(#kc_face_shadow)">
+      <rect x="21" y="21" width="86" height="82" rx="8" ry="8" fill="url(#kc_face_base)"/>
+    </g>
+    <!-- Concave sculpted dish shading -->
+    <rect x="21" y="21" width="86" height="82" rx="8" ry="8" fill="url(#kc_face_dish)"/>
+    <!-- Subtle luminous bottom scoop highlight inside top face -->
+    <path d="M 31,99.5 Q 64,102.5 97,99.5" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+    <!-- Crisp 1px top-face inner highlight & recessed edge -->
+    <rect x="21.5" y="21.5" width="85" height="81" rx="7.5" ry="7.5"
+          fill="none" stroke="url(#kc_face_rim)" stroke-width="1.2"/>
+    <rect x="20.75" y="20.75" width="86.5" height="82.5" rx="8.25" ry="8.25"
+          fill="none" stroke="#8a96a8" stroke-opacity="0.38" stroke-width="0.9"/>
+
+    <!-- Embossed geometric Chinese character "文" (pure SVG paths, NO <text>) -->
+    <g transform="translate(56.0, 56.5) scale(0.94) translate(-59, -59)">
+      <!-- Subtle light lower rim (tactile deboss/emboss catch-light) -->
+      <g transform="translate(0, 1.0)" fill="#ffffff" opacity="0.85">
+        <path d="M 55.6,32.6 L 61.9,32.6 C 62.9,35.6 63.8,38.4 64.5,41.4 L 58.2,41.4 C 57.5,38.5 56.6,35.6 55.6,32.6 Z"/>
+        <rect x="35.5" y="42.5" width="49" height="6.2" rx="1.6"/>
+        <path d="M 67.6,47.8 L 74.5,47.8 C 71.7,57.4 67.1,65.4 60.8,71.7 C 54.0,78.4 45.7,83.2 35.8,86.1 L 33.4,80.3 C 42.6,77.7 50.2,73.3 56.2,67.2 C 61.6,61.6 65.4,55.2 67.6,47.8 Z"/>
+        <path d="M 45.3,47.8 L 52.1,47.8 C 54.6,55.2 58.6,61.8 64.1,67.5 C 70.1,73.7 77.7,78.1 86.8,80.4 L 84.3,86.2 C 74.2,83.4 65.7,78.5 59.0,71.7 C 52.7,65.3 48.1,57.3 45.3,47.8 Z"/>
+      </g>
+      <!-- Primary Blueberry "文" strokes -->
+      <g fill="url(#kc_wen_blue)">
+        <!-- Top dot (点) -->
+        <path d="M 55.6,32.6 L 61.9,32.6 C 62.9,35.6 63.8,38.4 64.5,41.4 L 58.2,41.4 C 57.5,38.5 56.6,35.6 55.6,32.6 Z"/>
+        <!-- Horizontal stroke (横) -->
+        <rect x="35.5" y="42.5" width="49" height="6.2" rx="1.6"/>
+        <!-- Left sweep (撇) -->
+        <path d="M 67.6,47.8 L 74.5,47.8 C 71.7,57.4 67.1,65.4 60.8,71.7 C 54.0,78.4 45.7,83.2 35.8,86.1 L 33.4,80.3 C 42.6,77.7 50.2,73.3 56.2,67.2 C 61.6,61.6 65.4,55.2 67.6,47.8 Z"/>
+        <!-- Right sweep (捺) -->
+        <path d="M 45.3,47.8 L 52.1,47.8 C 54.6,55.2 58.6,61.8 64.1,67.5 C 70.1,73.7 77.7,78.1 86.8,80.4 L 84.3,86.2 C 74.2,83.4 65.7,78.5 59.0,71.7 C 52.7,65.3 48.1,57.3 45.3,47.8 Z"/>
+      </g>
+    </g>
+
+    <!-- Subtle geometric "A" sub-legend at bottom-right (pure SVG path, NO <text>) -->
+    <g transform="translate(1.5, 1.0)">
+      <path transform="translate(0, 0.8)"
+            d="M 90.4,79.8 L 93.2,79.8 L 98.4,94.4 L 95.6,94.4 L 94.3,90.6 L 89.2,90.6 L 87.9,94.4 L 85.2,94.4 Z M 93.6,88.4 L 91.8,82.9 L 89.9,88.4 Z"
+            fill="#ffffff" fill-rule="evenodd" opacity="0.8"/>
+      <path d="M 90.4,79.8 L 93.2,79.8 L 98.4,94.4 L 95.6,94.4 L 94.3,90.6 L 89.2,90.6 L 87.9,94.4 L 85.2,94.4 Z M 93.6,88.4 L 91.8,82.9 L 89.9,88.4 Z"
+            fill="url(#kc_sub_a)" fill-rule="evenodd"/>
+    </g>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.80"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.30" stroke-width="1"/>
+</svg>

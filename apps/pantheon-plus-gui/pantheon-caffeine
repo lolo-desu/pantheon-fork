@@ -1,0 +1,981 @@
+#!/usr/bin/env python3
+"""Pantheon Caffeine — Persistent session/logind inhibitor daemon & CLI for Pantheon Plus.
+
+Holds native D-Bus inhibitors cleanly even after the Pantheon Plus Control Center
+window is closed, with optional timed auto-off and desktop expiry notification:
+  - org.gnome.SessionManager.Inhibit (flags 8|4 idle+suspend, or 4 suspend-only)
+  - org.freedesktop.ScreenSaver.Inhibit (for idle-sleep mode)
+  - org.freedesktop.login1.Manager.Inhibit ("idle:sleep" or "sleep", mode "block")
+
+State file: ~/.local/state/pantheon-plus/caffeine.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import os
+import select
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+import gi
+
+gi.require_version("Gio", "2.0")
+gi.require_version("GLib", "2.0")
+
+from gi.repository import Gio, GLib
+
+APP_ID = "io.github.milo.pantheon-plus"
+INHIBIT_WHO = "Pantheon Plus Caffeine"
+
+MODE_IDLE_SLEEP = "idle-sleep"
+MODE_SLEEP_ONLY = "sleep-only"
+VALID_MODES = (MODE_IDLE_SLEEP, MODE_SLEEP_ONLY)
+
+# org.gnome.SessionManager Inhibit flags
+GSM_INHIBIT_SUSPEND = 4
+GSM_INHIBIT_IDLE = 8
+
+SNI_PATH = "/StatusNotifierItem"
+SNI_IFACE = "org.kde.StatusNotifierItem"
+SNI_WATCHER_NAME = "org.kde.StatusNotifierWatcher"
+SNI_WATCHER_PATH = "/StatusNotifierWatcher"
+SNI_WATCHER_IFACE = "org.kde.StatusNotifierWatcher"
+
+SNI_INTROSPECTION_XML = """
+<node>
+  <interface name="org.kde.StatusNotifierItem">
+    <property name="Category" type="s" access="read"/>
+    <property name="Id" type="s" access="read"/>
+    <property name="Title" type="s" access="read"/>
+    <property name="Status" type="s" access="read"/>
+    <property name="WindowId" type="u" access="read"/>
+    <property name="IconName" type="s" access="read"/>
+    <property name="IconThemePath" type="s" access="read"/>
+    <property name="IconPixmap" type="a(iiay)" access="read"/>
+    <property name="AttentionIconName" type="s" access="read"/>
+    <property name="AttentionIconPixmap" type="a(iiay)" access="read"/>
+    <property name="ItemIsMenu" type="b" access="read"/>
+    <property name="Menu" type="o" access="read"/>
+    <property name="ToolTip" type="(sa(iiay)ss)" access="read"/>
+    <method name="ContextMenu">
+      <arg name="x" type="i" direction="in"/>
+      <arg name="y" type="i" direction="in"/>
+    </method>
+    <method name="Activate">
+      <arg name="x" type="i" direction="in"/>
+      <arg name="y" type="i" direction="in"/>
+    </method>
+    <method name="SecondaryActivate">
+      <arg name="x" type="i" direction="in"/>
+      <arg name="y" type="i" direction="in"/>
+    </method>
+    <method name="Scroll">
+      <arg name="delta" type="i" direction="in"/>
+      <arg name="orientation" type="s" direction="in"/>
+    </method>
+    <signal name="NewTitle"/>
+    <signal name="NewIcon"/>
+    <signal name="NewToolTip"/>
+    <signal name="NewStatus">
+      <arg name="status" type="s"/>
+    </signal>
+  </interface>
+</node>
+"""
+
+HOME = Path.home()
+XDG_CONFIG_HOME = Path(
+    os.path.expanduser(os.environ.get("XDG_CONFIG_HOME") or str(HOME / ".config"))
+)
+XDG_STATE_HOME = Path(
+    os.path.expanduser(os.environ.get("XDG_STATE_HOME") or str(HOME / ".local" / "state"))
+)
+CONFIG_DIR = XDG_CONFIG_HOME / "pantheon-plus"
+STATE_DIR = XDG_STATE_HOME / "pantheon-plus"
+STATE_FILE = STATE_DIR / "caffeine.json"
+
+
+def _is_zh_locale() -> bool:
+    for var in ("LC_ALL", "LC_MESSAGES", "LANGUAGE", "LANG"):
+        val = os.environ.get(var, "").strip().lower()
+        if val:
+            return val.startswith("zh")
+    return False
+
+
+def _tr(en: str, zh: str) -> str:
+    return zh if _is_zh_locale() else en
+
+
+# ---------------------------------------------------------------------------
+# Helpers: Atomic State File & Process Inspection
+# ---------------------------------------------------------------------------
+
+
+def atomic_write_json(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp_name)
+        raise
+
+
+def read_state_file() -> dict[str, Any] | None:
+    if not STATE_FILE.is_file():
+        return None
+    try:
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8", errors="replace"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def remove_state_file_if_pid(expected_pid: int | None = None) -> None:
+    if not STATE_FILE.is_file():
+        return
+    if expected_pid is not None:
+        current = read_state_file()
+        if current is not None and current.get("pid") != expected_pid:
+            return
+    with contextlib.suppress(OSError):
+        STATE_FILE.unlink()
+
+
+def is_caffeine_daemon_pid(pid: int) -> bool:
+    if pid <= 1:
+        return False
+    proc_dir = Path(f"/proc/{pid}")
+    try:
+        if proc_dir.stat().st_uid != os.getuid():
+            return False
+        raw = (proc_dir / "cmdline").read_bytes()
+        if not raw:
+            return False
+        argv = [p.decode("utf-8", errors="ignore") for p in raw.split(b"\x00") if p]
+        if "_daemon" not in argv:
+            return False
+        return any("pantheon-caffeine" in os.path.basename(arg) for arg in argv)
+    except OSError:
+        return False
+
+
+def find_all_daemon_pids() -> list[int]:
+    pids: list[int] = []
+    my_uid = os.getuid()
+    my_pid = os.getpid()
+    proc = Path("/proc")
+    for entry in proc.iterdir():
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        if pid == my_pid:
+            continue
+        try:
+            if entry.stat().st_uid != my_uid:
+                continue
+            raw = (entry / "cmdline").read_bytes()
+            if not raw:
+                continue
+            argv = [p.decode("utf-8", errors="ignore") for p in raw.split(b"\x00") if p]
+            if "_daemon" in argv and any("pantheon-caffeine" in os.path.basename(arg) for arg in argv):
+                pids.append(pid)
+        except OSError:
+            continue
+    return sorted(pids)
+
+
+def terminate_pids(pids: list[int], timeout_sec: float = 2.5) -> None:
+    alive: list[int] = []
+    for pid in pids:
+        if is_caffeine_daemon_pid(pid):
+            with contextlib.suppress(OSError):
+                os.kill(pid, signal.SIGTERM)
+                alive.append(pid)
+    if not alive:
+        return
+
+    deadline = time.monotonic() + timeout_sec
+    while alive and time.monotonic() < deadline:
+        alive = [pid for pid in alive if is_caffeine_daemon_pid(pid)]
+        if alive:
+            time.sleep(0.05)
+
+    for pid in alive:
+        if is_caffeine_daemon_pid(pid):
+            with contextlib.suppress(OSError):
+                os.kill(pid, signal.SIGKILL)
+
+
+def format_reason(mode: str, minutes: int) -> str:
+    base = "Prevent screen blanking and suspend" if mode == MODE_IDLE_SLEEP else "Prevent automatic suspend"
+    if minutes > 0:
+        return f"{base} ({minutes} min)"
+    return f"{base} (until disabled)"
+
+
+def format_remaining(seconds: int | None) -> str:
+    if seconds is None:
+        return _tr("Active indefinitely", "持续生效")
+    if seconds <= 0:
+        return _tr("Ending soon", "即将结束")
+    if seconds < 60:
+        return _tr("< 1 min remaining", "剩余不足 1 分钟")
+    mins = (seconds + 59) // 60
+    if mins < 60:
+        return _tr(f"{mins} min remaining", f"剩余 {mins} 分钟")
+    hours, rem_mins = divmod(mins, 60)
+    if rem_mins == 0:
+        return _tr(f"{hours} hr remaining", f"剩余 {hours} 小时")
+    return _tr(f"{hours} hr {rem_mins} min remaining", f"剩余 {hours} 小时 {rem_mins} 分钟")
+
+
+def format_remaining_cn(seconds: int | None) -> str:
+    return format_remaining(seconds)
+
+
+# ---------------------------------------------------------------------------
+# D-Bus Inspection & Verification Helpers
+# ---------------------------------------------------------------------------
+
+
+def check_login1_inhibitor(target_pid: int) -> bool:
+    try:
+        sys_bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+        res = sys_bus.call_sync(
+            "org.freedesktop.login1",
+            "/org/freedesktop/login1",
+            "org.freedesktop.login1.Manager",
+            "ListInhibitors",
+            None,
+            GLib.VariantType("(a(ssssuu))"),
+            Gio.DBusCallFlags.NONE,
+            2000,
+            None,
+        )
+        entries = res.unpack()[0]
+        for _what, who, _why, _mode, _uid, pid in entries:
+            if who == INHIBIT_WHO and int(pid) == target_pid:
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def check_session_inhibited(mode: str) -> bool:
+    flags = (GSM_INHIBIT_IDLE | GSM_INHIBIT_SUSPEND) if mode == MODE_IDLE_SLEEP else GSM_INHIBIT_SUSPEND
+    try:
+        sess_bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        res = sess_bus.call_sync(
+            "org.gnome.SessionManager",
+            "/org/gnome/SessionManager",
+            "org.gnome.SessionManager",
+            "IsInhibited",
+            GLib.Variant("(u)", (flags,)),
+            GLib.VariantType("(b)"),
+            Gio.DBusCallFlags.NONE,
+            2000,
+            None,
+        )
+        return bool(res.unpack()[0])
+    except Exception:
+        return False
+
+
+def check_quick_settings_prevent_sleep() -> bool:
+    """Detect whether elementary OS Wingpanel Quick Settings 'Prevent Sleep' is active."""
+    try:
+        sess_bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        res = sess_bus.call_sync(
+            "org.gnome.SessionManager",
+            "/org/gnome/SessionManager",
+            "org.gnome.SessionManager",
+            "GetInhibitors",
+            None,
+            GLib.VariantType("(ao)"),
+            Gio.DBusCallFlags.NONE,
+            1500,
+            None,
+        )
+        paths = res.unpack()[0]
+        for obj_path in paths:
+            try:
+                app_res = sess_bus.call_sync(
+                    "org.gnome.SessionManager",
+                    obj_path,
+                    "org.gnome.SessionManager.Inhibitor",
+                    "GetAppId",
+                    None,
+                    GLib.VariantType("(s)"),
+                    Gio.DBusCallFlags.NONE,
+                    1000,
+                    None,
+                )
+                app_id = str(app_res.unpack()[0])
+                if "wingpanel" not in app_id.lower():
+                    continue
+                reason_res = sess_bus.call_sync(
+                    "org.gnome.SessionManager",
+                    obj_path,
+                    "org.gnome.SessionManager.Inhibitor",
+                    "GetReason",
+                    None,
+                    GLib.VariantType("(s)"),
+                    Gio.DBusCallFlags.NONE,
+                    1000,
+                    None,
+                )
+                reason = str(reason_res.unpack()[0])
+                if "Prevent session from" in reason:
+                    return True
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Background Daemon (Zero-Polling GLib.MainLoop)
+# ---------------------------------------------------------------------------
+
+
+class CaffeineDaemon:
+    def __init__(self, mode: str, minutes: int, ready_fd: int | None = None) -> None:
+        self.mode = mode if mode in VALID_MODES else MODE_IDLE_SLEEP
+        self.minutes = max(0, int(minutes))
+        self.ready_fd = ready_fd
+        self.loop = GLib.MainLoop()
+
+        self._session_bus: Gio.DBusConnection | None = None
+        self._system_bus: Gio.DBusConnection | None = None
+        self._session_cookie: int | None = None
+        self._screensaver_cookie: int | None = None
+        self._login1_fds: list[int] = []
+        self._cleaned_up = False
+        self._timer_id = 0
+        self._tooltip_timer_id = 0
+        self._expires_at: float | None = None
+        self._sni_reg_id = 0
+        self._sni_watcher_id = 0
+
+    def _resolve_pantheon_plus_bin(self) -> str:
+        for candidate in (
+            HOME / ".local" / "bin" / "pantheon-plus",
+            Path(__file__).resolve().parent / "pantheon-plus",
+        ):
+            if candidate.is_file():
+                return str(candidate)
+        return "pantheon-plus"
+
+    def _open_pantheon_plus_ui(self) -> None:
+        with contextlib.suppress(Exception):
+            subprocess.Popen(
+                [self._resolve_pantheon_plus_bin(), "--page", "appearance"],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+                close_fds=True,
+            )
+
+    def _build_sni_tooltip(self) -> GLib.Variant:
+        mode_desc = (
+            _tr("Prevent screen blanking & suspend", "防止熄屏与休眠")
+            if self.mode == MODE_IDLE_SLEEP
+            else _tr("Prevent automatic suspend only", "仅防止自动休眠")
+        )
+        if self._expires_at is not None:
+            rem_sec = max(0, int(round(self._expires_at - time.time())))
+            rem_text = format_remaining(rem_sec)
+        else:
+            rem_text = _tr("Active indefinitely", "持续生效")
+        desc = _tr(
+            f"{mode_desc} · {rem_text} (Left-click: settings · Middle-click: disable)",
+            f"{mode_desc} · {rem_text}（左键打开设置 · 中键关闭）",
+        )
+        title = _tr("Caffeine Active", "咖啡因防休眠已开启")
+        return GLib.Variant("(sa(iiay)ss)", ("pantheon-caffeine-symbolic", [], title, desc))
+
+    def _on_sni_get_property(
+        self,
+        _conn: Gio.DBusConnection,
+        _sender: str,
+        _object_path: str,
+        _interface_name: str,
+        property_name: str,
+    ) -> GLib.Variant | None:
+        if property_name == "Category":
+            return GLib.Variant("s", "SystemServices")
+        if property_name == "Id":
+            return GLib.Variant("s", "pantheon-caffeine")
+        if property_name == "Title":
+            return GLib.Variant("s", _tr("Caffeine Mode", "咖啡因模式"))
+        if property_name == "Status":
+            return GLib.Variant("s", "Active")
+        if property_name == "WindowId":
+            return GLib.Variant("u", 0)
+        if property_name == "IconName":
+            return GLib.Variant("s", "pantheon-caffeine-symbolic")
+        if property_name == "IconThemePath":
+            return GLib.Variant("s", "")
+        if property_name == "IconPixmap":
+            return GLib.Variant("a(iiay)", [])
+        if property_name == "AttentionIconName":
+            return GLib.Variant("s", "")
+        if property_name == "AttentionIconPixmap":
+            return GLib.Variant("a(iiay)", [])
+        if property_name == "ItemIsMenu":
+            return GLib.Variant("b", False)
+        if property_name == "Menu":
+            return GLib.Variant("o", "/NO_DBUSMENU")
+        if property_name == "ToolTip":
+            return self._build_sni_tooltip()
+        return None
+
+    def _on_sni_method_call(
+        self,
+        _conn: Gio.DBusConnection,
+        _sender: str,
+        _object_path: str,
+        _interface_name: str,
+        method_name: str,
+        _parameters: GLib.Variant,
+        invocation: Gio.DBusMethodInvocation,
+    ) -> None:
+        if method_name in ("Activate", "ContextMenu"):
+            self._open_pantheon_plus_ui()
+            invocation.return_value(None)
+        elif method_name == "SecondaryActivate":
+            invocation.return_value(None)
+            GLib.idle_add(self._on_signal_stop)
+        elif method_name == "Scroll":
+            invocation.return_value(None)
+        else:
+            invocation.return_error_literal(
+                Gio.dbus_error_quark(),
+                Gio.DBusError.UNKNOWN_METHOD,
+                f"Unknown method: {method_name}",
+            )
+
+    def _register_with_sni_watcher(self) -> None:
+        if self._session_bus is None or self._sni_reg_id == 0:
+            return
+        with contextlib.suppress(Exception):
+            self._session_bus.call(
+                SNI_WATCHER_NAME,
+                SNI_WATCHER_PATH,
+                SNI_WATCHER_IFACE,
+                "RegisterStatusNotifierItem",
+                GLib.Variant("(s)", (SNI_PATH,)),
+                None,
+                Gio.DBusCallFlags.NONE,
+                2000,
+                None,
+                None,
+            )
+
+    def _export_sni(self) -> None:
+        if self._session_bus is None:
+            return
+        try:
+            node_info = Gio.DBusNodeInfo.new_for_xml(SNI_INTROSPECTION_XML)
+            iface_info = node_info.interfaces[0]
+            self._sni_reg_id = self._session_bus.register_object(
+                SNI_PATH,
+                iface_info,
+                self._on_sni_method_call,
+                self._on_sni_get_property,
+                None,
+            )
+            self._sni_watcher_id = Gio.bus_watch_name_on_connection(
+                self._session_bus,
+                SNI_WATCHER_NAME,
+                Gio.BusNameWatcherFlags.NONE,
+                lambda *_args: self._register_with_sni_watcher(),
+                lambda *_args: None,
+            )
+            self._register_with_sni_watcher()
+            if self._expires_at is not None:
+                self._tooltip_timer_id = GLib.timeout_add_seconds(30, self._on_tooltip_tick)
+        except Exception:
+            self._sni_reg_id = 0
+
+    def _on_tooltip_tick(self) -> bool:
+        if self._session_bus is not None and self._sni_reg_id:
+            with contextlib.suppress(Exception):
+                self._session_bus.emit_signal(
+                    None,
+                    SNI_PATH,
+                    SNI_IFACE,
+                    "NewToolTip",
+                    None,
+                )
+        return GLib.SOURCE_CONTINUE
+
+    def _unexport_sni(self) -> None:
+        if self._tooltip_timer_id:
+            with contextlib.suppress(Exception):
+                GLib.source_remove(self._tooltip_timer_id)
+            self._tooltip_timer_id = 0
+        if self._sni_watcher_id:
+            with contextlib.suppress(Exception):
+                Gio.bus_unwatch_name(self._sni_watcher_id)
+            self._sni_watcher_id = 0
+        if self._session_bus is not None and self._sni_reg_id:
+            with contextlib.suppress(Exception):
+                self._session_bus.emit_signal(
+                    None,
+                    SNI_PATH,
+                    SNI_IFACE,
+                    "NewStatus",
+                    GLib.Variant("(s)", ("Passive",)),
+                )
+            with contextlib.suppress(Exception):
+                self._session_bus.unregister_object(self._sni_reg_id)
+            self._sni_reg_id = 0
+
+    def acquire_inhibitors(self) -> dict[str, bool]:
+        reason = format_reason(self.mode, self.minutes)
+        acquired = {
+            "session_manager": False,
+            "screensaver": False,
+            "login1": False,
+        }
+
+        # 1. Session Bus: org.gnome.SessionManager + org.freedesktop.ScreenSaver
+        try:
+            self._session_bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        except Exception:
+            self._session_bus = None
+
+        if self._session_bus is not None:
+            gsm_flags = (
+                (GSM_INHIBIT_IDLE | GSM_INHIBIT_SUSPEND)
+                if self.mode == MODE_IDLE_SLEEP
+                else GSM_INHIBIT_SUSPEND
+            )
+            try:
+                res = self._session_bus.call_sync(
+                    "org.gnome.SessionManager",
+                    "/org/gnome/SessionManager",
+                    "org.gnome.SessionManager",
+                    "Inhibit",
+                    GLib.Variant("(susu)", (APP_ID, 0, reason, gsm_flags)),
+                    GLib.VariantType("(u)"),
+                    Gio.DBusCallFlags.NONE,
+                    3000,
+                    None,
+                )
+                self._session_cookie = int(res.unpack()[0])
+                acquired["session_manager"] = True
+            except Exception:
+                pass
+
+            if self.mode == MODE_IDLE_SLEEP:
+                try:
+                    res = self._session_bus.call_sync(
+                        "org.freedesktop.ScreenSaver",
+                        "/org/freedesktop/ScreenSaver",
+                        "org.freedesktop.ScreenSaver",
+                        "Inhibit",
+                        GLib.Variant("(ss)", (INHIBIT_WHO, reason)),
+                        GLib.VariantType("(u)"),
+                        Gio.DBusCallFlags.NONE,
+                        3000,
+                        None,
+                    )
+                    self._screensaver_cookie = int(res.unpack()[0])
+                    acquired["screensaver"] = True
+                except Exception:
+                    pass
+
+        # 2. System Bus: org.freedesktop.login1.Manager.Inhibit (FD-backed block lock)
+        try:
+            self._system_bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+            what = "idle:sleep" if self.mode == MODE_IDLE_SLEEP else "sleep"
+            _res, out_fd_list = self._system_bus.call_with_unix_fd_list_sync(
+                "org.freedesktop.login1",
+                "/org/freedesktop/login1",
+                "org.freedesktop.login1.Manager",
+                "Inhibit",
+                GLib.Variant("(ssss)", (what, INHIBIT_WHO, reason, "block")),
+                GLib.VariantType("(h)"),
+                Gio.DBusCallFlags.NONE,
+                3000,
+                None,
+                None,
+            )
+            if out_fd_list is not None and out_fd_list.get_length() > 0:
+                self._login1_fds = list(out_fd_list.steal_fds())
+                acquired["login1"] = bool(self._login1_fds)
+        except Exception:
+            pass
+
+        return acquired
+
+    def release_inhibitors(self) -> None:
+        if self._cleaned_up:
+            return
+        self._cleaned_up = True
+
+        if self._timer_id:
+            with contextlib.suppress(Exception):
+                GLib.source_remove(self._timer_id)
+            self._timer_id = 0
+
+        self._unexport_sni()
+
+        if self._session_bus is not None and self._session_cookie is not None:
+            with contextlib.suppress(Exception):
+                self._session_bus.call_sync(
+                    "org.gnome.SessionManager",
+                    "/org/gnome/SessionManager",
+                    "org.gnome.SessionManager",
+                    "Uninhibit",
+                    GLib.Variant("(u)", (self._session_cookie,)),
+                    None,
+                    Gio.DBusCallFlags.NONE,
+                    1500,
+                    None,
+                )
+            self._session_cookie = None
+
+        if self._session_bus is not None and self._screensaver_cookie is not None:
+            with contextlib.suppress(Exception):
+                self._session_bus.call_sync(
+                    "org.freedesktop.ScreenSaver",
+                    "/org/freedesktop/ScreenSaver",
+                    "org.freedesktop.ScreenSaver",
+                    "UnInhibit",
+                    GLib.Variant("(u)", (self._screensaver_cookie,)),
+                    None,
+                    Gio.DBusCallFlags.NONE,
+                    1500,
+                    None,
+                )
+            self._screensaver_cookie = None
+
+        for fd in self._login1_fds:
+            with contextlib.suppress(OSError):
+                os.close(fd)
+        self._login1_fds.clear()
+
+        remove_state_file_if_pid(expected_pid=os.getpid())
+
+    def _notify_ready(self, ok: bool) -> None:
+        if self.ready_fd is None:
+            return
+        try:
+            os.write(self.ready_fd, b"OK\n" if ok else b"ERR\n")
+        except OSError:
+            pass
+        finally:
+            with contextlib.suppress(OSError):
+                os.close(self.ready_fd)
+            self.ready_fd = None
+
+    def _send_expiry_notification(self) -> None:
+        summary = _tr("Caffeine Mode Disabled", "咖啡因模式已自动关闭")
+        if self.mode == MODE_IDLE_SLEEP:
+            body = _tr(
+                f"Timed {self.minutes}-minute screen blanking & suspend inhibition ended; normal power policy restored.",
+                f"定时 {self.minutes} 分钟的防熄屏与休眠已结束，系统已恢复默认电源策略。",
+            )
+        else:
+            body = _tr(
+                f"Timed {self.minutes}-minute suspend inhibition ended; normal power policy restored.",
+                f"定时 {self.minutes} 分钟的防休眠已结束，系统已恢复默认电源策略。",
+            )
+        with contextlib.suppress(Exception):
+            subprocess.Popen(
+                [
+                    "notify-send",
+                    "--app-name=Pantheon Plus",
+                    "--icon=preferences-system-power",
+                    summary,
+                    body,
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+
+    def _on_signal_stop(self) -> bool:
+        self.release_inhibitors()
+        self.loop.quit()
+        return GLib.SOURCE_REMOVE
+
+    def _on_timer_expired(self) -> bool:
+        self._timer_id = 0
+        self.release_inhibitors()
+        self._send_expiry_notification()
+        self.loop.quit()
+        return GLib.SOURCE_REMOVE
+
+    def run(self) -> int:
+        acquired = self.acquire_inhibitors()
+        if not any(acquired.values()):
+            self._notify_ready(False)
+            return 1
+
+        now = time.time()
+        expires_at = (now + self.minutes * 60) if self.minutes > 0 else None
+        self._expires_at = expires_at
+        state = {
+            "active": True,
+            "mode": self.mode,
+            "duration_minutes": self.minutes,
+            "started_at": now,
+            "expires_at": expires_at,
+            "pid": os.getpid(),
+            "inhibitors": acquired,
+        }
+        atomic_write_json(STATE_FILE, state)
+        self._export_sni()
+
+        GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, self._on_signal_stop)
+        GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGINT, self._on_signal_stop)
+
+        if self.minutes > 0:
+            self._timer_id = GLib.timeout_add_seconds(self.minutes * 60, self._on_timer_expired)
+
+        self._notify_ready(True)
+        try:
+            self.loop.run()
+        finally:
+            self.release_inhibitors()
+        return 0
+
+
+# ---------------------------------------------------------------------------
+# Subcommand Implementations
+# ---------------------------------------------------------------------------
+
+
+def build_status_dict() -> dict[str, Any]:
+    state = read_state_file()
+    now = time.time()
+
+    active = False
+    mode = MODE_IDLE_SLEEP
+    duration_minutes = 0
+    started_at: float | None = None
+    expires_at: float | None = None
+    remaining_seconds: int | None = None
+    pid: int | None = None
+    inhibitors = {
+        "session_manager": False,
+        "screensaver": False,
+        "login1": False,
+    }
+
+    if state and state.get("active"):
+        raw_pid = state.get("pid")
+        cand_pid = int(raw_pid) if isinstance(raw_pid, int) else -1
+        raw_exp = state.get("expires_at")
+        cand_exp = float(raw_exp) if isinstance(raw_exp, (int, float)) else None
+
+        if is_caffeine_daemon_pid(cand_pid) and (cand_exp is None or cand_exp > now - 2.0):
+            active = True
+            pid = cand_pid
+            mode = state.get("mode") if state.get("mode") in VALID_MODES else MODE_IDLE_SLEEP
+            duration_minutes = int(state.get("duration_minutes") or 0)
+            started_at = float(state["started_at"]) if isinstance(state.get("started_at"), (int, float)) else None
+            expires_at = cand_exp
+            if expires_at is not None:
+                remaining_seconds = max(0, int(round(expires_at - now)))
+            raw_inh = state.get("inhibitors")
+            if isinstance(raw_inh, dict):
+                for key in inhibitors:
+                    inhibitors[key] = bool(raw_inh.get(key, False))
+        else:
+            # Clean up stale state file whose daemon exited/crashed
+            remove_state_file_if_pid(expected_pid=cand_pid if cand_pid > 0 else None)
+
+    login1_listed = check_login1_inhibitor(pid) if (active and pid is not None) else False
+    session_inhibited = check_session_inhibited(mode) if active else False
+    quick_settings_active = check_quick_settings_prevent_sleep()
+
+    return {
+        "active": active,
+        "mode": mode,
+        "duration_minutes": duration_minutes,
+        "started_at": started_at,
+        "expires_at": expires_at,
+        "remaining_seconds": remaining_seconds,
+        "pid": pid,
+        "inhibitors": inhibitors,
+        "verified": {
+            "process_alive": active,
+            "login1_listed": login1_listed,
+            "session_inhibited": session_inhibited,
+        },
+        "quick_settings_active": quick_settings_active,
+    }
+
+
+def cmd_on(mode: str, minutes: int) -> int:
+    old_pids = set(find_all_daemon_pids())
+    state = read_state_file()
+    if state and isinstance(state.get("pid"), int):
+        old_pids.add(int(state["pid"]))
+
+    r_fd, w_fd = os.pipe()
+    os.set_inheritable(w_fd, True)
+    os.set_inheritable(r_fd, False)
+
+    script_path = os.path.abspath(sys.argv[0])
+    cmd = [
+        sys.executable,
+        script_path,
+        "_daemon",
+        "--mode",
+        mode,
+        "--minutes",
+        str(max(0, int(minutes))),
+        "--ready-fd",
+        str(w_fd),
+    ]
+
+    proc = subprocess.Popen(
+        cmd,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+        pass_fds=(w_fd,),
+    )
+    os.close(w_fd)
+
+    ready_data = b""
+    try:
+        readable, _, _ = select.select([r_fd], [], [], 5.0)
+        if readable:
+            ready_data = os.read(r_fd, 64)
+    finally:
+        os.close(r_fd)
+
+    if b"OK" not in ready_data:
+        with contextlib.suppress(OSError):
+            proc.terminate()
+        print("Failed to acquire Caffeine inhibitors.", file=sys.stderr)
+        return 1
+
+    # Terminate previous daemon(s) AFTER the new daemon holds inhibitors (zero gap)
+    old_pids.discard(proc.pid)
+    if old_pids:
+        terminate_pids(sorted(old_pids))
+
+    return 0
+
+
+def cmd_off() -> int:
+    pids = set(find_all_daemon_pids())
+    state = read_state_file()
+    if state and isinstance(state.get("pid"), int):
+        pids.add(int(state["pid"]))
+
+    if pids:
+        terminate_pids(sorted(pids))
+    remove_state_file_if_pid(expected_pid=None)
+    return 0
+
+
+def cmd_status(as_json: bool) -> int:
+    info = build_status_dict()
+    if as_json:
+        print(json.dumps(info, ensure_ascii=False, indent=2))
+        return 0
+
+    if info["active"]:
+        mode_desc = (
+            _tr("Prevent screen blanking & suspend", "防止熄屏与休眠")
+            if info["mode"] == MODE_IDLE_SLEEP
+            else _tr("Prevent automatic suspend only", "仅防止自动休眠")
+        )
+        rem_txt = format_remaining(info["remaining_seconds"])
+        print(f"Caffeine: ACTIVE (PID {info['pid']})")
+        print(f"  Mode: {info['mode']} ({mode_desc})")
+        print(f"  Duration: {rem_txt}")
+        print(
+            f"  Inhibitors: session_manager={info['inhibitors']['session_manager']}, "
+            f"screensaver={info['inhibitors']['screensaver']}, "
+            f"login1={info['inhibitors']['login1']}"
+        )
+        print(
+            f"  Verified: login1_listed={info['verified']['login1_listed']}, "
+            f"session_inhibited={info['verified']['session_inhibited']}"
+        )
+    else:
+        print("Caffeine: INACTIVE")
+
+    if info["quick_settings_active"]:
+        print("  Note: elementary Quick Settings 'Prevent Sleep' is also active.")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="pantheon-caffeine",
+        description=_tr(
+            "Pantheon Plus Caffeine — persistent idle/suspend inhibitor daemon & CLI",
+            "Pantheon Plus Caffeine — 持久防熄屏与休眠抑制守护工具",
+        ),
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_on = sub.add_parser("on", help=_tr("Enable or update Caffeine mode", "启用或更新咖啡因模式"))
+    p_on.add_argument(
+        "--minutes",
+        type=int,
+        default=0,
+        help=_tr("Timer in minutes (0 = stay active until disabled)", "定时分钟数（0 表示一直开启直到手动关闭）"),
+    )
+    p_on.add_argument(
+        "--mode",
+        choices=VALID_MODES,
+        default=MODE_IDLE_SLEEP,
+        help=_tr("Inhibition scope", "抑制范围"),
+    )
+
+    sub.add_parser("off", help=_tr("Disable Caffeine mode and release all inhibitors", "关闭咖啡因模式并释放所有抑制锁"))
+
+    p_status = sub.add_parser("status", help=_tr("Show current Caffeine status", "查看当前咖啡因状态"))
+    p_status.add_argument("--json", action="store_true", help=_tr("Output as JSON", "输出 JSON 格式"))
+
+    p_daemon = sub.add_parser("_daemon", help=argparse.SUPPRESS)
+    p_daemon.add_argument("--minutes", type=int, default=0)
+    p_daemon.add_argument("--mode", choices=VALID_MODES, default=MODE_IDLE_SLEEP)
+    p_daemon.add_argument("--ready-fd", type=int, default=None)
+
+    args = parser.parse_args(argv)
+
+    if args.command == "on":
+        return cmd_on(args.mode, args.minutes)
+    if args.command == "off":
+        return cmd_off()
+    if args.command == "status":
+        return cmd_status(args.json)
+    if args.command == "_daemon":
+        daemon = CaffeineDaemon(mode=args.mode, minutes=args.minutes, ready_fd=args.ready_fd)
+        return daemon.run()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <!-- VERBATIM NATIVE PANTHEON 8 GROUND SHADOW DEFS (DO NOT MODIFY) -->
+    <radialGradient id="p8_sh_floor" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(1.5563924,0,0,0.16978827,70.270355,102.1321)"
+      cx="-4.0287771" cy="93.467628" fx="-4.0287771" fy="93.467628" r="35.338131">
+      <stop offset="0" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_r" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,27.98813,-17.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="p8_sh_cap_l" gradientUnits="userSpaceOnUse"
+      gradientTransform="matrix(2.003784,0,0,1.4,-20.01187,-104.4)"
+      cx="4.9929786" cy="43.5" fx="4.9929786" fy="43.5" r="2.5">
+      <stop offset="0" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p8_sh_bar" gradientUnits="userSpaceOnUse"
+      x1="25.058096" y1="47.027729" x2="25.058096" y2="39.999443">
+      <stop offset="0" stop-color="#181818" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#181818" stop-opacity="1"/>
+      <stop offset="1" stop-color="#181818" stop-opacity="0"/>
+    </linearGradient>
+    <!-- VERBATIM NATIVE PANTHEON 8 1PX INNER BEVEL GRADIENT -->
+    <linearGradient id="p8_native_bevel" gradientUnits="userSpaceOnUse" x1="64" y1="16" x2="64" y2="117">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.063" stop-color="#ffffff" stop-opacity="0.235"/>
+      <stop offset="0.951" stop-color="#ffffff" stop-opacity="0.157"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.392"/>
+    </linearGradient>
+    <clipPath id="p8_tile_clip">
+      <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"/>
+    </clipPath>
+    <clipPath id="tv_screen_clip">
+      <rect x="19.5" y="22.5" width="89" height="82" rx="6" ry="6"/>
+    </clipPath>
+
+    <!-- BRUSHED GUNMETAL REMOTE MONITOR CHASSIS -->
+    <linearGradient id="tv_bezel_bg" gradientUnits="userSpaceOnUse" x1="64" y1="15.5" x2="64" y2="118.5">
+      <stop offset="0" stop-color="#4d525e"/>
+      <stop offset="0.12" stop-color="#343842"/>
+      <stop offset="0.88" stop-color="#20232b"/>
+      <stop offset="1" stop-color="#15171d"/>
+    </linearGradient>
+
+    <!-- FIERY TIGER COAT ORANGE GRADIENT -->
+    <linearGradient id="tv_fur_bg" gradientUnits="userSpaceOnUse" x1="40" y1="22" x2="90" y2="105">
+      <stop offset="0" stop-color="#ffa93d"/>
+      <stop offset="0.45" stop-color="#f2721b"/>
+      <stop offset="1" stop-color="#b84208"/>
+    </linearGradient>
+    <linearGradient id="tv_cream_fur" gradientUnits="userSpaceOnUse" x1="40" y1="45" x2="88" y2="92">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.6" stop-color="#f5e6cf"/>
+      <stop offset="1" stop-color="#d6be9c"/>
+    </linearGradient>
+
+    <!-- LUMINOUS EMERALD-GOLD TIGER EYE -->
+    <radialGradient id="tv_eye_iris" gradientUnits="userSpaceOnUse" cx="62" cy="65" r="14" fx="59" fy="62">
+      <stop offset="0" stop-color="#f7ff9e"/>
+      <stop offset="0.42" stop-color="#6ae03b"/>
+      <stop offset="0.82" stop-color="#0ea638"/>
+      <stop offset="1" stop-color="#054f1c"/>
+    </radialGradient>
+
+    <!-- DISPLAY GLASS SHEEN -->
+    <linearGradient id="tv_glass_glare" gradientUnits="userSpaceOnUse" x1="20" y1="22" x2="72" y2="70">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- POWER / VNC LINK LED -->
+    <radialGradient id="tv_led_glow" gradientUnits="userSpaceOnUse" cx="101.5" cy="111.5" r="5">
+      <stop offset="0" stop-color="#68ff8a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#68ff8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. VERBATIM NATIVE PANTHEON 8 GROUND SHADOW -->
+  <path d="m 119,118.00181 a 55,6 0 0 1 -109.9999975,0 55,6 0 1 1 109.9999975,0 z"
+        fill="url(#p8_sh_floor)" opacity="0.2"/>
+  <g transform="matrix(2.6999989,0,0,0.55555607,-0.8000075,94.890689)">
+    <g opacity="0.4" transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)">
+      <rect width="5" height="7" x="38" y="40" fill="url(#p8_sh_cap_r)"/>
+      <rect width="5" height="7" x="-10" y="-47" transform="scale(-1,-1)" fill="url(#p8_sh_cap_l)"/>
+      <rect width="28" height="7.0000005" x="10" y="40" fill="url(#p8_sh_bar)"/>
+    </g>
+  </g>
+
+  <!-- 2. MONITOR BEZEL CHASSIS & RECESSED TIGER DISPLAY -->
+  <g clip-path="url(#p8_tile_clip)">
+    <!-- Outer brushed gunmetal housing -->
+    <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10" fill="url(#tv_bezel_bg)"/>
+    <!-- Subtle bottom metallic chin groove & status indicator -->
+    <line x1="20" y1="106.5" x2="108" y2="106.5" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>
+    <!-- Remote link ventilation / grille dots on left bottom chin -->
+    <g fill="#0e1015" opacity="0.7">
+      <circle cx="25" cy="111.5" r="1.1"/>
+      <circle cx="29.5" cy="111.5" r="1.1"/>
+      <circle cx="34" cy="111.5" r="1.1"/>
+    </g>
+    <!-- Green VNC active LED on right bottom chin -->
+    <circle cx="101.5" cy="111.5" r="5" fill="url(#tv_led_glow)"/>
+    <circle cx="101.5" cy="111.5" r="2.1" fill="#52e873" stroke="#164d24" stroke-width="0.6"/>
+    <circle cx="100.9" cy="110.9" r="0.7" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Recessed Screen Viewport -->
+    <rect x="18.5" y="21.5" width="91" height="84" rx="7" ry="7" fill="#0d0f14"/>
+    <g clip-path="url(#tv_screen_clip)">
+      <!-- Tiger orange fur base -->
+      <rect x="19.5" y="22.5" width="89" height="82" fill="url(#tv_fur_bg)"/>
+
+      <!-- Warm cream-white under-eye / brow fur mask -->
+      <path d="M 31,51 C 27,54 27,65 32,71 C 38,78 52,86 64,87 C 75,88 85,81 91,72 C 97,62 100,53 108,46 L 108,39 C 96,35 81,35 72,38 C 60,42 52,48 44,49 C 38,50 34,49 31,51 Z"
+            fill="url(#tv_cream_fur)"/>
+
+      <!-- Deep velvet-black tiger forehead & temple stripes -->
+      <path d="M 28,22 C 30,31 35,38 35,47 C 35,53 31,59 33,66 C 36,75 45,82 55,89 C 61,93 67,95 72,96 C 64,97 54,94 45,88 C 35,80 26,70 26,57 C 26,48 29,42 26,34 C 24,29 22,25 20,22 Z"
+            fill="#141418"/>
+      <path d="M 41,22 C 42,31 46,39 48,43 C 49,40 48,33 50,27 C 51,24 53,22 55,22 Z" fill="#141418"/>
+      <path d="M 62,22 C 61,28 57,34 55,39 C 53,43 56,45 59,41 C 63,36 67,29 69,22 Z" fill="#141418"/>
+      <path d="M 66,41 C 74,36 86,33 98,35 C 103,36 106,38 108,41 C 102,40 93,38 84,40 C 76,41 70,44 66,43 Z" fill="#141418"/>
+
+      <!-- Bold lower cheek stripe sweeping to bottom-right -->
+      <path d="M 43,98 C 56,102 72,101 84,93 C 93,87 99,78 108,71 L 108,84 C 101,92 91,99 78,103 C 66,107 52,106 40,101 Z"
+            fill="#141418"/>
+
+      <!-- Piercing Tiger Eye Socket (black eyeliner framing the eye) -->
+      <path d="M 38,67 C 42,63 50,59 56,55 C 63,50 74,47 84,48 C 90,48 94,46 97,44 C 99,43 101,45 99,48 C 95,54 88,58 83,63 C 77,69 72,76 63,78 C 55,80 46,75 40,72 C 37,71 36,69 38,67 Z"
+            fill="#111216"/>
+
+      <!-- Glowing 3D Emerald-Gold Tiger Iris -->
+      <circle cx="63.5" cy="64.5" r="12.5" fill="url(#tv_eye_iris)" stroke="#083614" stroke-width="1.1"/>
+      <!-- Subtle radial iris texture ring -->
+      <circle cx="63.5" cy="64.5" r="9.8" fill="none" stroke="#c8ff6e" stroke-opacity="0.35" stroke-width="1"/>
+      <!-- Sharp feline vertical slit pupil -->
+      <ellipse cx="63.5" cy="64.5" rx="3.4" ry="7.4" fill="#0b0d10"/>
+      <!-- Crisp glassy eye catchlights -->
+      <ellipse cx="59.4" cy="59.6" rx="3.1" ry="2.4" transform="rotate(-24 59.4 59.6)" fill="#ffffff" opacity="0.94"/>
+      <circle cx="67.8" cy="69.2" r="1.2" fill="#e6ffb3" opacity="0.72"/>
+
+      <!-- Upper Eyelid Shadow & Sweeping Brow Rim -->
+      <path d="M 47,62 C 55,55 69,50 84,51 C 71,53 58,57 49,64 Z" fill="#0c0d10" opacity="0.55"/>
+
+      <!-- Screen Glass Glare & Recessed Vignette -->
+      <path d="M 19.5,22.5 H 108.5 L 74,64 L 19.5,48 Z" fill="url(#tv_glass_glare)"/>
+      <rect x="19.5" y="22.5" width="89" height="82" rx="6" ry="6"
+            fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="2"/>
+    </g>
+
+    <!-- Subtle inner highlight ring around screen bezel -->
+    <rect x="19.5" y="22.5" width="89" height="82" rx="6" ry="6"
+          fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.9"/>
+  </g>
+
+  <!-- 3. EXACT NATIVE 1PX INNER BEVEL & OUTER HAIRLINE -->
+  <rect x="13.5" y="16.5" width="101" height="101" rx="9" ry="9"
+        fill="none" stroke="url(#p8_native_bevel)" stroke-width="1" opacity="0.45"/>
+  <rect x="12.5" y="15.5" width="103" height="103" rx="10" ry="10"
+        fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="1"/>
+</svg>
